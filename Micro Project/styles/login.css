@@ -1,0 +1,166 @@
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background: linear-gradient(135deg, #0a7d35, #1b263b);
+    }
+
+    .voltrix{
+        width:90%;
+        height: 70%;
+        margin-top: 70px;
+    }
+
+    .container {
+      background: #fff;
+      margin: auto;
+      display: flex;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      width: 950px;
+      max-width: 95%;
+    }
+
+    /* Left side with sports man image */
+    .left {
+      flex: 1;
+      background: url("man.png") center/contain no-repeat;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .left-text {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #014d1a;
+      background: rgba(255,255,255,0.7);
+      padding: 8px 15px;
+      border-radius: 6px;
+    }
+
+    /* Right form section */
+    .right {
+      flex: 1;
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right h2 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #014d1a;
+    }
+
+    .right p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #333;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .options a {
+      color: #e63946;
+      text-decoration: none;
+    }
+
+    .options a:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    .btn-primary {
+      background: #0a7d35;
+      color: white;
+      font-weight: bold;
+    }
+
+    .btn-primary:hover {
+      background: #055423;
+    }
+
+    .btn-google {
+      background: #fff;
+      border: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-google img {
+      width: 20px;
+    }
+
+    .signup {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .signup a {
+      color: #0a7d35;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .signup a:hover {
+      text-decoration: underline;
+    }
+    select{
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }

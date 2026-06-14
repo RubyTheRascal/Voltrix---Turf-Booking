@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf Management - Turf Owner Portal</title>
+    <link rel="stylesheet" href="/styles/owner-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* These styles are included here for completeness, but should be in your owner-styles.css file */
+        .add-slot-form { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color); }
+        .day-schedule ul { list-style-type: none; padding-left: 0; }
+        .day-schedule li { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-radius: 4px; }
+        .day-schedule li:hover { background-color: #f8f9fa; }
+        .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 10px; }
+        .amenities-grid label { display: flex; align-items: center; gap: 10px; padding: 12px; background-color: var(--light-color); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; transition: background-color 0.2s; }
+        .amenities-grid label:hover { background-color: #e9ecef; }
+        .amenities-grid input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary-color); }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar-header"><h2>My Turf Portal</h2></div>
+        <ul class="sidebar-nav">
+            <li class="nav-item"><a href="owner-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="owner-calendar.html"><i class="fas fa-calendar-alt"></i> Booking Calendar</a></li>
+            <li class="nav-item"><a href="owner-turf-management.html" class="active"><i class="fas fa-futbol"></i> Turf Management</a></li>
+            <li class="nav-item"><a href="owner-revenue.html"><i class="fas fa-wallet"></i> Revenue & Payouts</a></li>
+            <li class="nav-item"><a href="owner-reviews.html"><i class="fas fa-star"></i> Customer Reviews</a></li>
+            <li class="nav-item"><a href="owner-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h1>Turf & Pricing Management</h1>
+            </header>
+            
+            <div class="card">
+                <!-- Details Form -->
+                <h2>Edit Turf Details</h2>
+                <form>
+                    <div class="form-group"><label>Turf Name</label><input type="text" value="Main Football Arena"></div>
+                    <div class="form-group"><label>Description</label><textarea rows="4">A premium 5-a-side football turf with high-quality artificial grass and powerful floodlights.</textarea></div>
+                    <button class="btn btn-primary"><i class="fas fa-save"></i> Save Details</button>
+                </form>
+            </div>
+
+            <!-- Manage Amenities -->
+            <div class="card" style="margin-top: 25px;">
+                <h2>Manage Amenities</h2>
+                <p>Select all the amenities available at your turf. This will be shown to customers.</p>
+                <div class="amenities-grid">
+                    <label><input type="checkbox" name="amenity" value="floodlights" checked> <i class="fas fa-lightbulb"></i> Floodlights</label>
+                    <label><input type="checkbox" name="amenity" value="parking" checked> <i class="fas fa-parking"></i> Parking</label>
+                    <label><input type="checkbox" name="amenity" value="drinking-water"> <i class="fas fa-tint"></i> Drinking Water</label>
+                    <label><input type="checkbox" name="amenity" value="restrooms" checked> <i class="fas fa-restroom"></i> Restrooms</label>
+                    <label><input type="checkbox" name="amenity" value="bibs"> <i class="fas fa-tshirt"></i> Bibs Provided</label>
+                    <label><input type="checkbox" name="amenity" value="first-aid"> <i class="fas fa-first-aid"></i> First-Aid Kit</label>
+                    <label><input type="checkbox" name="amenity" value="changing-rooms"> <i class="fas fa-door-open"></i> Changing Rooms</label>
+                    <label><input type="checkbox" name="amenity" value="scoreboard"> <i class="fas fa-clipboard-list"></i> Scoreboard</label>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 20px;"><i class="fas fa-save"></i> Save Amenities</button>
+            </div>
+
+            <div class="card" style="margin-top: 25px;">
+                <!-- Photo Gallery -->
+                <h2>Photo Gallery</h2>
+                <div class="photo-gallery">
+                    <div class="photo-item"><img src="https://placehold.co/400x300/28a745/white?text=Turf+1" alt="Turf photo"><button class="delete-btn">&times;</button></div>
+                    <div class="photo-item"><img src="https://placehold.co/400x300/007bff/white?text=Turf+2" alt="Turf photo"><button class="delete-btn">&times;</button></div>
+                    <div class="photo-item"><img src="https://placehold.co/400x300/ffc107/black?text=Turf+3" alt="Turf photo"><button class="delete-btn">&times;</button></div>
+                    <div class="photo-item"><button class="btn btn-secondary" style="width:100%; height:120px;"><i class="fas fa-plus"></i> Add Photo</button></div>
+                </div>
+            </div>
+
+             <div class="card" style="margin-top: 25px;">
+                <!-- Pricing -->
+                <h2>Pricing Control</h2>
+                <form>
+                    <div class="form-group"><label>Standard Hourly Rate (₹)</label><input type="number" value="1500"></div>
+                    <div class="form-group"><label>Peak Hours Rate (e.g., weekends, 6pm-10pm) (₹)</label><input type="number" value="1800"></div>
+                    <button class="btn btn-primary"><i class="fas fa-save"></i> Save Pricing</button>
+                </form>
+            </div>
+
+            <!-- Manage Time Slots -->
+            <div class="card" style="margin-top: 25px;" id="schedule-management-container">
+                <h2>Manage Operating Hours & Time Slots</h2>
+                <div class="day-schedule">
+                    <h4>Monday</h4>
+                    <ul class="time-slot-container">
+                        <li><span>05:00 PM - 06:00 PM</span><button class="btn btn-danger remove-slot-btn"><i class="fas fa-trash"></i></button></li>
+                        <li><span>06:00 PM - 07:00 PM</span><button class="btn btn-danger remove-slot-btn"><i class="fas fa-trash"></i></button></li>
+                    </ul>
+                    <button class="btn btn-secondary add-slot-btn"><i class="fas fa-plus"></i> Add New Slot</button>
+                    <div class="add-slot-form">
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <div class="form-group" style="flex: 1;"><label>Start Time</label><input type="time" class="start-time"></div>
+                            <div class="form-group" style="flex: 1;"><label>End Time</label><input type="time" class="end-time"></div>
+                            <button class="btn btn-primary save-slot-btn" style="height: fit-content;">Save Slot</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- You would repeat the 'day-schedule' div for other days -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const scheduleContainer = document.getElementById('schedule-management-container');
+
+        scheduleContainer.addEventListener('click', function(e) {
+            const addBtn = e.target.closest('.add-slot-btn');
+            const removeBtn = e.target.closest('.remove-slot-btn');
+            const saveBtn = e.target.closest('.save-slot-btn');
+
+            if (addBtn) {
+                const form = addBtn.nextElementSibling;
+                form.style.display = 'block';
+            }
+            if (removeBtn) {
+                // In a real app, use a custom modal instead of confirm()
+                if (confirm('Are you sure you want to permanently remove this time slot from your schedule?')) {
+                    removeBtn.closest('li').remove();
+                }
+            }
+            if (saveBtn) {
+                const form = saveBtn.closest('.add-slot-form');
+                const startTimeInput = form.querySelector('.start-time');
+                const endTimeInput = form.querySelector('.end-time');
+                const slotContainer = form.previousElementSibling.previousElementSibling;
+                const startTime = startTimeInput.value;
+                const endTime = endTimeInput.value;
+                if (startTime && endTime) {
+                    const formatTime = (time) => {
+                        let [h, m] = time.split(':');
+                        let ampm = h >= 12 ? 'PM' : 'AM';
+                        h = h % 12 || 12;
+                        return `${h}:${m} ${ampm}`;
+                    };
+                    const newSlotHTML = `
+                        <li>
+                            <span>${formatTime(startTime)} - ${formatTime(endTime)}</span>
+                            <button class="btn btn-danger remove-slot-btn"><i class="fas fa-trash"></i></button>
+                        </li>
+                    `;
+                    slotContainer.insertAdjacentHTML('beforeend', newSlotHTML);
+                    startTimeInput.value = '';
+                    endTimeInput.value = '';
+                    form.style.display = 'none';
+                } else {
+                    alert('Please select both a start and end time.');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+

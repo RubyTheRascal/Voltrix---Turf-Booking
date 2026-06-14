@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+.first-page {
+    background: 
+        linear-gradient(rgba(38, 41, 15, 0.8), rgba(38, 41, 15, 0.8)),
+        url("/images/webback.jpeg") no-repeat center center/cover;
+     /* Ensures full coverage even if content is short */
+    min-height: 100vh;
+    margin: 0;
+     padding-top: 100px; /* Add padding equal to navbar height */
+    position: relative; /* Add this to contain absolute children */
+    /* Keep full viewport height */
+}
+.second-page{
+    background-color: #1b1a1a;
+}
+
+/* Navbar */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position:fixed;
+    z-index: 1000;
+    width: 100%;
+    border: 200px;
+    padding: 15px 25px;
+    padding-top: -5px;
+    background-color: rgba(0, 0, 0, 0.8);
+    margin-top: -100px;
+
+}
+
+.brand-container {
+    margin-left: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.brand-container .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.navbar {
+    display: flex;
+    flex-direction: row;
+    z-index: 10;
+    margin-left: 800px;
+    font-weight: 500;
+    gap: 62px;
+}
+section{
+     margin-top: 0; /* Remove or reduce this */
+    position: relative;
+    z-index: 2; /* Ensure text stays above slideshow */
+}
+nav a{
+    text-decoration: none;
+    color: white;
+    z-index: 10;
+}
+
+nav a:hover {
+    color: #e3eed4;
+}
+
+.p1{
+    font-family: 'Outfit',sans-serif;
+    color: #e3eed4;
+    margin-left: 70px;
+    margin-top: 120px;
+    font-size: 90px;
+    font-weight: bold;
+}
+.p2{
+    font-family: 'Roboto',sans-serif;
+    margin-left: 75px;
+    font-size: 25px;
+    color: #e3eed4;
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+button{
+    margin-left: 75px;
+    margin-top: 20px;
+    width: 184px;
+    height :51px;
+    color:black;
+    border-radius: 45px;
+    font-family: 'Outfit',sans-serif;
+    font-size: 20px;
+    font-weight:500;
+    border-color:rgb(38, 41, 15);
+    border-width: 1px solid;
+}
+
+button:hover{
+    background-color: #e3eed4;
+    cursor: pointer;
+}
+
+.div1i{
+    display: flex;
+    flex-direction: column;
+}
+.div1{
+    display: flex;
+    flex-direction: row;
+    gap:300px;
+}
+.container1 {
+    width: 60vmin;
+    max-width: 400px;
+    max-height: 600px;
+    position: absolute;
+    margin-top: -30px;
+    margin-left: 300px;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+    border: 5px solid #ffffff;
+    border-radius: 8px;
+    box-shadow: 10px 25px 30px rgba(0,0,0,0.3);
+    top: 60%; /* Adjust this percentage to position below navbar */
+    left: 60%; /* Adjust horizontal position */
+    /* Remove margin-top and margin-left */
+    z-index: 1; /* Lower than navbar */
+    /* Remove margin-left - it conflicts with transform */
+}
+
+.wrapper {
+    width: 100%;
+    z-index: 0;
+    display: flex;
+    animation: slide 24s infinite; /* Longer duration for 5 images */
+}
+
+.wrapper img {
+    width: 100%;
+    height: auto;
+    z-index: 0;
+    object-fit: cover;
+    flex: 0 0 100%; /* Don't grow or shrink */
+}
+
+@keyframes slide {
+    0% { transform: translateX(0); }
+    16% { transform: translateX(0); }
+    20% { transform: translateX(-100%); }
+    36% { transform: translateX(-100%); }
+    40% { transform: translateX(-200%); }
+    56% { transform: translateX(-200%); }
+    60% { transform: translateX(-300%); }
+    76% { transform: translateX(-300%); }
+    80% { transform: translateX(-400%); }
+    96% { transform: translateX(-400%); }
+    100% { transform: translateX(-400%); }
+}

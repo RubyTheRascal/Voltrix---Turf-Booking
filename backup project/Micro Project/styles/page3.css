@@ -1,0 +1,56 @@
+ 
+      body{
+        font-family: 'Outfit', sans-serif;
+        background-color: #1b1a1a;
+        color:beige;
+        margin:0;
+        padding: 0;
+      }
+
+      .container2{
+        display: flex;
+      }
+    
+      .left{
+        flex: 0 0 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        
+      }
+
+      .left img{
+        height: 700px;
+        width: auto;
+      }
+
+      .right{
+       
+        margin-top: 180px;
+        margin-right: 100px;
+        gap: 10px;
+      }
+
+      .small-text {
+        margin-top: 30px;
+        margin-left: -150px;
+        font-size: 30px;
+        font-weight: 700;
+        color: #ccc;
+      }
+
+      .main-heading {
+        font-size: 65px;
+        font-weight: 800;
+        line-height: 1.12;
+        margin-left: -150px;
+        
+      }
+
+       .sub-text {
+        margin-top: 10px;
+        font-size: 20px;
+        color: #fff;
+        margin-left: -150px;
+      }
+    

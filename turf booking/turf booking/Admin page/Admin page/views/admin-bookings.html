@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Management - Admin Panel</title>
+    <link rel="stylesheet" href="/styles/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Booking Management</h1>
+            <a href="create-booking.html" class="btn btn-primary"><i class="fas fa-plus"></i> Create New Booking</a>
+        </header>
+
+        <!-- Search and Filter Section -->
+        <section class="filter-bar">
+            <div class="filter-group">
+                <label for="search-booking">Search</label>
+                <input type="search" id="search-booking" placeholder="Name, Phone, or Booking ID...">
+            </div>
+            <div class="filter-group">
+                <label for="filter-turf">Filter by Turf</label>
+                <select id="filter-turf">
+                    <option value="">All Turfs</option>
+                    <option value="turf-a">Main Football Arena</option>
+                    <option value="turf-b">Cricket Nets (Pitch 1)</option>
+                    <option value="turf-c">Rooftop Futsal Court</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-status">Filter by Status</label>
+                <select id="filter-status">
+                    <option value="">All Statuses</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="pending">Pending Payment</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-date">Date Range</label>
+                <input type="date" id="filter-date">
+            </div>
+        </section>
+
+        <!-- Bookings Table -->
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Turf</th>
+                    <th>Date & Time</th>
+                    <th>Booking Status</th>
+                    <th>Payment</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Example Row 1: Confirmed -->
+                <tr>
+                    <td><strong>#1025</strong></td>
+                    <td>Arun Kumar<br><small>+91 9876543210</small></td>
+                    <td>Main Football Arena</td>
+                    <td>21 Sep 2025<br>7:00 PM - 8:00 PM</td>
+                    <td><span class="status status-active">Confirmed</span></td>
+                    <td><span class="payment-status payment-paid">Paid</span></td>
+                    <td><a href="booking-details.html?id=1025" class="btn btn-primary"><i class="fas fa-eye"></i> View</a></td>
+                </tr>
+                <!-- Example Row 2: Pending -->
+                <tr>
+                    <td><strong>#1024</strong></td>
+                    <td>Priya Sharma<br><small>+91 9123456780</small></td>
+                    <td>Cricket Nets (Pitch 1)</td>
+                    <td>22 Sep 2025<br>6:00 PM - 7:00 PM</td>
+                    <td><span class="status status-pending">Pending Payment</span></td>
+                    <td><span class="payment-status payment-unpaid">Unpaid</span></td>
+                    <td><a href="booking-details.html?id=1024" class="btn btn-primary"><i class="fas fa-eye"></i> View</a></td>
+                </tr>
+                <!-- Example Row 3: Completed -->
+                <tr>
+                    <td><strong>#1023</strong></td>
+                    <td>Vikram Singh<br><small>+91 9555123456</small></td>
+                    <td>Rooftop Futsal Court</td>
+                    <td>15 Sep 2025<br>8:00 PM - 9:00 PM</td>
+                    <td><span class="status status-completed">Completed</span></td>
+                    <td><span class="payment-status payment-paid">Paid</span></td>
+                    <td><a href="booking-details.html?id=1023" class="btn btn-primary"><i class="fas fa-eye"></i> View</a></td>
+                </tr>
+                <!-- Example Row 4: Cancelled -->
+                <tr>
+                    <td><strong>#1022</strong></td>
+                    <td>Anjali Mehta<br><small>+91 9998887776</small></td>
+                    <td>Main Football Arena</td>
+                    <td>14 Sep 2025<br>5:00 PM - 6:00 PM</td>
+                    <td><span class="status status-cancelled">Cancelled</span></td>
+                    <td><span class="payment-status payment-refunded">Refunded</span></td>
+                    <td><a href="booking-details.html?id=1022" class="btn btn-primary"><i class="fas fa-eye"></i> View</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

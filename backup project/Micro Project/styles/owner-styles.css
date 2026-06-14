@@ -1,0 +1,333 @@
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --border-color: #dee2e6;
+    --card-bg: #ffffff;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- Owner Portal Layout: Sidebar + Main Content --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 240px;
+    background-color: var(--dark-color);
+    color: white;
+    padding-top: 20px;
+}
+
+.sidebar-header {
+    text-align: center;
+    padding: 0 20px 20px 20px;
+    border-bottom: 1px solid #4a5568;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.sidebar-nav {
+    list-style-type: none;
+    padding: 20px 0;
+    margin: 0;
+}
+
+.nav-item a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--light-color);
+    text-decoration: none;
+    padding: 15px 20px;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.nav-item a:hover {
+    background-color: #4a5568;
+}
+
+.nav-item a.active {
+    background-color: var(--primary-color);
+    font-weight: 700;
+}
+
+.main-content {
+    margin-left: 240px;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Reusable Components (from admin-styles.css for consistency) --- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+.page-header h1 { margin: 0; font-size: 2rem; color: var(--dark-color); }
+.card { background-color: var(--card-bg); padding: 25px; border-radius: 8px; box-shadow: var(--shadow); }
+.card h2 { margin-top: 0; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px; }
+.btn { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-secondary { background-color: var(--secondary-color); color: white; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+.data-table { width: 100%; border-collapse: collapse; background-color: var(--card-bg); box-shadow: var(--shadow); border-radius: 8px; overflow: hidden; }
+.data-table th, .data-table td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+
+/* --- Dashboard Specific Styles --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+.metric-card { /* Similar to admin metric card but adapted */
+    background-color: var(--card-bg); padding: 20px; border-radius: 8px; box-shadow: var(--shadow);
+}
+.activity-feed ul { list-style: none; padding: 0; margin: 0; }
+.activity-feed li { display: flex; align-items: center; gap: 15px; padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+.activity-feed li:last-child { border-bottom: none; }
+.mini-calendar table { width: 100%; text-align: center; }
+.mini-calendar .has-booking { font-weight: bold; color: var(--primary-color); position: relative; }
+.mini-calendar .has-booking::after { content: ''; display: block; width: 5px; height: 5px; background: var(--primary-color); border-radius: 50%; position: absolute; left: 50%; transform: translateX(-50%); }
+
+/* --- Full Calendar Styles --- */
+.calendar-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--border-color); }
+.calendar-day { min-height: 120px; border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 8px; }
+.calendar-day:nth-child(7n) { border-right: none; }
+.day-name { text-align: center; font-weight: bold; padding: 10px; background: var(--light-color); border-bottom: 1px solid var(--border-color); }
+.event { padding: 5px; margin-top: 5px; border-radius: 4px; color: white; font-size: 0.8em; cursor: pointer; }
+.event-confirmed { background-color: var(--success-color); }
+.event-pending { background-color: var(--warning-color); color: #333; }
+.event-blocked { background-color: var(--secondary-color); }
+
+/* --- Turf Management: Photo Gallery --- */
+.photo-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+.photo-item { position: relative; }
+.photo-item img { width: 100%; height: 120px; object-fit: cover; border-radius: 6px; }
+.photo-item .delete-btn { position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 25px; height: 25px; cursor: pointer; }
+
+/* --- Reviews --- */
+.review-card { border-bottom: 1px solid var(--border-color); padding: 15px 0; }
+.review-card:last-child { border-bottom: none; }
+.stars { color: #f39c12; }
+.review-reply-form { display: none; margin-top: 10px; }
+
+/* --- Modal --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 500px; }
+
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); position: absolute; z-index: 10; transition: transform 0.3s ease; }
+    .main-content { margin-left: 0; }
+    /* JS would be needed to toggle sidebar visibility on mobile */
+}
+/* --- Additions for Daily Schedule View --- */
+
+/* This will be used to hide/show the different calendar views */
+.view-hidden {
+    display: none;
+}
+
+#daily-view-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.time-slot-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.time-slot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1.1rem;
+}
+
+.time-slot:last-child {
+    border-bottom: none;
+}
+
+.slot-time {
+    font-weight: 600;
+    width: 120px; /* Aligns the time column */
+}
+
+.slot-status {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-available {
+    background-color: #e9f7ef;
+    color: var(--success-color);
+}
+
+.status-booked {
+    background-color: #e6f2ff;
+    color: var(--primary-color);
+}
+
+.status-blocked {
+    background-color: #f0f0f0;
+    color: var(--secondary-color);
+}
+
+/* Make available slots have a hover effect on the whole row */
+.time-slot.available:hover {
+    background-color: #f8f9fa;
+}
+.time-slot.available, .time-slot.blocked {
+    cursor: pointer;
+}
+
+.time-slot.available:hover, .time-slot.blocked:hover {
+    background-color: #f8f9fa; /* Subtle hover effect */
+}
+/* --- Styles for Daily Schedule View --- */
+.view-hidden {
+    display: none;
+}
+
+#daily-view-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.time-slot-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.time-slot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1.1rem;
+}
+
+.time-slot:last-child {
+    border-bottom: none;
+}
+
+.slot-time {
+    font-weight: 600;
+    width: 120px;
+}
+
+.slot-status {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-available {
+    background-color: #e9f7ef;
+    color: var(--success-color);
+}
+
+.status-booked {
+    background-color: #e6f2ff;
+    color: var(--primary-color);
+}
+
+.status-blocked {
+    background-color: #f0f0f0;
+    color: var(--secondary-color);
+}
+
+/* Make available and blocked slots feel clickable */
+.time-slot.available, .time-slot.blocked {
+    cursor: pointer;
+}
+
+.time-slot.available:hover, .time-slot.blocked:hover {
+    background-color: #f8f9fa; /* Subtle hover effect */
+}
+.amenities-grid {
+    display: grid;
+    /* This creates responsive columns that are at least 200px wide */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.amenities-grid label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background-color: var(--light-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.amenities-grid label:hover {
+    background-color: #e9ecef;
+}
+
+.amenities-grid input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+}
+

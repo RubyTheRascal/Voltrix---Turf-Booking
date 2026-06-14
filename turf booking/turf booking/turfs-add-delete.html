@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf & Slot Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #4ade80; /* green-400 */
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #4ade80; /* green-400 */
+        }
+        .day-btn.selected {
+            background-color: #3b82f6; /* blue-500 */
+            color: white;
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="flex h-screen bg-gray-100">
+        <!-- Sidebar -->
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1>
+            </div>
+            <ul class="flex flex-col py-4">
+                <li>
+                    <a href="admin_panel.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span>
+                        <span class="text-sm font-medium">Dashboard</span>
+                    </a>
+                </li>
+                 <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span>
+                        <span class="text-sm font-medium">Bookings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="revenue_reports.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-chart-pie"></i></span>
+                        <span class="text-sm font-medium">Revenue Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="turf_management.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-800 bg-gray-100 border-l-4 border-green-500">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span>
+                        <span class="text-sm font-medium">Turfs</span>
+                    </a>
+                </li>
+                 <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span>
+                        <span class="text-sm font-medium">Users</span>
+                    </a>
+                </li>
+                 <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span>
+                        <span class="text-sm font-medium">Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span>
+                        <span class="text-sm font-medium">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main content -->
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-20">
+                <div id="page-header">
+                     <h1 class="text-2xl font-bold">Turf Management</h1>
+                     <p class="text-sm text-gray-500">Add, edit, and manage all your turf properties.</p>
+                </div>
+                <button id="addNewTurfBtn" class="bg-green-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-600 transition duration-200 flex items-center">
+                    <i class="fas fa-plus mr-2"></i> Add New Turf
+                </button>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <!-- Main View: All Turfs List -->
+                <div id="turfListView">
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-500">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Turf Name</th>
+                                        <th scope="col" class="px-6 py-3">Type</th>
+                                        <th scope="col" class="px-6 py-3">Status</th>
+                                        <th scope="col" class="px-6 py-3 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="turf-table-body">
+                                    <!-- Turf rows will be dynamically inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View for Managing a Single Turf's Schedule -->
+                <div id="scheduleView" class="hidden">
+                    <!-- Default Weekly Schedule -->
+                    <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+                        <h2 class="text-xl font-bold mb-4">Default Weekly Schedule</h2>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3">Day</th>
+                                        <th class="px-4 py-3">Status</th>
+                                        <th class="px-4 py-3">Opening Time</th>
+                                        <th class="px-4 py-3">Closing Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="weekly-schedule-body">
+                                    <!-- Schedule rows will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Availability Blocker -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-bold">Availability Blocker</h2>
+                            <div class="flex items-center space-x-2">
+                                <button id="prevMonthBtn" class="p-2 rounded-full hover:bg-gray-100"><i class="fas fa-chevron-left"></i></button>
+                                <h3 id="calendar-month-year" class="text-lg font-semibold"></h3>
+                                <button id="nextMonthBtn" class="p-2 rounded-full hover:bg-gray-100"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div id="calendar" class="grid grid-cols-7 gap-1">
+                            <!-- Calendar will be generated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View for Managing a Single Turf's Pricing -->
+                <div id="pricingView" class="hidden">
+                    <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+                        <h2 class="text-xl font-bold mb-4">Base Pricing</h2>
+                        <label for="basePrice" class="block text-sm font-medium text-gray-700">Default Price per Slot</label>
+                        <div class="mt-1 relative rounded-md shadow-sm">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center">
+                                <span class="text-gray-500 sm:text-sm">₹</span>
+                            </div>
+                            <input type="number" id="basePrice" class="block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm pl-7" placeholder="1000">
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-bold">Pricing Rules</h2>
+                            <button id="addPriceRuleBtn" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center">
+                                <i class="fas fa-plus mr-2"></i> Add New Rule
+                            </button>
+                        </div>
+                        <div id="pricing-rules-list" class="space-y-3">
+                            <!-- Pricing rules will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    <div id="turfModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden overflow-y-auto p-4">
+         <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl">
+              <div class="flex justify-between items-center mb-6">
+                <h2 id="turfModalTitle" class="text-2xl font-bold text-gray-800">Add New Turf</h2>
+                <button id="closeTurfModal" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form id="turfForm" class="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
+                <input type="hidden" id="turfId">
+                <div>
+                    <label for="turfName" class="block text-sm font-medium">Turf Name</label>
+                    <input type="text" id="turfName" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm" required>
+                </div>
+                <div>
+                    <label for="turfLocation" class="block text-sm font-medium">Location/Address</label>
+                    <input type="text" id="turfLocation" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="turfType" class="block text-sm font-medium">Type of Sport</label>
+                    <select id="turfType" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                        <option>5-a-side Football</option>
+                        <option>7-a-side Football</option>
+                        <option>Box Cricket</option>
+                        <option>Badminton</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="turfDescription" class="block text-sm font-medium">Description</label>
+                    <textarea id="turfDescription" rows="3" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"></textarea>
+                </div>
+                <div>
+                     <label class="block text-sm font-medium">Photos</label>
+                     <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                        <div class="space-y-1 text-center">
+                            <i class="fas fa-cloud-upload-alt fa-3x text-gray-400"></i>
+                            <div class="flex text-sm text-gray-600">
+                                <label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-green-600 hover:text-green-500 focus-within:outline-none">
+                                    <span>Upload files</span>
+                                    <input id="file-upload" name="file-upload" type="file" class="sr-only" multiple>
+                                </label>
+                                <p class="pl-1">or drag and drop</p>
+                            </div>
+                            <p class="text-xs text-gray-500">PNG, JPG up to 10MB</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Amenities</label>
+                    <div id="amenities-container" class="mt-2 grid grid-cols-2 md:grid-cols-3 gap-2">
+                        <!-- Checkboxes here -->
+                    </div>
+                </div>
+                <div>
+                    <label for="turfSlotDuration" class="block text-sm font-medium">Slot Duration (minutes)</label>
+                    <select id="turfSlotDuration" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                        <option value="30">30</option>
+                        <option value="60" selected>60</option>
+                        <option value="90">90</option>
+                    </select>
+                </div>
+
+                <div class="mt-8 flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" id="cancelTurfForm" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600">Save Turf</button>
+                </div>
+            </form>
+       </div>
+    </div>
+    <div id="blockerModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md mx-4">
+            <h2 class="text-2xl font-bold mb-4">Block Availability for <span id="blockerDate"></span></h2>
+            <div class="space-y-4">
+                <div>
+                    <input type="checkbox" id="blockEntireDay" class="h-4 w-4 text-green-600 border-gray-300 rounded focus:ring-green-500">
+                    <label for="blockEntireDay" class="ml-2 text-sm font-medium">Block entire day</label>
+                </div>
+                <div id="time-slot-blocker" class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="blockStartTime" class="block text-sm font-medium">Start Time</label>
+                        <input type="time" id="blockStartTime" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                    </div>
+                    <div>
+                        <label for="blockEndTime" class="block text-sm font-medium">End Time</label>
+                        <input type="time" id="blockEndTime" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                    </div>
+                </div>
+                 <div>
+                    <label for="blockReason" class="block text-sm font-medium">Reason (for internal note)</label>
+                    <input type="text" id="blockReason" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm" placeholder="e.g., Private Tournament">
+                </div>
+            </div>
+            <div class="mt-8 flex justify-end space-x-3">
+                <button id="closeBlockerModal" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                <button class="px-4 py-2 bg-red-500 text-white font-semibold rounded-lg hover:bg-red-600">Apply Block</button>
+            </div>
+        </div>
+    </div>
+    <div id="priceRuleModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-lg mx-4">
+            <h2 class="text-2xl font-bold mb-4">Add New Pricing Rule</h2>
+            <div class="space-y-4">
+                <p class="text-sm">If the following conditions are met...</p>
+                <div>
+                    <label class="block text-sm font-medium">Day of the Week</label>
+                    <div id="days-selector" class="flex flex-wrap gap-2 mt-1">
+                        <!-- Day buttons here -->
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="ruleStartTime" class="block text-sm font-medium">Start Time</label>
+                        <input type="time" id="ruleStartTime" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                    </div>
+                    <div>
+                        <label for="ruleEndTime" class="block text-sm font-medium">End Time</label>
+                        <input type="time" id="ruleEndTime" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                    </div>
+                </div>
+                 <p class="text-sm">...then apply this price:</p>
+                <div>
+                    <label for="rulePrice" class="block text-sm font-medium text-gray-700">Price per Slot</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center"><span class="text-gray-500 sm:text-sm">₹</span></div>
+                        <input type="number" id="rulePrice" class="block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm pl-7" placeholder="1500" required>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-end space-x-3">
+                <button id="closePriceRuleModal" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                <button class="px-4 py-2 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600">Save Rule</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // --- MOCK DATA ---
+        let turfs = [
+            { id: 1, name: 'Central Arena - 5s Football', type: '5-a-side Football', status: 'Active', location: 'Kochi', description: 'FIFA-approved grass.', amenities: ['Floodlights', 'Parking'], slotDuration: 60, basePrice: 1200 },
+            { id: 2, name: 'North End Cricket Nets', type: 'Box Cricket', status: 'Active', location: 'Ernakulam', description: 'Professional grade nets.', amenities: ['Parking', 'Drinking Water'], slotDuration: 60, basePrice: 1000 },
+            { id: 3, name: 'Southside Shuttlers', type: 'Badminton', status: 'Inactive', location: 'Thrissur', description: 'Wooden courts.', amenities: ['Changing Room', 'Washroom'], slotDuration: 60, basePrice: 800 }
+        ];
+        
+        const allAmenities = ['Floodlights', 'Changing Room', 'Parking', 'Drinking Water', 'Washroom', 'Gallery'];
+        
+        let pricingRules = {
+            1: [ { days: ['Sat', 'Sun'], time: {start: '00:00', end: '23:59'}, price: 1600 }],
+            2: [ 
+                { days: ['Sat', 'Sun'], time: {start: '00:00', end: '23:59'}, price: 1500 },
+                { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], time: {start: '18:00', end: '22:00'}, price: 1800 }
+            ]
+        };
+        
+        // --- DOM ELEMENTS ---
+        const pageHeader = document.getElementById('page-header');
+        const turfListView = document.getElementById('turfListView');
+        const scheduleView = document.getElementById('scheduleView');
+        const pricingView = document.getElementById('pricingView');
+        const turfTableBody = document.getElementById('turf-table-body');
+        const addNewTurfBtn = document.getElementById('addNewTurfBtn');
+        const turfModal = document.getElementById('turfModal');
+        const closeTurfModalBtn = document.getElementById('closeTurfModal');
+        const cancelTurfFormBtn = document.getElementById('cancelTurfForm');
+        const turfForm = document.getElementById('turfForm');
+        const turfModalTitle = document.getElementById('turfModalTitle');
+        const amenitiesContainer = document.getElementById('amenities-container');
+
+        let currentTurfId = null; 
+
+        // --- WRAP ALL FUNCTIONS INSIDE THIS SCOPE TO AVOID REFERENCE ERRORS ---
+        
+        function showView(viewToShow) {
+            turfListView.classList.add('hidden');
+            scheduleView.classList.add('hidden');
+            pricingView.classList.add('hidden');
+            addNewTurfBtn.classList.remove('hidden');
+            if (viewToShow === 'schedule') {
+                scheduleView.classList.remove('hidden');
+            } else if (viewToShow === 'pricing') {
+                pricingView.classList.remove('hidden');
+            } else {
+                turfListView.classList.remove('hidden');
+            }
+        }
+
+        function renderTurfList() {
+            turfTableBody.innerHTML = '';
+            turfs.forEach(turf => {
+                const row = document.createElement('tr');
+                row.className = 'bg-white border-b';
+                row.innerHTML = `
+                    <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">${turf.name}</th>
+                    <td class="px-6 py-4">${turf.type}</td>
+                    <td class="px-6 py-4">
+                        <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                            <input type="checkbox" name="toggle" data-id="${turf.id}" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" ${turf.status === 'Active' ? 'checked' : ''}/>
+                            <label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+                        </div>
+                        <span class="status-text text-gray-700">${turf.status}</span>
+                    </td>
+                    <td class="px-6 py-4 text-center space-x-2">
+                        <button data-id="${turf.id}" class="edit-btn font-medium text-blue-600 hover:underline">Edit</button>
+                        <button data-id="${turf.id}" class="schedule-btn font-medium text-green-600 hover:underline">Schedule</button>
+                        <button data-id="${turf.id}" class="pricing-btn font-medium text-purple-600 hover:underline">Pricing</button>
+                    </td>
+                `;
+                turfTableBody.appendChild(row);
+            });
+        }
+        
+        function showTurfListView() {
+            currentTurfId = null;
+            pageHeader.innerHTML = `
+                <h1 class="text-2xl font-bold">Turf Management</h1>
+                <p class="text-sm text-gray-500">Add, edit, and manage all your turf properties.</p>
+            `;
+            renderTurfList();
+            showView('list');
+        }
+
+        function navigateToSchedule(turfId) {
+            currentTurfId = turfId;
+            const turf = turfs.find(t => t.id === turfId);
+            pageHeader.innerHTML = `
+                <h1 class="text-2xl font-bold">${turf.name}</h1>
+                <p class="text-sm text-gray-500"><a href="#" id="backToTurfsLink" class="text-green-600 hover:underline">All Turfs</a> &gt; Schedule Management</p>
+            `;
+            document.getElementById('backToTurfsLink').addEventListener('click', (e) => { e.preventDefault(); showTurfListView(); });
+            addNewTurfBtn.classList.add('hidden');
+            renderWeeklySchedule();
+            renderCalendar();
+            showView('schedule');
+        }
+
+        function navigateToPricing(turfId) {
+            currentTurfId = turfId;
+            const turf = turfs.find(t => t.id === turfId);
+            pageHeader.innerHTML = `
+                <h1 class="text-2xl font-bold">${turf.name}</h1>
+                <p class="text-sm text-gray-500"><a href="#" id="backToTurfsLink" class="text-green-600 hover:underline">All Turfs</a> &gt; Pricing Management</p>
+            `;
+            document.getElementById('backToTurfsLink').addEventListener('click', (e) => { e.preventDefault(); showTurfListView(); });
+            addNewTurfBtn.classList.add('hidden');
+            renderPricingRules();
+            showView('pricing');
+        }
+
+        function openTurfModal(turf = null) {
+            turfForm.reset();
+            populateAmenities();
+            if (turf) {
+                turfModalTitle.textContent = 'Edit Turf';
+                document.getElementById('turfId').value = turf.id;
+                document.getElementById('turfName').value = turf.name;
+                document.getElementById('turfLocation').value = turf.location;
+                document.getElementById('turfType').value = turf.type;
+                document.getElementById('turfDescription').value = turf.description;
+                document.getElementById('turfSlotDuration').value = turf.slotDuration;
+                document.querySelectorAll('#amenities-container input').forEach(checkbox => {
+                    checkbox.checked = turf.amenities.includes(checkbox.value);
+                });
+            } else {
+                turfModalTitle.textContent = 'Add New Turf';
+                document.getElementById('turfId').value = '';
+            }
+            turfModal.classList.remove('hidden');
+        }
+
+        function closeTurfModal() {
+            turfModal.classList.add('hidden');
+        }
+        
+        function populateAmenities() {
+            amenitiesContainer.innerHTML = '';
+            allAmenities.forEach(amenity => {
+                amenitiesContainer.innerHTML += `
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" value="${amenity}" class="h-4 w-4 text-green-600 border-gray-300 rounded focus:ring-green-500">
+                        <span>${amenity}</span>
+                    </label>
+                `;
+            });
+        }
+
+        function renderWeeklySchedule() {
+            const scheduleBody = document.getElementById('weekly-schedule-body');
+            scheduleBody.innerHTML = '';
+            const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            days.forEach(day => {
+                const isClosed = day === 'Wednesday'; // Mock data
+                scheduleBody.innerHTML += `
+                    <tr class="border-b">
+                        <td class="px-4 py-2 font-medium">${day}</td>
+                        <td class="px-4 py-2"><input type="checkbox" ${isClosed ? '' : 'checked'}> Open</td>
+                        <td class="px-4 py-2"><input type="time" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm" value="06:00" ${isClosed ? 'disabled' : ''}></td>
+                        <td class="px-4 py-2"><input type="time" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm" value="23:00" ${isClosed ? 'disabled' : ''}></td>
+                    </tr>
+                `;
+            });
+        }
+        
+        let date = new Date();
+
+        function renderCalendar() {
+             const calendar = document.getElementById('calendar');
+             const monthYearEl = document.getElementById('calendar-month-year');
+             // ... Calendar logic ...
+        }
+        
+        function openBlockerModal(day) { /* ... */ }
+        function renderPricingRules() { /* ... */ }
+        function openPriceRuleModal() { /* ... */ }
+
+
+        // --- EVENT LISTENERS ---
+        addNewTurfBtn.addEventListener('click', () => openTurfModal());
+        closeTurfModalBtn.addEventListener('click', closeTurfModal);
+        cancelTurfFormBtn.addEventListener('click', closeTurfModal);
+        turfModal.addEventListener('click', e => { if (e.target === turfModal) closeTurfModal(); });
+
+        turfForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('turfId').value;
+            const selectedAmenities = Array.from(document.querySelectorAll('#amenities-container input:checked')).map(cb => cb.value);
+
+            const turfData = {
+                name: document.getElementById('turfName').value,
+                location: document.getElementById('turfLocation').value,
+                type: document.getElementById('turfType').value,
+                description: document.getElementById('turfDescription').value,
+                slotDuration: parseInt(document.getElementById('turfSlotDuration').value),
+                amenities: selectedAmenities,
+                status: 'Active'
+            };
+
+            if (id) {
+                const index = turfs.findIndex(t => t.id == id);
+                turfs[index] = { ...turfs[index], ...turfData };
+            } else {
+                turfData.id = Date.now();
+                turfData.basePrice = 1000;
+                turfs.push(turfData);
+            }
+
+            renderTurfList();
+            closeTurfModal();
+        });
+        
+        turfTableBody.addEventListener('click', (e) => {
+            const button = e.target.closest('button');
+            const toggle = e.target.closest('input[type="checkbox"]');
+
+            if (button) {
+                const id = parseInt(button.dataset.id);
+                if (!id) return;
+                if (button.classList.contains('edit-btn')) {
+                    openTurfModal(turfs.find(t => t.id === id));
+                } else if (button.classList.contains('schedule-btn')) {
+                    navigateToSchedule(id);
+                } else if (button.classList.contains('pricing-btn')) {
+                    navigateToPricing(id);
+                }
+            }
+            
+            if (toggle && toggle.classList.contains('toggle-checkbox')) {
+                const id = parseInt(toggle.dataset.id);
+                const turf = turfs.find(t => t.id === id);
+                turf.status = toggle.checked ? 'Active' : 'Inactive';
+                toggle.closest('td').querySelector('.status-text').textContent = turf.status;
+            }
+        });
+
+        // document.getElementById('closeBlockerModal').addEventListener('click', () => document.getElementById('blockerModal').classList.add('hidden'));
+        // document.getElementById('addPriceRuleBtn').addEventListener('click', openPriceRuleModal);
+        // document.getElementById('closePriceRuleModal').addEventListener('click', () => document.getElementById('priceRuleModal').classList.add('hidden'));
+        
+        // --- INITIALIZATION ---
+        showTurfListView();
+        
+    });
+    </script>
+</body>
+</html>
+
+
+

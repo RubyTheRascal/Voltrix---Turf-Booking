@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Admin Panel</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel = "stylesheet" href = "/styles/admin-style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header class="profile-header">
+            <a href="users.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to All Users</a>
+            <h1>User Profile: Arun Kumar</h1>
+        </header>
+
+        <div class="profile-grid">
+            <aside class="profile-details-sidebar">
+                <div class="card">
+                    <h2>User Details</h2>
+                    <ul class="profile-details-list">
+                        <li><span>Full Name:</span> <strong>Arun Kumar</strong></li>
+                        <li><span>Email:</span> <strong>arun.k@example.com</strong></li>
+                        <li><span>Phone:</span> <strong>+91 9876543210</strong></li>
+                        <li><span>Registered:</span> <strong>Sep 15, 2025</strong></li>
+                    </ul>
+
+                    <div class="admin-notes">
+                        <h3>Admin Notes</h3>
+                        <textarea placeholder="Add private notes here..."></textarea>
+                    </div>
+
+                    <div class="admin-actions">
+                        <h3>Actions</h3>
+                        <button class="btn btn-secondary"><i class="fas fa-edit"></i> Edit User Details</button>
+                        <button class="btn btn-warning"><i class="fas fa-key"></i> Send Password Reset</button>
+                        <button class="btn btn-danger"><i class="fas fa-user-slash"></i> Suspend User</button>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="profile-activity">
+                <div class="card">
+                    <div class="tabs">
+                        <button class="tab-link active" onclick="openTab(event, 'BookingHistory')">Booking History</button>
+                        <button class="tab-link" onclick="openTab(event, 'PaymentHistory')">Payment History</button>
+                        <button class="tab-link" onclick="openTab(event, 'ActivityLog')">Activity Log</button>
+                    </div>
+
+                    <div id="BookingHistory" class="tab-content active booking-history-list">
+                        <h3>Booking History</h3>
+                        <ul>
+                            <li><strong>Upcoming:</strong> Football Turf - Sep 21, 2025 at 7:00 PM (Confirmed)</li>
+                            <li><strong>Completed:</strong> Cricket Nets - Sep 14, 2025 at 6:00 PM</li>
+                            <li><strong>Cancelled:</strong> Football Turf - Sep 1, 2025 at 8:00 PM</li>
+                            </ul>
+                    </div>
+
+                    <div id="PaymentHistory" class="tab-content">
+                        <h3>Payment History</h3>
+                        <table class="data-table">
+                            <thead><tr><th>Date</th><th>Amount</th><th>Booking ID</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr><td>Sep 15, 2025</td><td>₹1500</td><td>BK-1024</td><td><span class="status status-active">Success</span></td></tr>
+                                <tr><td>Sep 8, 2025</td><td>₹1200</td><td>BK-0988</td><td><span class="status status-active">Success</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="ActivityLog" class="tab-content">
+                        <h3>Activity Log</h3>
+                         <ul>
+                            <li>Sep 15, 2025 - Profile Updated</li>
+                            <li>Sep 15, 2025 - New Booking Created</li>
+                            <li>Sep 1, 2025 - Password Reset Request</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>

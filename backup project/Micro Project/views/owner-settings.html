@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Settings - Turf Owner Portal</title>
+    <link rel="stylesheet" href="/styles/owner-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>.toggle-switch { position: relative; display: inline-block; width: 60px; height: 34px; } .toggle-switch input { opacity: 0; width: 0; height: 0; } .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; } .slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; } input:checked + .slider { background-color: var(--success-color); } input:checked + .slider:before { transform: translateX(26px); }</style>
+</head>
+<body>
+     <aside class="sidebar">
+        <!-- Sidebar content copied from dashboard -->
+        <div class="sidebar-header"><h2>My Turf Portal</h2></div>
+        <ul class="sidebar-nav">
+            <li class="nav-item"><a href="owner-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="owner-calendar.html"><i class="fas fa-calendar-alt"></i> Booking Calendar</a></li>
+            <li class="nav-item"><a href="owner-turf-management.html"><i class="fas fa-futbol"></i> Turf Management</a></li>
+            <li class="nav-item"><a href="owner-revenue.html"><i class="fas fa-wallet"></i> Revenue & Payouts</a></li>
+            <li class="nav-item"><a href="owner-reviews.html"><i class="fas fa-star"></i> Customer Reviews</a></li>
+            <li class="nav-item"><a href="owner-settings.html" class="active"><i class="fas fa-cog"></i> Settings</a></li>
+            <li class = "nav-item"><a href="/views/login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+     <main class="main-content">
+        <div class="container">
+            <header class="page-header"><h1>Settings</h1></header>
+            <div class="card" style="margin-bottom: 25px;">
+                <h2>Profile Information</h2>
+                <form>
+                    <div class="form-group"><label>Your Name</label><input type="text" value="Sanjay Patel"></div>
+                    <div class="form-group"><label>Contact Phone</label><input type="text" value="+91 9123456789"></div>
+                    <div class="form-group"><label>Change Password</label><input type="password" placeholder="Enter new password"></div>
+                    <button class="btn btn-primary"><i class="fas fa-save"></i> Save Profile</button>
+                </form>
+            </div>
+             <div class="card">
+                <h2>Notification Preferences</h2>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+                    <span>Receive Email for New Bookings</span>
+                    <label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+                    <span>Receive SMS for New Bookings</span>
+                    <label class="toggle-switch"><input type="checkbox"><span class="slider"></span></label>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

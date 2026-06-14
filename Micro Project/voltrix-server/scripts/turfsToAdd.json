@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Central Arena - 5s Football",
+    "location": "Alappuzha",
+    "type": "5-a-side Football",
+    "description": "FIFA-approved grass.",
+    "amenities": ["Floodlights", "Parking"],
+    "photos": ["/images/download (1).jpeg"],
+    "slotDuration": 60,
+    "standardRate": 1200,
+    "basePrice": 1200,
+    "peakPricingRule": { "days": ["Sat", "Sun"], "startTime": "00:00", "endTime": "23:59", "rate": 1600 },
+    "operatingHours": {},
+    "blockedDates": [],
+    "status": "Active"
+  },
+  {
+    "name": "North End Cricket Nets",
+    "location": "Ernakulam",
+    "type": "Box Cricket",
+    "description": "Professional grade nets.",
+    "amenities": ["Parking", "Drinking Water"],
+    "photos": ["/images/download (3).jpeg"],
+    "slotDuration": 60,
+    "standardRate": 1000,
+    "basePrice": 1000,
+    "peakPricingRule": {},
+    "operatingHours": {},
+    "blockedDates": [],
+    "status": "Active"
+  }
+]

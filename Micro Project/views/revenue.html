@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Turf Booking - Revenue Reports</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="flex h-screen bg-gray-100">
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1>
+            </div>
+            <ul class="flex flex-col py-4">
+                <li><a href="admindashboard.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span><span class="text-sm font-medium">Dashboard</span></a></li>
+                <li><a href="admin-bookings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span><span class="text-sm font-medium">Bookings</span></a></li>
+                <li><a href="revenue.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-800 bg-gray-100 border-l-4 border-green-500"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-chart-pie"></i></span><span class="text-sm font-medium">Revenue Reports</span></a></li>
+                <li><a href="turfs-add-delete.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span><span class="text-sm font-medium">Turfs</span></a></li>
+                <li><a href="users.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span><span class="text-sm font-medium">Users</span></a></li>
+                <li><a href="admin-settings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span><span class="text-sm font-medium">Settings</span></a></li>
+                <li><a href="login.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span><span class="text-sm font-medium">Logout</span></a></li>
+            </ul>
+        </div>
+
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-10">
+                <div><h1 class="text-2xl font-bold">Revenue Reports</h1></div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button id="notificationBtn" class="p-2 rounded-full hover:bg-gray-100 focus:outline-none">
+                            <i class="fas fa-bell text-gray-600"></i>
+                            <span id="notification-dot" class="absolute top-2 right-2 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white hidden"></span>
+                        </button>
+                        <div id="notificationPanel" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-lg shadow-xl z-20 border">
+                            <div class="p-4 border-b flex justify-between items-center">
+                                <h3 class="font-semibold text-gray-800">Notifications</h3>
+                                <button id="mark-all-read-btn" class="text-xs text-indigo-600 hover:underline">Mark all as read</button>
+                            </div>
+                            <ul id="notification-list" class="divide-y max-h-96 overflow-y-auto">
+                                </ul>
+                            <div class="p-2 text-center border-t bg-gray-50 rounded-b-lg">
+                                <a href="admin-notifications.html" class="text-sm text-indigo-600 hover:underline font-medium">View All Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=A" alt="Admin" class="w-10 h-10 rounded-full">
+                        <div>
+                            <p class="font-semibold">Admin User</p>
+                            <p class="text-xs text-gray-500">Super Admin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <div class="bg-white p-4 rounded-xl shadow-md mb-8">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                        <div>
+                            <label for="turfFilter" class="block text-sm font-medium text-gray-700">Filter by Turf</label>
+                            <select id="turfFilter" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="all">All Turfs</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="dateStart" class="block text-sm font-medium text-gray-700">Start Date</label>
+                            <input type="date" id="dateStart" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="dateEnd" class="block text-sm font-medium text-gray-700">End Date</label>
+                            <input type="date" id="dateEnd" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" disabled>
+                        </div>
+                        <button id="apply-filters-btn" class="w-full bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-600 transition duration-200">Apply Filters</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-md"><h3 class="text-gray-500 text-sm">Total Revenue</h3><p id="total-revenue" class="text-3xl font-bold text-green-600 mt-1">₹0</p></div>
+                    <div class="bg-white p-6 rounded-xl shadow-md"><h3 class="text-gray-500 text-sm">Total Bookings</h3><p id="total-bookings" class="text-3xl font-bold mt-1">0</p></div>
+                    <div class="bg-white p-6 rounded-xl shadow-md"><h3 class="text-gray-500 text-sm">Avg. Revenue / Booking</h3><p id="avg-revenue" class="text-3xl font-bold mt-1">₹0</p></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-md">
+                        <h2 class="text-xl font-bold mb-4">Revenue by Turf</h2>
+                        <div id="revenueList" class="space-y-4 max-h-96 overflow-y-auto pr-2">
+                            </div>
+                    </div>
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-bold">Transaction History</h2>
+                            <button id="export-csv-btn" class="text-sm bg-green-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-600 transition duration-200">
+                                <i class="fas fa-file-excel mr-2"></i>Export to CSV
+                            </button>
+                        </div>
+                        <div class="overflow-auto max-h-96">
+                            <table class="w-full text-sm text-left text-gray-500">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 sticky top-0">
+                                    <tr><th scope="col" class="px-6 py-3">Date</th><th scope="col" class="px-6 py-3">Booking ID</th><th scope="col" class="px-6 py-3">Customer</th><th scope="col" class="px-6 py-3">Turf</th><th scope="col" class="px-6 py-3">Amount</th></tr>
+                                </thead>
+                                <tbody id="transaction-history-body">
+                                   </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="turf-details-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 w-11/12 md:w-1/3">
+            <div class="flex justify-between items-center">
+                <h2 id="modal-turf-name" class="text-2xl font-bold"></h2>
+                <button id="close-modal-btn" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+            </div>
+            <div class="border-t border-gray-200 my-4"></div>
+            <div class="space-y-4">
+                <div><h3 class="text-gray-500 text-sm">Total Revenue</h3><p id="modal-turf-revenue" class="text-3xl font-bold text-green-600 mt-1"></p></div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div><h3 class="text-gray-500 text-sm">Total Bookings</h3><p id="modal-turf-bookings" class="text-2xl font-bold mt-1"></p></div>
+                    <div><h3 class="text-gray-500 text-sm">Avg. Revenue / Booking</h3><p id="modal-turf-avg" class="text-2xl font-bold mt-1"></p></div>
+                </div>
+                <div class="border-t border-gray-200 pt-4">
+                    <h3 class="text-lg font-semibold mb-2">Key Insights</h3>
+                    <div class="flex items-center bg-gray-50 p-3 rounded-lg">
+                        <i class="fas fa-clock text-blue-500 text-2xl mr-4"></i>
+                        <div>
+                            <p class="text-gray-500 text-sm">Most Popular Slot</p>
+                            <p id="modal-turf-slot" class="font-bold"></p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="border-t border-gray-200 pt-4 text-center">
+                    <a href="turfs-add-delete.html" class="w-full inline-block bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-600 transition duration-200">
+                        <i class="fas fa-edit mr-2"></i>Manage Turf
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+        const turfs = JSON.parse(localStorage.getItem('turfs')) || [];
+        let currentFilteredBookings = [];
+        let currentTurfStats = [];
+
+        // DOM References
+        const turfFilter = document.getElementById('turfFilter');
+        const dateStart = document.getElementById('dateStart');
+        const dateEnd = document.getElementById('dateEnd');
+        const applyFiltersBtn = document.getElementById('apply-filters-btn');
+        const exportCsvBtn = document.getElementById('export-csv-btn');
+        const totalRevenueEl = document.getElementById('total-revenue');
+        const totalBookingsEl = document.getElementById('total-bookings');
+        const avgRevenueEl = document.getElementById('avg-revenue');
+        const revenueListContainer = document.getElementById('revenueList');
+        const transactionHistoryBody = document.getElementById('transaction-history-body');
+        
+        // Modal DOM References
+        const modal = document.getElementById('turf-details-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalTurfName = document.getElementById('modal-turf-name');
+        const modalTurfRevenue = document.getElementById('modal-turf-revenue');
+        const modalTurfBookings = document.getElementById('modal-turf-bookings');
+        const modalTurfAvg = document.getElementById('modal-turf-avg');
+        const modalTurfSlot = document.getElementById('modal-turf-slot');
+
+        // --- INITIALIZATION ---
+        
+        turfs.forEach(turf => {
+            const option = document.createElement('option');
+            option.value = turf.name;
+            option.textContent = turf.name;
+            turfFilter.appendChild(option);
+        });
+
+        dateStart.addEventListener('change', () => {
+            if (dateStart.value) {
+                dateEnd.disabled = false;
+                dateEnd.min = dateStart.value;
+            } else {
+                dateEnd.disabled = true;
+                dateEnd.value = '';
+            }
+        });
+
+        // --- CORE FUNCTIONALITY ---
+
+        function updateDashboard() {
+            const selectedTurf = turfFilter.value;
+            const startDate = dateStart.value;
+            const endDate = dateEnd.value;
+
+            let filteredBookings = bookings.filter(b => b.paymentStatus === 'paid');
+
+            if (selectedTurf !== 'all') {
+                filteredBookings = filteredBookings.filter(b => b.turfName === selectedTurf);
+            }
+
+            if (startDate && endDate) {
+                filteredBookings = filteredBookings.filter(b => b.date >= startDate && b.date <= endDate);
+            }
+            
+            currentFilteredBookings = filteredBookings;
+
+            const pricePerBooking = 1500; 
+            const totalRevenue = filteredBookings.length * pricePerBooking;
+            const totalBookings = filteredBookings.length;
+            const avgRevenue = totalBookings > 0 ? (totalRevenue / totalBookings) : 0;
+
+            const formatCurrency = (amount) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }).format(amount);
+            
+            totalRevenueEl.textContent = formatCurrency(totalRevenue);
+            totalBookingsEl.textContent = totalBookings;
+            avgRevenueEl.textContent = formatCurrency(avgRevenue);
+
+            renderRevenueByTurf(filteredBookings, pricePerBooking);
+            renderTransactionHistory(filteredBookings, pricePerBooking);
+        }
+
+        function renderRevenueByTurf(filteredBookings, price) {
+            revenueListContainer.innerHTML = '';
+            if (filteredBookings.length === 0) {
+                 revenueListContainer.innerHTML = `<p class="text-gray-500 text-center">No revenue data for this period.</p>`;
+                 return;
+            }
+
+            const turfStats = {};
+            filteredBookings.forEach(b => {
+                if (!turfStats[b.turfName]) {
+                    turfStats[b.turfName] = { revenue: 0, bookings: 0, slots: {} };
+                }
+                turfStats[b.turfName].revenue += price;
+                turfStats[b.turfName].bookings++;
+                turfStats[b.turfName].slots[b.time] = (turfStats[b.turfName].slots[b.time] || 0) + 1;
+            });
+            
+            const turfDataArray = Object.entries(turfStats).map(([name, data]) => {
+                 const slotEntries = Object.entries(data.slots);
+                 let mostPopularSlot = 'N/A';
+                 if (slotEntries.length > 0) {
+                     mostPopularSlot = slotEntries.reduce((a, b) => a[1] > b[1] ? a : b)[0];
+                 }
+                 return { name, ...data, mostPopularSlot };
+            });
+
+            turfDataArray.sort((a, b) => b.revenue - a.revenue);
+            currentTurfStats = turfDataArray; // Save for modal
+            
+            const maxRevenue = turfDataArray.length > 0 ? turfDataArray[0].revenue : 0;
+            const turfColors = ['bg-blue-500', 'bg-green-500', 'bg-yellow-500', 'bg-purple-500', 'bg-pink-500'];
+
+            turfDataArray.forEach((turf, index) => {
+                const percentage = maxRevenue > 0 ? (turf.revenue / maxRevenue) * 100 : 0;
+                const color = turfColors[index % turfColors.length];
+                const listItemHTML = `
+                    <div class="p-2 rounded-lg cursor-pointer hover:bg-gray-50 turf-revenue-item" data-turf-name="${turf.name}">
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-medium text-gray-700">${turf.name}</span>
+                            <span class="text-sm font-bold text-gray-800">${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }).format(turf.revenue)}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="${color} h-2.5 rounded-full" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+                revenueListContainer.innerHTML += listItemHTML;
+            });
+        }
+
+        function renderTransactionHistory(filteredBookings, price) {
+            transactionHistoryBody.innerHTML = '';
+             if (filteredBookings.length === 0) {
+                transactionHistoryBody.innerHTML = `<tr><td colspan="5" class="text-center text-gray-500 py-8">No transactions found.</td></tr>`;
+                return;
+            }
+
+            filteredBookings
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .forEach(b => {
+                const row = `
+                    <tr class="bg-white border-b">
+                        <td class="px-6 py-4">${b.date}</td>
+                        <td class="px-6 py-4">#${b.id}</td>
+                        <td class="px-6 py-4">${b.customerName}</td>
+                        <td class="px-6 py-4">${b.turfName}</td>
+                        <td class="px-6 py-4 font-semibold">${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }).format(price)}</td>
+                    </tr>
+                `;
+                transactionHistoryBody.innerHTML += row;
+            });
+        }
+        
+        function exportToCSV() {
+            if (currentFilteredBookings.length === 0) {
+                alert("No data to export.");
+                return;
+            }
+            const pricePerBooking = 1500;
+            const headers = "Date,Booking ID,Customer,Turf,Amount";
+            const rows = currentFilteredBookings.map(b => 
+                [b.date, `#${b.id}`, b.customerName, b.turfName, pricePerBooking].join(',')
+            );
+            
+            const csvContent = "data:text/csv;charset=utf-8," + [headers, ...rows].join("\n");
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `revenue_report_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- MODAL LOGIC ---
+        function showModal(turfData) {
+            const formatCurrency = (amount) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }).format(amount);
+            const avgRevenue = turfData.bookings > 0 ? (turfData.revenue / turfData.bookings) : 0;
+
+            modalTurfName.textContent = turfData.name;
+            modalTurfRevenue.textContent = formatCurrency(turfData.revenue);
+            modalTurfBookings.textContent = turfData.bookings;
+            modalTurfAvg.textContent = formatCurrency(avgRevenue);
+            modalTurfSlot.textContent = turfData.mostPopularSlot;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function hideModal() {
+            modal.classList.add('hidden');
+        }
+        
+        // --- NOTIFICATION LOGIC ---
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationPanel = document.getElementById('notificationPanel');
+        const notificationDot = document.getElementById('notification-dot');
+        const notificationList = document.getElementById('notification-list');
+        const markAllReadBtn = document.getElementById('mark-all-read-btn');
+
+        let notifications = JSON.parse(localStorage.getItem('notifications')) || [
+             { id: 1, text: "New 5-star review from Priya S.", detail: "Great facilities and very clean.", time: "20 minutes ago", read: false, icon: 'fa-star', color: 'yellow' },
+             { id: 2, text: `Payment failed for Booking #${bookings.length > 0 ? bookings[0].id : '108'}`, detail: `Customer: ${bookings.length > 0 ? bookings[0].customerName : 'Rohan D.'}`, time: "1 hour ago", read: false, icon: 'fa-exclamation-triangle', color: 'red' }
+        ];
+
+        function renderNotifications() {
+            notificationList.innerHTML = '';
+            let unreadCount = 0;
+            if (notifications.length === 0) {
+                notificationList.innerHTML = `<li class="p-4 text-center text-sm text-gray-500">No new notifications.</li>`;
+            }
+            notifications.forEach(n => {
+                if (!n.read) unreadCount++;
+                const li = `
+                    <li class="p-4 hover:bg-gray-50 cursor-pointer ${n.read ? 'opacity-60' : ''}">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-${n.color}-100 text-${n.color}-500 flex items-center justify-center rounded-full flex-shrink-0"><i class="fas ${n.icon}"></i></div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-800">${n.text}</p>
+                                <p class="text-sm text-gray-600">${n.detail}</p>
+                                <p class="text-xs text-gray-500 mt-1">${n.time}</p>
+                            </div>
+                        </div>
+                    </li>
+                `;
+                notificationList.innerHTML += li;
+            });
+            notificationDot.classList.toggle('hidden', unreadCount === 0);
+        }
+
+        notificationBtn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            notificationPanel.classList.toggle('hidden');
+        });
+
+        markAllReadBtn.addEventListener('click', () => {
+            notifications.forEach(n => n.read = true);
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            renderNotifications();
+        });
+
+        window.addEventListener('click', (event) => {
+            if (notificationPanel && !notificationPanel.classList.contains('hidden') && !notificationPanel.contains(event.target) && !notificationBtn.contains(event.target)) {
+                notificationPanel.classList.add('hidden');
+            }
+        });
+        
+        // --- EVENT LISTENERS ---
+        applyFiltersBtn.addEventListener('click', updateDashboard);
+        exportCsvBtn.addEventListener('click', exportToCSV);
+        
+        revenueListContainer.addEventListener('click', function(event) {
+            const turfItem = event.target.closest('.turf-revenue-item');
+            if (!turfItem) return;
+            const turfName = turfItem.dataset.turfName;
+            const turfData = currentTurfStats.find(t => t.name === turfName);
+            if (turfData) {
+                showModal(turfData);
+            }
+        });
+
+        closeModalBtn.addEventListener('click', hideModal);
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                hideModal();
+            }
+        });
+
+        // --- INITIAL RENDER on page load ---
+        updateDashboard();
+        renderNotifications();
+    });
+    </script>
+    <script src="../scripts/logout-confirmation.js"></script>
+</body>
+</html>

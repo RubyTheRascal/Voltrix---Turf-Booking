@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml">
+    <title>Voltrix - Create User Account</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #166534;
+            background-image: linear-gradient(30deg, #328a54, #1b4c2d, #09180f);
+        }
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .eye-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9ca3af; /* gray-400 */
+        }
+    </style>
+</head>
+<body>
+    <div class="flex items-center justify-center h-screen p-4">
+        <div class="flex w-full max-w-4xl bg-white rounded-xl shadow-2xl overflow-hidden my-8">
+            <div class="hidden md:flex w-1/2 flex-col items-center justify-center p-12 text-center bg-gray-50">
+                 <img src="/images/Voltrix logo black.png" alt="Voltrix Logo" class="w-64 h-64 object-contain drop-shadow-lg">
+                <div class="mt-4">
+                    <h2 class="text-xl font-bold text-gray-800">VolTrix Turf Booking</h2>
+                </div>
+            </div>
+
+            <div class="w-full md:w-1/2 p-8 md:py-10 md:px-12">
+                <h2 class="text-2xl font-bold text-gray-800">CREATE USER ACCOUNT</h2>
+                <p class="text-gray-600 mt-2">Kindly enter your details to create an User account</p>
+
+                <form id="signup-form" class="mt-8 space-y-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="10 digits or 12 digits" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Create Password</label>
+                        <div class="password-wrapper mt-1">
+                            <input type="password" id="password" placeholder="Min. 8 characters, 1 number" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                            <button type="button" class="eye-btn toggle-password"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="confirm-password" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                        <div class="password-wrapper mt-1">
+                            <input type="password" id="confirm-password" placeholder="Confirm your password" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                            <button type="button" class="eye-btn toggle-password"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center pt-2">
+                        <input type="checkbox" id="terms" class="h-4 w-4 text-green-600 border-gray-300 rounded focus:ring-green-500" required>
+                        <label for="terms" class="ml-2 block text-sm text-gray-900">I agree to Terms & Conditions</label>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 px-4 mt-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition duration-300">Create</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Password validation function
+    function validatePassword(pass) {
+        if (pass.length < 8) {
+            return "Password must be at least 8 characters long.";
+        }
+        if (!/[0-9]/.test(pass)) {
+            return "Password must contain at least one number.";
+        }
+        return null;
+    }
+
+    // --- Change: Updated Phone Validation Function ---
+    function validatePhone(phone) {
+        // Check if only digits
+        if (!/^\d+$/.test(phone)) {
+            return "Phone number must contain only digits.";
+        }
+        // Check length: exactly 10 OR exactly 12
+        if (phone.length !== 10 && phone.length !== 12) {
+            return "Phone number must be exactly 10 or 12 digits long.";
+        }
+        // Optional but recommended: Check if 12-digit number starts with 91
+        if (phone.length === 12 && !phone.startsWith('91')) {
+            return "12-digit numbers should start with the country code 91.";
+        }
+        return null; // Valid
+    }
+
+
+    $(document).ready(function() {
+        // Password visibility toggle
+        $('.toggle-password').on('click', function() {
+            const passwordField = $(this).closest('.password-wrapper').find('input');
+            const icon = $(this).find('i');
+            if (passwordField.attr('type') === 'password') {
+                passwordField.attr('type', 'text');
+                icon.removeClass('fa-eye').addClass('fa-eye-slash');
+            } else {
+                passwordField.attr('type', 'password');
+                icon.removeClass('fa-eye-slash').addClass('fa-eye');
+            }
+        });
+
+        // Form submission logic
+        $('#signup-form').on('submit', function(event) {
+            event.preventDefault();
+
+            const name = $('#name').val();
+            const email = $('#email').val();
+            const phone = $('#phone').val();
+            const password = $('#password').val();
+            const confirmPassword = $('#confirm-password').val();
+
+            // Added Phone Validation
+            const phoneValidationError = validatePhone(phone);
+            if (phoneValidationError) {
+                alert(phoneValidationError);
+                return; // Stop submission
+            }
+
+            // Check passwords match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+
+            // Validate password complexity
+            const validationError = validatePassword(password);
+            if (validationError) {
+                alert(validationError);
+                return;
+            }
+
+            // Save user data and login status
+            localStorage.setItem('voltrixUserName', name);
+            localStorage.setItem('voltrixUserEmail', email);
+            localStorage.setItem('voltrixUserPhone', phone);
+            localStorage.setItem('voltrixUserRole', 'user');
+            localStorage.removeItem('voltrixBookingCancelled');
+
+            // Simulate success and redirect
+            alert('Account created successfully!');
+            window.location.href = "index.html";
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Turf Management - Turf Owner Portal</title>
+    <link rel="stylesheet" href="/styles/owner-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* --- Existing Styles --- */
+        .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 10px; }
+        .amenities-grid label { display: flex; align-items: center; gap: 10px; padding: 12px; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; cursor: pointer; transition: background-color 0.2s; }
+        .amenities-grid label:hover { background-color: #e9ecef; }
+        .amenities-grid input[type="checkbox"] { width: 18px; height: 18px; }
+        .photo-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+        .photo-item { position: relative; }
+        .photo-item img { width: 100%; height: 120px; object-fit: cover; border-radius: 6px; }
+        .photo-item .delete-btn { position: absolute; top: 5px; right: 5px; }
+        .add-photo-btn-container { display: flex; justify-content: center; align-items: center; width: 100%; height: 120px; border: 2px dashed #dee2e6; border-radius: 6px; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+        .add-photo-btn-container:hover { background-color: #f8f9fa; border-color: #007bff; }
+        .toast-notification { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: white; padding: 12px 25px; border-radius: 25px; z-index: 1001; font-size: 1rem; opacity: 0; transition: opacity 0.3s, bottom 0.3s; }
+        .toast-notification.show { opacity: 1; bottom: 30px; }
+        .operating-hours-table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+        .operating-hours-table th, .operating-hours-table td { border: 1px solid var(--border-color); padding: 10px; text-align: left; vertical-align: middle; }
+        .operating-hours-table th { background-color: var(--light-color); font-weight: 600; }
+        .operating-hours-table input[type="time"] { width: auto; padding: 5px; border-radius: 4px; border: 1px solid #ccc; }
+        .operating-hours-table input[type="checkbox"] { width: 18px; height: 18px; margin-right: 5px; }
+
+        /* --- **MODIFICATION START:** Styles for Peak Pricing Rule --- */
+        .peak-pricing-rule {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color); /* Separator */
+        }
+        .peak-pricing-rule .form-group {
+            margin-bottom: 15px; /* Adjust spacing within the rule section */
+        }
+        .time-inputs-container {
+            display: flex;
+            gap: 15px; /* Space between start and end time inputs */
+            align-items: center; /* Align items vertically */
+        }
+        .time-inputs-container .form-group {
+            flex: 1; /* Make time inputs take equal space */
+            margin-bottom: 0; /* Remove bottom margin as they are side-by-side */
+        }
+        .days-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .days-selector label {
+            display: inline-flex; /* Use inline-flex for alignment */
+            align-items: center;
+            background-color: #f1f1f1;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .days-selector input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        /* --- **MODIFICATION END:** Styles for Peak Pricing Rule --- */
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        
+        <div class="sidebar-header"><h2>My Turf Portal</h2></div>
+        <ul class="sidebar-nav">
+            <li class="nav-item"><a href="owner-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="owner-calendar.html"><i class="fas fa-calendar-alt"></i> Booking Calendar</a></li>
+            <li class="nav-item"><a href="owner-turf-management.html" class="active"><i class="fas fa-futbol"></i> Turf Management</a></li>
+            <li class="nav-item"><a href="owner-revenue.html"><i class="fas fa-wallet"></i> Revenue & Payouts</a></li>
+            <li class="nav-item"><a href="owner-reviews.html"><i class="fas fa-star"></i> Customer Reviews</a></li>
+            <li class="nav-item"><a href="owner-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+            <li class = "nav-item"><a href="/views/login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header"><h1>Turf & Pricing Management</h1></header>
+
+            
+            <div class="card">
+                <h2>Edit Turf Details</h2>
+                <form id="details-form">
+                    <div class="form-group"><label>Turf Name</label><input type="text" id="turfNameInput"></div>
+                    <div class="form-group"><label>Description</label><textarea rows="4" id="descriptionInput"></textarea></div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Details</button>
+                </form>
+            </div>
+
+            
+            <div class="card" style="margin-top: 25px;">
+                <h2>Manage Amenities</h2>
+                <form id="amenities-form">
+                    <div class="amenities-grid">
+                        <label><input type="checkbox" name="amenity" value="Floodlights"> <i class="fas fa-lightbulb"></i> Floodlights</label>
+                        <label><input type="checkbox" name="amenity" value="Parking"> <i class="fas fa-parking"></i> Parking</label>
+                        <label><input type="checkbox" name="amenity" value="Drinking Water"> <i class="fas fa-tint"></i> Drinking Water</label>
+                        <label><input type="checkbox" name="amenity" value="Restrooms"> <i class="fas fa-restroom"></i> Restrooms</label>
+                        <label><input type="checkbox" name="amenity" value="Bibs Provided"> <i class="fas fa-tshirt"></i> Bibs Provided</label>
+                        <label><input type="checkbox" name="amenity" value="First-Aid Kit"> <i class="fas fa-first-aid"></i> First-Aid Kit</label>
+                        <label><input type="checkbox" name="amenity" value="Changing Rooms"> <i class="fas fa-door-open"></i> Changing Rooms</label>
+                        <label><input type="checkbox" name="amenity" value="Scoreboard"> <i class="fas fa-clipboard-list"></i> Scoreboard</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 20px;"><i class="fas fa-save"></i> Save Amenities</button>
+                </form>
+            </div>
+
+            
+            <div class="card" style="margin-top: 25px;">
+                <h2>Photo Gallery</h2>
+                <div class="photo-gallery"></div>
+                <input type="file" id="photoUpload" multiple accept="image/*" style="display: none;">
+            </div>
+
+            
+            <div class="card" style="margin-top: 25px;">
+                <h2>Pricing Control</h2>
+                <form id="pricing-form">
+                    
+                    <div class="form-group">
+                        <label for="standardRateInput">Standard Hourly Rate (₹)</label>
+                        <input type="number" id="standardRateInput" placeholder="e.g., 1200">
+                    </div>
+
+                    
+                    <div class="peak-pricing-rule">
+                        <label style="font-weight: 600; display: block; margin-bottom: 10px;">Peak Pricing Rule (Optional)</label>
+
+                        
+                        <div class="form-group">
+                            <label for="peakRateInput">Peak Hourly Rate (₹)</label>
+                            <input type="number" id="peakRateInput" placeholder="e.g., 1500">
+                        </div>
+
+                        
+                        <div class="form-group">
+                            <label>Peak Time Range</label>
+                            <div class="time-inputs-container">
+                                <div class="form-group">
+                                    <label for="peakStartTime" style="font-size: 0.9em; margin-bottom: 2px;">Start Time</label>
+                                    <input type="time" id="peakStartTime">
+                                </div>
+                                <div class="form-group">
+                                    <label for="peakEndTime" style="font-size: 0.9em; margin-bottom: 2px;">End Time</label>
+                                    <input type="time" id="peakEndTime">
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="form-group">
+                            <label>Peak Days</label>
+                            <div class="days-selector">
+                                <label><input type="checkbox" name="peakDay" value="Mon"> Mon</label>
+                                <label><input type="checkbox" name="peakDay" value="Tue"> Tue</label>
+                                <label><input type="checkbox" name="peakDay" value="Wed"> Wed</label>
+                                <label><input type="checkbox" name="peakDay" value="Thu"> Thu</label>
+                                <label><input type="checkbox" name="peakDay" value="Fri"> Fri</label>
+                                <label><input type="checkbox" name="peakDay" value="Sat"> Sat</label>
+                                <label><input type="checkbox" name="peakDay" value="Sun"> Sun</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="margin-top: 20px;"><i class="fas fa-save"></i> Save Pricing</button>
+                </form>
+            </div>
+            
+
+
+           
+            <div class="card" style="margin-top: 25px;" id="operating-hours-management">
+                <h2>Manage Operating Hours</h2>
+                <form id="operating-hours-form">
+                    <table class="operating-hours-table">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Status</th>
+                                <th>Opening Time</th>
+                                <th>Closing Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="operating-hours-body">
+                            
+                        </tbody>
+                    </table>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 20px;"><i class="fas fa-save"></i> Save Operating Hours</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Utility Functions (Existing) ---
+        const showToast = (message) => { /* ... unchanged ... */
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        };
+        const getTurfData = () => JSON.parse(localStorage.getItem('turfDetails')) || {};
+        const saveTurfData = (data) => localStorage.setItem('turfDetails', JSON.stringify(data));
+
+        // --- UI Rendering Functions ---
+        // renderPhotoGallery (Existing)
+        const renderPhotoGallery = (photos = []) => { /* ... unchanged ... */
+            const photoGallery = document.querySelector('.photo-gallery');
+            photoGallery.innerHTML = '';
+            photos.forEach(photoName => {
+                const photoHTML = `<div class="photo-item"><img src="https://placehold.co/400x300/28a745/white?text=Turf+Photo" alt="${photoName}"><button class="delete-btn btn btn-danger btn-sm">&times;</button></div>`;
+                photoGallery.insertAdjacentHTML('beforeend', photoHTML);
+            });
+            const addPhotoBtnHTML = `<div class="photo-item"><div class="add-photo-btn-container" id="addPhotoButton"><i class="fas fa-plus fa-2x" style="color: #6c757d;"></i></div></div>`;
+            photoGallery.insertAdjacentHTML('beforeend', addPhotoBtnHTML);
+        };
+        // renderOperatingHours (Existing)
+        const renderOperatingHours = (operatingHours = {}) => { /* ... unchanged ... */
+            const operatingHoursBody = document.getElementById('operating-hours-body');
+            operatingHoursBody.innerHTML = ''; // Clear existing rows
+            const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const defaultOpen = '06:00';
+            const defaultClose = '23:00';
+
+            days.forEach(day => {
+                const dayLower = day.toLowerCase();
+                const dayData = operatingHours[dayLower] || { isOpen: true, open: defaultOpen, close: defaultClose };
+                const isChecked = dayData.isOpen ? 'checked' : '';
+                const isDisabled = dayData.isOpen ? '' : 'disabled';
+
+                const rowHTML = `
+                    <tr data-day="${dayLower}">
+                        <td>${day}</td>
+                        <td>
+                            <label style="display: flex; align-items: center;">
+                                <input type="checkbox" class="is-open-checkbox" ${isChecked}> Open
+                            </label>
+                        </td>
+                        <td><input type="time" class="open-time" value="${dayData.open || defaultOpen}" ${isDisabled}></td>
+                        <td><input type="time" class="close-time" value="${dayData.close || defaultClose}" ${isDisabled}></td>
+                    </tr>
+                `;
+                operatingHoursBody.insertAdjacentHTML('beforeend', rowHTML);
+            });
+            operatingHoursBody.querySelectorAll('.is-open-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const row = e.target.closest('tr');
+                    const isOpen = e.target.checked;
+                    row.querySelector('.open-time').disabled = !isOpen;
+                    row.querySelector('.close-time').disabled = !isOpen;
+                });
+            });
+        };
+
+        // --- Initial Page Load ---
+        const loadPageData = () => {
+            const turfData = getTurfData();
+            // Load Details, Amenities, Photos (unchanged)
+            document.getElementById('turfNameInput').value = turfData.turfName || '';
+            document.getElementById('descriptionInput').value = turfData.description || '';
+            const savedAmenities = turfData.amenities || [];
+            document.querySelectorAll('#amenities-form input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = savedAmenities.includes(checkbox.value);
+            });
+            renderPhotoGallery(turfData.photos || []);
+
+            // --- **MODIFICATION START:** Load Pricing Data ---
+            document.getElementById('standardRateInput').value = turfData.standardRate || '';
+            // Load Peak Pricing Rule data if it exists
+            const peakRule = turfData.peakPricingRule || {};
+            document.getElementById('peakRateInput').value = peakRule.rate || '';
+            document.getElementById('peakStartTime').value = peakRule.startTime || '';
+            document.getElementById('peakEndTime').value = peakRule.endTime || '';
+            const savedPeakDays = peakRule.days || [];
+            document.querySelectorAll('#pricing-form input[name="peakDay"]').forEach(checkbox => {
+                checkbox.checked = savedPeakDays.includes(checkbox.value);
+            });
+            // --- **MODIFICATION END:** Load Pricing Data ---
+
+            // Load Operating Hours (unchanged)
+            renderOperatingHours(turfData.operatingHours);
+        };
+
+        loadPageData(); // Call load function
+
+        // --- EVENT LISTENERS ---
+
+        // Save Details Form (Existing)
+        document.getElementById('details-form').addEventListener('submit', (e) => { /* ... unchanged ... */
+            e.preventDefault();
+            const currentData = getTurfData();
+            currentData.turfName = document.getElementById('turfNameInput').value;
+            currentData.description = document.getElementById('descriptionInput').value;
+            saveTurfData(currentData);
+            showToast('Turf details saved!');
+        });
+
+        // Save Amenities Form (Existing)
+        document.getElementById('amenities-form').addEventListener('submit', (e) => { /* ... unchanged ... */
+             e.preventDefault();
+            const currentData = getTurfData();
+            currentData.amenities = [];
+            document.querySelectorAll('#amenities-form input[type="checkbox"]:checked').forEach(checkbox => {
+                currentData.amenities.push(checkbox.value);
+            });
+            saveTurfData(currentData);
+            showToast('Amenities updated!');
+        });
+
+        // --- **MODIFICATION START:** Save Pricing Form ---
+        document.getElementById('pricing-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const currentData = getTurfData();
+
+            // Save Standard Rate
+            currentData.standardRate = document.getElementById('standardRateInput').value;
+
+            // Save Peak Pricing Rule
+            const peakRateValue = document.getElementById('peakRateInput').value;
+            const peakStartTimeValue = document.getElementById('peakStartTime').value;
+            const peakEndTimeValue = document.getElementById('peakEndTime').value;
+            const selectedPeakDays = [];
+            document.querySelectorAll('#pricing-form input[name="peakDay"]:checked').forEach(checkbox => {
+                selectedPeakDays.push(checkbox.value);
+            });
+
+            // Only save the rule if a peak rate is entered
+            if (peakRateValue) {
+                 if (!peakStartTimeValue || !peakEndTimeValue || selectedPeakDays.length === 0) {
+                     alert("If setting a Peak Rate, please also select the Start Time, End Time, and at least one Day.");
+                     return; // Stop saving if rule is incomplete
+                 }
+                currentData.peakPricingRule = {
+                    rate: peakRateValue,
+                    startTime: peakStartTimeValue,
+                    endTime: peakEndTimeValue,
+                    days: selectedPeakDays
+                };
+            } else {
+                // If peak rate is cleared, remove the rule
+                delete currentData.peakPricingRule;
+                 // Optionally clear the related fields in the UI as well
+                 // document.getElementById('peakStartTime').value = '';
+                 // document.getElementById('peakEndTime').value = '';
+                 // document.querySelectorAll('#pricing-form input[name="peakDay"]:checked').forEach(cb => cb.checked = false);
+            }
+
+            saveTurfData(currentData);
+            showToast('Pricing saved!');
+        });
+        // --- **MODIFICATION END:** Save Pricing Form ---
+
+        // Photo Gallery Click Handler (Existing)
+        const photoGalleryContainer = document.querySelector('.photo-gallery');
+        photoGalleryContainer.addEventListener('click', (e) => { /* ... unchanged ... */
+            const addBtn = e.target.closest('#addPhotoButton');
+            const deleteBtn = e.target.closest('.delete-btn');
+
+            if (addBtn) {
+                document.getElementById('photoUpload').click();
+            } else if (deleteBtn) {
+                if (confirm('Are you sure you want to delete this photo?')) {
+                    const photoItem = deleteBtn.closest('.photo-item');
+                    const imageEl = photoItem.querySelector('img');
+                    if (imageEl && imageEl.alt) {
+                        const photoNameToDelete = imageEl.alt;
+                        const currentData = getTurfData();
+                        if (currentData.photos?.length) {
+                            currentData.photos = currentData.photos.filter(p => p !== photoNameToDelete);
+                            saveTurfData(currentData);
+                            photoItem.remove();
+                            showToast('Photo deleted!');
+                        }
+                    }
+                }
+            }
+        });
+
+        // Photo File Input Change Handler (Existing)
+        document.getElementById('photoUpload').addEventListener('change', function() { /* ... unchanged ... */
+            if (this.files.length > 0) {
+                const currentData = getTurfData();
+                if (!currentData.photos) currentData.photos = [];
+                Array.from(this.files).forEach(file => currentData.photos.push(file.name));
+                saveTurfData(currentData);
+                renderPhotoGallery(currentData.photos);
+                showToast(`${this.files.length} photo(s) added!`);
+                this.value = '';
+            }
+        });
+
+        // Save Operating Hours Form (Existing)
+        document.getElementById('operating-hours-form').addEventListener('submit', (e) => { /* ... unchanged ... */
+            e.preventDefault();
+            const currentData = getTurfData();
+            const newOperatingHours = {};
+            let isValid = true; // Flag for validation
+
+            document.querySelectorAll('#operating-hours-body tr').forEach(row => {
+                const day = row.dataset.day;
+                const isOpen = row.querySelector('.is-open-checkbox').checked;
+                const openTime = row.querySelector('.open-time').value;
+                const closeTime = row.querySelector('.close-time').value;
+
+                if (isOpen && (!openTime || !closeTime)) {
+                    alert(`Please provide opening and closing times for ${day.charAt(0).toUpperCase() + day.slice(1)}.`);
+                    isValid = false; // Mark as invalid
+                }
+
+                newOperatingHours[day] = {
+                    isOpen: isOpen,
+                    open: isOpen ? openTime : '',
+                    close: isOpen ? closeTime : ''
+                };
+            });
+
+             if (!isValid) return; // Stop saving if validation failed
+
+            currentData.operatingHours = newOperatingHours;
+            saveTurfData(currentData);
+            showToast('Operating hours saved!');
+        });
+
+    }); // End DOMContentLoaded
+    </script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Complete Payment - VolTrix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* gray-100 */
+        }
+        .payment-option {
+            transition: all 0.2s ease-in-out;
+        }
+        .payment-option input:checked + label {
+            border-color: #2563eb; /* blue-600 */
+            background-color: #eff6ff; /* blue-50 */
+            box-shadow: 0 0 0 2px #bfdbfe; /* blue-200 */
+        }
+        /* Styles for the success modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none; /* Hidden by default */
+            align-items: center; justify-content: center; z-index: 50;
+        }
+        .modal-content {
+            background-color: white; 
+            padding: 2rem; 
+            border-radius: 0.75rem;
+            max-width: 400px; 
+            width: 90%; 
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        /* Payment specific styles */
+        #card-number, #card-expiry, #card-cvv {
+            font-family: monospace;
+        }
+        .payment-app-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .payment-app-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-lg">
+        <div class="text-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">Complete Your Payment</h1>
+            <p class="text-gray-500">Securely pay for your turf booking.</p>
+        </div>
+
+        <div class="bg-gray-50 p-4 rounded-lg mb-6 border">
+            <h2 class="text-lg font-semibold mb-3">Booking Summary</h2>
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Turf:</span>
+                    <span class="font-medium text-gray-800" id="summary-turf">Loading...</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Date:</span>
+                    <span class="font-medium text-gray-800" id="summary-date">Loading...</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Time:</span>
+                    <span class="font-medium text-gray-800" id="summary-time">Loading...</span>
+                </div>
+                <hr class="my-2">
+                <div class="flex justify-between text-lg font-bold">
+                    <span class="text-gray-700">Total Amount:</span>
+                    <span class="text-green-600" id="summary-amount">₹--</span>
+                </div>
+            </div>
+        </div>
+
+        <form id="payment-form">
+            <h2 class="text-lg font-semibold mb-3">Select Payment Method</h2>
+            <div class="space-y-3 mb-6">
+                <div class="payment-option">
+                    <input type="radio" id="pay-card" name="paymentMethod" value="card" class="hidden" checked>
+                    <label for="pay-card" class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                        <i class="fas fa-credit-card text-blue-500 text-xl mr-3 w-6 text-center"></i>
+                        <span class="font-medium">Credit/Debit Card</span>
+                    </label>
+                </div>
+                 <div class="payment-option">
+                    <input type="radio" id="pay-upi" name="paymentMethod" value="upi" class="hidden">
+                    <label for="pay-upi" class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI" class="w-6 h-auto mr-3">
+                        <span class="font-medium">UPI</span>
+                    </label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" id="pay-netbanking" name="paymentMethod" value="netbanking" class="hidden">
+                    <label for="pay-netbanking" class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                        <i class="fas fa-university text-indigo-500 text-xl mr-3 w-6 text-center"></i>
+                        <span class="font-medium">Net Banking</span>
+                    </label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" id="pay-cash" name="paymentMethod" value="cash" class="hidden">
+                    <label for="pay-cash" class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                        <i class="fas fa-money-bill-wave text-yellow-600 text-xl mr-3 w-6 text-center"></i>
+                        <span class="font-medium">Cash / Mark as Paid (Owner)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                 <button type="button" id="cancel-payment-btn" class="w-full bg-gray-200 text-gray-700 font-bold py-3 px-4 rounded-lg hover:bg-gray-300 transition duration-300">Cancel</button>
+                 <button type="submit" id="pay-now-btn" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 transition duration-300 shadow-lg">Pay Now</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Card Payment Modal -->
+    <div class="modal-overlay" id="card-modal">
+        <div class="modal-content">
+            <div class="text-right mb-4">
+                <button class="text-gray-500 hover:text-gray-700 close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Enter Card Details</h3>
+            <form id="card-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Card Number</label>
+                    <input type="text" id="card-number" class="w-full px-3 py-2 border rounded-lg" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label>
+                        <input type="text" id="card-expiry" class="w-full px-3 py-2 border rounded-lg" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">CVV</label>
+                        <input type="password" id="card-cvv" class="w-full px-3 py-2 border rounded-lg" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700">Pay Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- UPI Payment Modal -->
+    <div class="modal-overlay" id="upi-modal">
+        <div class="modal-content">
+            <div class="text-right mb-4">
+                <button class="text-gray-500 hover:text-gray-700 close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <h3 class="text-xl font-bold mb-4">UPI Payment</h3>
+            <div class="mb-4">
+                <img src="https://cdn.pixabay.com/photo/2021/06/13/11/52/qr-code-6334167_1280.png" alt="QR Code" class="w-48 h-48 mx-auto">
+                <p class="text-center text-gray-600 mt-2">Scan this QR code to pay</p>
+            </div>
+            <div class="text-center">
+                <p class="text-sm text-gray-500">Or enter your UPI ID</p>
+                <div class="mt-2">
+                    <input type="text" id="upi-id" class="w-full px-3 py-2 border rounded-lg mb-2" placeholder="username@upi">
+                    <button class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700">Verify and Pay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Net Banking Modal -->
+    <div class="modal-overlay" id="netbanking-modal">
+        <div class="modal-content">
+            <div class="text-right mb-4">
+                <button class="text-gray-500 hover:text-gray-700 close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Select Payment App</h3>
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <button class="p-4 border rounded-lg hover:bg-gray-50 text-center payment-app-btn">
+                    <img src="https://play-lh.googleusercontent.com/HArtbyi53u0jnqhnnxkQnMx9dHOERNcz8CS2HTE-d2piqLhYf1GV7mX9qwUk0pLnR7A" class="w-12 h-12 mx-auto mb-2" alt="Google Pay">
+                    <span class="block text-sm">Google Pay</span>
+                </button>
+                <button class="p-4 border rounded-lg hover:bg-gray-50 text-center payment-app-btn">
+                    <img src="https://play-lh.googleusercontent.com/6_Ueo9nZMV3Dp6X_RmTrx2pX_thjvkZgCJqvtWntvKKI3YDAZJYjhG8-lCL9ZZwO_g" class="w-12 h-12 mx-auto mb-2" alt="PhonePe">
+                    <span class="block text-sm">PhonePe</span>
+                </button>
+            </div>
+            <div id="upi-input-section" class="hidden">
+                <p class="text-sm text-gray-600 mb-2">Enter your UPI ID for selected app</p>
+                <input type="text" class="w-full px-3 py-2 border rounded-lg mb-4" placeholder="username@upi">
+                <button class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700">Proceed to Pay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content">
+             <div class="text-green-500 text-6xl mb-4">
+                 <i class="fas fa-check-circle"></i>
+             </div>
+            <h3 class="text-2xl font-bold mb-2">Payment Successful!</h3>
+            <p class="text-gray-600 mb-6">Your booking is confirmed. Thank you for choosing VolTrix.</p>
+            <button class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700" id="go-home-btn">View All Turfs</button>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const summaryTurf = document.getElementById('summary-turf');
+            const summaryDate = document.getElementById('summary-date');
+            const summaryTime = document.getElementById('summary-time');
+            const summaryAmount = document.getElementById('summary-amount');
+            const payNowBtn = document.getElementById('pay-now-btn');
+            const cancelBtn = document.getElementById('cancel-payment-btn');
+            const paymentForm = document.getElementById('payment-form');
+            const successModal = document.getElementById('success-modal'); // Get modal element
+            const goHomeBtn = document.getElementById('go-home-btn'); // Get modal button
+
+            const BOOKINGS_KEY = 'bookings';
+            const TEMP_BOOKING_KEY = 'tempVoltrixBooking'; // Key for sessionStorage
+
+            // 1. Load temporary booking data from sessionStorage
+            const tempBookingData = JSON.parse(sessionStorage.getItem(TEMP_BOOKING_KEY));
+
+            if (!tempBookingData) {
+                document.body.innerHTML = '<div class="text-center p-10"><h1 class="text-xl font-bold text-red-600">Error: Booking details not found.</h1><p class="text-gray-600 mt-2">Please start the booking process again.</p><a href="booking.html" class="mt-4 inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Go to Listings</a></div>';
+                return;
+            }
+
+            // 2. Populate the summary details
+            summaryTurf.textContent = tempBookingData.turfName;
+            const formattedDate = new Date(tempBookingData.date + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric'});
+            summaryDate.textContent = formattedDate;
+            summaryTime.textContent = tempBookingData.time;
+            summaryAmount.textContent = `₹${tempBookingData.price}`;
+
+            // Handle modal controls
+            const cardModal = document.getElementById('card-modal');
+            const upiModal = document.getElementById('upi-modal');
+            const netbankingModal = document.getElementById('netbanking-modal');
+            const closeButtons = document.querySelectorAll('.close-modal');
+            const paymentAppButtons = document.querySelectorAll('.payment-app-btn');
+            const upiInputSection = document.getElementById('upi-input-section');
+            const cardForm = document.getElementById('card-form');
+
+            // Close modal functionality
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    cardModal.style.display = 'none';
+                    upiModal.style.display = 'none';
+                    netbankingModal.style.display = 'none';
+                });
+            });
+
+            // Format card number with spaces
+            const cardNumberInput = document.getElementById('card-number');
+            cardNumberInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\s/g, '');
+                value = value.replace(/(\d{4})/g, '$1 ').trim();
+                e.target.value = value;
+            });
+
+            // Format expiry date
+            const expiryInput = document.getElementById('card-expiry');
+            expiryInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2);
+                }
+                e.target.value = value;
+            });
+
+            // Handle payment app selection
+            paymentAppButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    upiInputSection.classList.remove('hidden');
+                    // Scroll to UPI input section
+                    upiInputSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // 3. Handle "Pay Now" submission
+            paymentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+                
+                // Hide any visible modals first
+                cardModal.style.display = 'none';
+                upiModal.style.display = 'none';
+                netbankingModal.style.display = 'none';
+
+                // Show appropriate modal based on selection
+                switch(selectedMethod) {
+                    case 'card':
+                        cardModal.style.display = 'flex';
+                        break;
+                    case 'upi':
+                        upiModal.style.display = 'flex';
+                        break;
+                    case 'netbanking':
+                        netbankingModal.style.display = 'flex';
+                        break;
+                    case 'cash':
+                        // Owner can mark booking as paid (cash) immediately
+                        processCashPayment();
+                        return; // Skip showing other modals
+                }
+            });
+
+            // Handle card form submission
+            cardForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                processPayment();
+            });
+
+            // Handle UPI and Net Banking submissions
+            document.querySelectorAll('#upi-modal button, #netbanking-modal button').forEach(button => {
+                if (button.classList.contains('close-modal')) return;
+                button.addEventListener('click', () => {
+                    processPayment();
+                });
+            });
+
+            function processPayment() {
+                // Simulate payment processing delay visual only
+                // Perform the confirmation logic after a short delay
+                setTimeout(() => {
+                    let allBookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY)) || [];
+                    const pendingBookings = JSON.parse(localStorage.getItem('pendingBookings') || '[]');
+
+                    // Update booking status and add to confirmed bookings
+                    tempBookingData.bookingStatus = 'Confirmed';
+                    tempBookingData.paymentStatus = 'Paid';
+                    tempBookingData.confirmedAt = new Date().toISOString();
+                    allBookings.push(tempBookingData);
+
+                    // Remove from pending bookings
+                    const updatedPendingBookings = pendingBookings.filter(booking => booking.id !== tempBookingData.id);
+
+                    // Save both changes
+                    localStorage.setItem(BOOKINGS_KEY, JSON.stringify(allBookings));
+                    localStorage.setItem('pendingBookings', JSON.stringify(updatedPendingBookings));
+
+                    // Clear temporary booking data
+                    sessionStorage.removeItem(TEMP_BOOKING_KEY);
+
+                    // Hide all payment modals
+                    cardModal.style.display = 'none';
+                    upiModal.style.display = 'none';
+                    netbankingModal.style.display = 'none';
+
+                    // Show success modal
+                    successModal.style.display = 'flex';
+                }, 800);
+            }
+
+            // Special handler for marking booking as paid (cash)
+            function processCashPayment() {
+                // Immediately confirm booking without any external payment UI
+                let allBookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY)) || [];
+                const pendingBookings = JSON.parse(localStorage.getItem('pendingBookings') || '[]');
+
+                tempBookingData.bookingStatus = 'Confirmed';
+                tempBookingData.paymentStatus = 'Paid (Cash)';
+                tempBookingData.confirmedAt = new Date().toISOString();
+                allBookings.push(tempBookingData);
+
+                const updatedPendingBookings = pendingBookings.filter(booking => booking.id !== tempBookingData.id);
+                localStorage.setItem(BOOKINGS_KEY, JSON.stringify(allBookings));
+                localStorage.setItem('pendingBookings', JSON.stringify(updatedPendingBookings));
+                sessionStorage.removeItem(TEMP_BOOKING_KEY);
+
+                // Show success modal
+                successModal.style.display = 'flex';
+            }
+
+            // 4. Handle Cancel button (remains the same)
+            cancelBtn.addEventListener('click', () => {
+                sessionStorage.removeItem(TEMP_BOOKING_KEY);
+                alert('Payment cancelled. Your booking was not completed.');
+                window.location.href = `turf-booking-details.html?turfId=${tempBookingData.turfId}`;
+            });
+
+            // Handle modal button click - redirect back to an appropriate page and open date for owners
+            goHomeBtn.addEventListener('click', () => {
+                const role = localStorage.getItem('voltrixUserRole');
+                if (role === 'owner') {
+                    const dateParam = encodeURIComponent(tempBookingData.date || '');
+                    const startParam = encodeURIComponent((tempBookingData.time || '').split(' - ')[0] || '');
+                    window.location.href = `owner-calendar.html?openDate=${dateParam}&openStart=${startParam}`;
+                } else {
+                    window.location.href = 'booking.html';
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,545 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --border-color: #dee2e6;
+    --card-bg: #ffffff;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+/* --- Page Header --- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--dark-color);
+}
+
+/* --- Search Bar --- */
+.search-bar {
+    width: 300px;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* --- Data Table (For Users List) --- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.data-table th, .data-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table thead {
+    background-color: var(--light-color);
+}
+
+.data-table th {
+    font-weight: 600;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    font-size: 0.85em;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* --- Status Badges --- */
+.status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-active {
+    background-color: #e9f7ef;
+    color: var(--success-color);
+}
+
+.status-suspended {
+    background-color: #fbeaea;
+    color: var(--danger-color);
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    color: #333;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+
+/* --- User Profile Page --- */
+.profile-header {
+    margin-bottom: 25px;
+}
+
+.back-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    margin-top: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Profile Details Column */
+.profile-details-list {
+    list-style: none;
+    padding: 0;
+}
+.profile-details-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+.profile-details-list li span {
+    color: var(--secondary-color);
+}
+.admin-notes textarea {
+    width: 100%;
+    min-height: 100px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 10px;
+    resize: vertical;
+}
+.admin-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Profile Activity Column */
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.tab-link {
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--secondary-color);
+    border-bottom: 3px solid transparent;
+}
+.tab-link.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* You will need JS to hide/show these */
+.tab-content {
+    display: none; 
+}
+.tab-content.active {
+    display: block;
+}
+
+.booking-history-list ul {
+    list-style-type: none;
+    padding: 0;
+}
+.booking-history-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .search-bar {
+        width: 100%;
+    }
+}
+.metric-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.metric-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.metric-card .icon {
+    font-size: 2rem;
+    padding: 15px;
+    border-radius: 50%;
+    background-color: var(--light-color);
+}
+
+.metric-card .icon.revenue { color: var(--success-color); background-color: #e9f7ef; }
+.metric-card .icon.bookings { color: var(--primary-color); background-color: #e6f2ff; }
+.metric-card .icon.average { color: var(--warning-color); background-color: #fff8e6; }
+
+.metric-card .info h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--secondary-color);
+}
+
+.metric-card .info p {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+/* Chart Container Placeholder */
+.chart-container {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+/* New Status Badges (Transactions) */
+.status-failed { background-color: #fbeaea; color: var(--danger-color); }
+.status-refunded { background-color: #f0f0f0; color: var(--secondary-color); }
+
+/* Form Styles (Create Offer Page) */
+.form-container {
+    max-width: 800px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box; /* Important for width */
+}
+
+.input-group {
+    display: flex;
+}
+.input-group input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.input-group .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.radio-group label {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 20px;
+    font-weight: 500;
+}
+.radio-group input[type="radio"] {
+    margin-right: 8px;
+}
+
+fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+legend {
+    font-weight: 700;
+    padding: 0 10px;
+    color: var(--primary-color);
+}
+
+/* Toggle Switch (Offers List) */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 28px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: var(--success-color);
+}
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+.filter-group {
+    flex: 1 1 150px; /* Flexbox for responsive filters */
+}
+.filter-group label {
+    display: block;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--secondary-color);
+}
+.filter-group select, .filter-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* New Status Badges */
+.status-pending { background-color: #fff8e6; color: var(--warning-color); }
+.status-completed { background-color: #f0f0f0; color: var(--secondary-color); }
+.status-cancelled { background-color: #fbeaea; color: var(--danger-color); }
+
+/* Payment Statuses */
+.payment-status { font-weight: 700; }
+.payment-paid { color: var(--success-color); }
+.payment-unpaid { color: #f39c12; } /* Orange */
+.payment-refunded { color: var(--primary-color); }
+
+/* Booking Details Page */
+.booking-log {
+    list-style-type: none;
+    padding-left: 0;
+    margin-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+.booking-log li {
+    padding: 10px 0;
+    font-size: 0.9em;
+    color: #555;
+    border-bottom: 1px solid var(--border-color);
+}
+.booking-log li:last-child {
+    border-bottom: none;
+}
+.booking-log .timestamp {
+    color: var(--secondary-color);
+    font-size: 0.9em;
+    display: block;
+}
+
+/* Create Booking Page - Time Slot Grid */
+.time-slot-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+.time-slot {
+    padding: 15px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+.time-slot:hover {
+    background-color: #e6f2ff;
+    border-color: var(--primary-color);
+}
+.time-slot.booked {
+    background-color: #f8f9fa;
+    color: #adb5bd;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    border-color: var(--border-color);
+}
+.time-slot.selected {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Modal for Cancellation Confirmation */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 400px;
+}
+.modal-content h3 {
+    margin-top: 0;
+}
+.modal-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}

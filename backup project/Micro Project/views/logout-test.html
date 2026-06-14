@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Logout Confirmation Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../scripts/logout-confirmation.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="text-gray-800 bg-gray-100">
+
+    <div class="flex h-screen">
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1>
+            </div>
+            <ul class="flex flex-col py-4">
+                <li>
+                    <a href="admindashboard.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span>
+                        <span class="text-sm font-medium">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-bookings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span>
+                        <span class="text-sm font-medium">Bookings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="turfs-add-delete.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span>
+                        <span class="text-sm font-medium">Turfs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="users.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span>
+                        <span class="text-sm font-medium">Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-settings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span>
+                        <span class="text-sm font-medium">Settings</span>
+                    </a>
+                </li>
+                <!-- This is the logout link that will trigger the confirmation modal -->
+                <li>
+                    <a href="login.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span>
+                        <span class="text-sm font-medium">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-10">
+                <div>
+                    <h1 class="text-2xl font-bold">Logout Confirmation Test</h1>
+                    <p class="text-sm text-gray-500">Test the logout confirmation system</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=A" alt="Admin" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="font-semibold">Admin User</p>
+                        <p class="text-xs text-gray-500">Super Admin</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <h2 class="text-xl font-bold mb-4">Logout Confirmation System</h2>
+                    <p class="text-gray-600 mb-6">
+                        This page demonstrates the logout confirmation system. When you click on the "Logout" link in the sidebar, 
+                        a confirmation modal will appear asking if you're sure you want to logout.
+                    </p>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                        <h3 class="font-semibold text-blue-800 mb-2">Features:</h3>
+                        <ul class="text-blue-700 space-y-1">
+                            <li>• Confirmation modal appears when clicking logout</li>
+                            <li>• Cancel button to stay logged in</li>
+                            <li>• Confirm button to proceed with logout</li>
+                            <li>• Click outside modal or press Escape to cancel</li>
+                            <li>• Works across all admin dashboard pages</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-green-800 mb-2">Test Instructions:</h3>
+                        <ol class="text-green-700 space-y-1">
+                            <li>1. Click on the "Logout" link in the sidebar</li>
+                            <li>2. A confirmation modal should appear</li>
+                            <li>3. Try clicking "Cancel" - modal should close</li>
+                            <li>4. Try clicking "Logout" again and then "Logout" in modal</li>
+                            <li>5. Try pressing Escape key to close modal</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

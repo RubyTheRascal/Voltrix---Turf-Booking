@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+  <title>Bookings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=c1owhDn3PIEzX5MHoS62tOyDuEBBXaREnmHLdo72oLcD64Il6g5mWOayj1J_Z0-FMCJxZq4W0EkuK8_pbWH0aWkhkAwqLtu1Ba0BES-MCdFWyDT6-6lE2rF3hR8LKUaKeQFN36X1WDF6m2ozfoWyLVGKfyjV69OVip4cBcjmO6N0GbQZObxmWrNsIiKA9OhjMjuWZN9Qq8HXBfkddxuP7OVFw8vflQFXeGSe1iqufUqcUJBfODuJB89J6qMWPHvW6Xkii-J5J2ip5R3eSprr67AWuSoO2Nmm_qWEQ-JdAVPCz1rDxvSyNN_tKQuxNnA_wsZWAZW1VFD7ioYAcuvImMR6EGERg4j8GuR0vHDe7Tc5XrEjwpNGEoYBpOG5M5Y0_Djdp0bH6x5LiGOL1gUnrbDVbxdeMYMgnqkPi1Sfj3-RPN3U5413vpujnSb0yfR8ZD9iXZmNsnwf6j-Me_kHTgGqJwDsug82pcy1lr70bKJoIu4Zn1QrSkYlF5JFpC1O31SPb7iQBTRwrM3IlOdPlJYLYpPv70rzrOAILfYzRKo-tXqh2-IKPlSdYxrtIdu7XDLjND3LevCmSMVp5F_4DkcjBr8EIwCy8GfhHGRTDHTg6Vmt7Rr5gQpH41-9dPgAmjdoiHLoOrSyx5fjzgemsOPe-d-v7l0mWIHuZSgbr2uWLOkb5Y6jL1T3wpfV_ZdqxPxLhMmr0gOX_3q6DzDkz4xEU0jbCeI2C5Agc2v1wjNPWNvh-ozF3nc3i58A9cq2t0R-5R3z46XF8EPE37hapU8an50vls1ydYJZ1xbgGbt9UFcVDGZGOOWQHpY-eN-COUK0NTTi2wTAdPH3g3_XdCiwzRXpU851xOdnTaRbIFiWJmikyh9VOkfF1knRlSojdisPNSenZJJ96RiKWqcO2_IG42nFC_kvteyLiJeOklkojevYQvRhShgYLQ0jlzzTxcRWmGlDjiT3EqfJCPdITQLMe6HTng4Wlb_ZQ-JSU0yS3NdLPJF5miQwHu5L_Akq-rHZqxe7zC4CnmjD9fVNEt6rjQJ-UO_l4jN17MRpX46L9fMY3aU6bIM0BwTLZv9E3MOUUWiiSMM5lfhVSJsmvN-03SE7nvanLQ3Ur93r5rvNbESyTcDYT-OH6jHLLP-58oWACqvqbNCsW-jboXDCLm7qeH1tRVr3S0oW9Cwt6lKVbnQz61djhqNhslMjIBiBMVz2gr1-1dfeq6-ZoCTaa00X3DXKmHwcx66iQWsLGlBhziq07d3jsr6MH9JnTQ-caLg3idHYGhw7AYK7PTugv6uMmZobt_or5dtoQMwk30-rDENoHbjDM_UjsCXU6z6JXWJ6f-0c9-s5XlHW14cO-cHLB-62HCsaG29XkxyuOTpxW4i1bkXJouA5hF5ZL4O46gnGKchFXxR59kb0yi-Le2816QIOZRlksqgdg-wuE45PmLWZkF1D-apBrdzOr-UVXnpJQTudGdvGsOZg3qayxUHA3C2ALeuv86Vc2holIcqHRAZzr0hAH3E-W6awzpaGprqp3Mw7rh7xix_Svi5v7RbXH87EYHnmhbja3g3Z_gNNiVYmBSfGpMnamfUU3ogSV0HrRDF7jXHJoyzPwWbo8mXS0arOOJ-xaJSvjBvfSkVzm-UJlU-B8HK7PCPnIRIHmnfnSLOTX-O4soqGGCuHwq2yqKqHA14w4l1jAT7zsYiffYSsdlKivMrfVNXmOQV-NPW9DchCrgKqxVLX9rXoaA" nonce="0c78bc9760750dee49176ea346ddff48" charset="UTF-8"></script><style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #212c21; 
+    }
+
+    #reschedule-container {
+        display: none;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #eee;
+    }
+    .slots-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 0.75rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .slot-btn {
+        background-color: #f0f0f0;
+        border: 1px solid #ddd;
+        padding: 0.75rem;
+        border-radius: 6px;
+        cursor: pointer;
+        text-align: center;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.9rem;
+    }
+    .slot-btn:hover {
+        background-color: #e0e0e0;
+    }
+    .slot-btn.selected {
+        background-color: #28a745;
+        color: white;
+        border-color: #28a745;
+    }
+    .reschedule-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .modal-overlay.show {
+        display: flex;
+        opacity: 1;
+    }
+    .modal-content {
+        background: white;
+        padding: 2rem 2.5rem;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    .modal-content h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #1f2937;
+    }
+    .modal-content p {
+        font-size: 0.9rem;
+        color: #4b5563;
+        margin-bottom: 2rem;
+        line-height: 1.5;
+    }
+    .modal-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    .modal-btn {
+        flex: 1;
+        border: none;
+        padding: 0.75rem 0;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    #keep-booking-btn {
+        background-color: #e5e7eb;
+        color: #374151;
+    }
+    #confirm-cancel-btn {
+        background-color: #dc2626; /* Red for destructive action */
+        color: white;
+    }
+  </style>
+</head>
+<body>
+
+ <div class="container">
+  <div class="sidebar">
+    <h2 id="sidebar-name">abc</h2>
+    <p id="sidebar-phone">9876543210</p>
+    <p id="sidebar-email">abc@gmail.com</p>
+    <a href="Profile.html"> My Profile</a>
+    <a href="bookings.html" class="active">Bookings</a>
+    <a href="settings.html">Settings</a>
+    </div>
+
+  <div class="main">
+    <a href="index.html" style="text-decoration: none; color: #333; font-size: 1rem; margin-bottom: 1rem; display: inline-block;">&#8592; Back to Home</a>
+    <h2>My Bookings</h2>
+
+    <div class="profile-card" id="upcoming-booking-card">
+      <h3>Upcoming</h3>
+      <p><b>Turf:</b> Greenfield Arena</p>
+      <p><b>Date:</b> Sep 5, 2025</p>
+      <p><b>Time:</b> 6:00 PM - 7:00 PM</p>
+      <button class="btn" id="reschedule-btn">Reschedule</button>
+      <button class="btn" id="cancel-booking-btn" style="background:#af382b;">Cancel</button>
+
+      <div id="reschedule-container">
+        <h4>Available Slots for Greenfield Arena</h4>
+        <div class="slots-grid">
+            <button class="slot-btn">7:00 PM</button>
+            <button class="slot-btn">8:00 PM</button>
+            <button class="slot-btn">9:00 PM</button>
+            <button class="slot-btn">10:00 PM</button>
+        </div>
+        <div class="reschedule-actions">
+            <button class="btn" id="confirm-reschedule-btn">Confirm Slot</button>
+            <button class="btn" id="cancel-reschedule-btn" style="background:#777;">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="cancel-booking-modal">
+    <div class="modal-content">
+        <h2>Cancel Booking</h2>
+        <p>Are you sure you want to cancel this booking? This action cannot be undone.</p>
+        <div class="modal-buttons">
+            <button id="keep-booking-btn" class="modal-btn">Keep Booking</button>
+            <button id="confirm-cancel-btn" class="modal-btn">Confirm Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // --- Load Sidebar Data ---
+    const name = localStorage.getItem('voltrixUserName') || 'abc';
+    const phone = localStorage.getItem('voltrixUserPhone') || '9876543210';
+    const email = localStorage.getItem('voltrixUserEmail') || 'abc@gmail.com';
+
+    document.getElementById("sidebar-name").innerText = name;
+    document.getElementById("sidebar-phone").innerText = phone;
+    document.getElementById("sidebar-email").innerText = email;
+
+    // --- Booking Card Reference ---
+    const upcomingBookingCard = document.getElementById('upcoming-booking-card');
+
+    // --- Reschedule Logic ---
+    const rescheduleBtn = document.getElementById('reschedule-btn');
+    const cancelBookingBtn = document.getElementById('cancel-booking-btn');
+    const rescheduleContainer = document.getElementById('reschedule-container');
+    const cancelRescheduleBtn = document.getElementById('cancel-reschedule-btn');
+    const confirmRescheduleBtn = document.getElementById('confirm-reschedule-btn');
+    const slots = document.querySelectorAll('.slot-btn');
+    let selectedSlot = null;
+
+    if (rescheduleBtn) {
+        rescheduleBtn.addEventListener('click', () => {
+            rescheduleContainer.style.display = 'block';
+            rescheduleBtn.style.display = 'none';
+            cancelBookingBtn.style.display = 'none';
+        });
+    }
+
+    if (cancelRescheduleBtn) {
+        cancelRescheduleBtn.addEventListener('click', () => {
+            rescheduleContainer.style.display = 'none';
+            rescheduleBtn.style.display = 'inline-block';
+            cancelBookingBtn.style.display = 'inline-block';
+
+            if (selectedSlot) {
+                selectedSlot.classList.remove('selected');
+                selectedSlot = null;
+            }
+        });
+    }
+
+    if (slots) {
+        slots.forEach(slot => {
+            slot.addEventListener('click', () => {
+                if (selectedSlot) {
+                    selectedSlot.classList.remove('selected');
+                }
+                slot.classList.add('selected');
+                selectedSlot = slot;
+            });
+        });
+    }
+
+    if (confirmRescheduleBtn) {
+        confirmRescheduleBtn.addEventListener('click', () => {
+            if (!selectedSlot) {
+                alert('Please select an available slot first.');
+                return;
+            }
+
+            const newTime = selectedSlot.innerText;
+            const timeElement = document.querySelector('#upcoming-booking-card p:nth-child(4)');
+            timeElement.innerHTML = `<b>Time:</b> ${newTime}`;
+
+            alert(`Booking has been rescheduled to ${newTime}.`);
+
+            rescheduleContainer.style.display = 'none';
+            rescheduleBtn.style.display = 'inline-block';
+            cancelBookingBtn.style.display = 'inline-block';
+
+            selectedSlot.classList.remove('selected');
+            selectedSlot = null;
+        });
+    }
+
+    // --- Cancel Booking Logic ---
+    const cancelBookingModal = document.getElementById('cancel-booking-modal');
+    const keepBookingBtn = document.getElementById('keep-booking-btn');
+    const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+
+    if (cancelBookingBtn) {
+        cancelBookingBtn.addEventListener('click', () => {
+            cancelBookingModal.classList.add('show');
+        });
+    }
+
+    if (keepBookingBtn) {
+        keepBookingBtn.addEventListener('click', () => {
+            cancelBookingModal.classList.remove('show');
+        });
+    }
+
+    if (confirmCancelBtn) {
+        confirmCancelBtn.addEventListener('click', () => {
+
+            cancelBookingModal.classList.remove('show');
+
+            if (upcomingBookingCard) {
+                upcomingBookingCard.style.display = 'none';
+            }
+
+            alert('Your booking has been cancelled.');
+        });
+    }
+
+  });
+</script>
+
+</body>
+</html>

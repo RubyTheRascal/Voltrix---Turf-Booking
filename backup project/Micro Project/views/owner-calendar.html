@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Booking Calendar - Turf Owner Portal</title>
+    <link rel="stylesheet" href="/styles/owner-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* This style visually disables past days in the calendar */
+        .past-day {
+            color: #a0aec0; /* Lighter text color */
+            background-color: #f7fafc;
+            cursor: not-allowed; /* Show a 'not allowed' cursor on hover */
+        }
+        /* Existing modal and other styles remain */
+         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 500px; /* Increased max-width slightly */ }
+
+        /* Ensure form groups in modals have adequate spacing */
+        #create-booking-modal .form-group, #block-slot-modal .form-group {
+             margin-bottom: 15px; text-align: left;
+        }
+        #create-booking-modal .form-group label, #block-slot-modal .form-group label{
+             display: block; margin-bottom: 5px; font-weight: 500;
+        }
+        #create-booking-modal .form-group input, #block-slot-modal .form-group input {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        
+        <div class="sidebar-header"><h2>My Turf Portal</h2></div>
+        <ul class="sidebar-nav">
+            <li class="nav-item"><a href="owner-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="owner-calendar.html" class="active"><i class="fas fa-calendar-alt"></i> Booking Calendar</a></li>
+            <li class="nav-item"><a href="owner-turf-management.html"><i class="fas fa-futbol"></i> Turf Management</a></li>
+            <li class="nav-item"><a href="owner-revenue.html"><i class="fas fa-wallet"></i> Revenue & Payouts</a></li>
+            <li class="nav-item"><a href="owner-reviews.html"><i class="fas fa-star"></i> Customer Reviews</a></li>
+            <li class="nav-item"><a href="owner-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+            <li class = "nav-item"><a href="/views/login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h1>Booking Calendar</h1>
+            </header>
+            <div class="card">
+               
+                <div id="monthly-view">
+                    <div class="calendar-controls">
+                        <div>
+                            <button class="btn btn-secondary" id="prev-month-btn"><i class="fas fa-chevron-left"></i></button>
+                            <button class="btn btn-secondary" id="next-month-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <h2 id="calendar-month-year"></h2>
+                        <div><p>Click on a day to view its schedule.</p></div>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid"></div>
+                </div>
+
+                
+                <div id="daily-view" class="view-hidden">
+                    <div id="daily-view-header">
+                        <button class="btn btn-secondary" id="back-to-calendar-btn"><i class="fas fa-arrow-left"></i> Back to Calendar</button>
+                        <h2 id="daily-view-date"></h2>
+                    </div>
+                    <p id="daily-view-subtitle" style="margin-top: -10px; color: #6c757d;">Click an available or blocked slot to manage it.</p>
+                    <ul class="time-slot-list" id="time-slot-list">
+                       
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    <div class="modal-overlay" id="details-modal">
+        <div class="modal-content">
+            <h2 class="page-header" style="margin-bottom: 1rem;">Booking Details</h2>
+            <p><strong>Customer:</strong> <span id="modal-customer-name"></span></p>
+            <p><strong>Phone:</strong> <span id="modal-customer-phone"></span></p>
+            <div style="text-align: right; margin-top: 20px;">
+                <button class="btn btn-secondary" id="close-details-modal-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="modal-overlay" id="create-booking-modal">
+        <div class="modal-content">
+            <h2 class="page-header" style="margin-bottom: 1rem;">Create New Booking</h2>
+            <p style="margin-bottom: 10px;"><strong>Date:</strong> <strong id="booking-date-info"></strong></p>
+            <p style="margin-bottom: 20px;"><strong>Time:</strong> <strong id="booking-time-info"></strong></p>
+            <form id="create-booking-form">
+                <div id="owner-walkin-fields">
+                    <div class="form-group"><label>Customer Name</label><input type="text" id="walkin-customer-name" required></div>
+                    <div class="form-group"><label>Customer Phone</label><input type="tel" id="walkin-customer-phone" required></div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" id="close-create-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="proceed-payment-btn" style="background-color: var(--success-color);">Proceed to Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <div class="modal-overlay" id="block-slot-modal">
+        <div class="modal-content">
+            <h2 id="block-modal-title" class="page-header" style="margin-bottom: 1rem;">Manage Slot</h2>
+            <p style="margin-bottom: 5px;"><strong>Date:</strong> <strong id="block-date-info"></strong></p>
+            <p style="margin-bottom: 20px;"><strong>Time:</strong> <strong id="block-time-info"></strong></p>
+            <div id="block-form-section">
+                <div class="form-group">
+                    <label for="block-reason">Reason (Optional)</label>
+                    <input type="text" id="block-reason" placeholder="e.g., Maintenance, Private Event">
+                </div>
+            </div>
+            <div id="unblock-info-section" style="display: none; margin-bottom: 20px;">
+                 <p><strong>Status:</strong> Blocked</p>
+                 <p><strong>Reason:</strong> <span id="display-block-reason"></span></p>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                <button type="button" class="btn btn-secondary" id="close-block-modal-btn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-block-btn">Confirm Block</button>
+                <button type="button" class="btn btn-success" id="confirm-unblock-btn" style="display: none; background-color: var(--success-color);">Unblock Slot</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DOM References (unchanged) ---
+        const monthlyView = document.getElementById('monthly-view');
+        const dailyView = document.getElementById('daily-view');
+        const calendarGrid = document.getElementById('calendar-grid');
+        const backToCalendarBtn = document.getElementById('back-to-calendar-btn');
+        const dailyViewDate = document.getElementById('daily-view-date');
+        const dailyViewSubtitle = document.getElementById('daily-view-subtitle');
+        const prevMonthBtn = document.getElementById('prev-month-btn');
+        const nextMonthBtn = document.getElementById('next-month-btn');
+        const calendarMonthYear = document.getElementById('calendar-month-year');
+        const timeSlotList = document.getElementById('time-slot-list');
+        const detailsModal = document.getElementById('details-modal');
+        const createBookingModal = document.getElementById('create-booking-modal');
+        const blockSlotModal = document.getElementById('block-slot-modal');
+        const closeDetailsModalBtn = document.getElementById('close-details-modal-btn');
+        const closeCreateModalBtn = document.getElementById('close-create-modal-btn');
+        const closeBlockModalBtn = document.getElementById('close-block-modal-btn');
+        const confirmBlockBtn = document.getElementById('confirm-block-btn');
+        const confirmUnblockBtn = document.getElementById('confirm-unblock-btn');
+        const createBookingForm = document.getElementById('create-booking-form');
+
+        // --- State Management (unchanged) ---
+        let currentDate = new Date();
+        let selectedDate = null;
+        let currentlySelectedSlotLi = null;
+
+        // --- **MODIFICATION:** Add Utility to Get Turf Data ---
+        const getTurfData = () => JSON.parse(localStorage.getItem('turfDetails')) || {};
+        // --- **END MODIFICATION** ---
+
+        // --- Calendar Rendering (unchanged) ---
+        function renderCalendar(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth();
+            calendarMonthYear.textContent = date.toLocaleString('default', { month: 'long', year: 'numeric' });
+            calendarGrid.innerHTML = ''; // Clear grid
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); // Normalize today's date
+
+            // Add day names header
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayNames.forEach(day => calendarGrid.insertAdjacentHTML('beforeend', `<div class="day-name">${day}</div>`));
+
+            // Calculate offset for the first day
+            const firstDayOfMonth = new Date(year, month, 1).getDay(); // 0=Sun, 1=Mon...
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Add empty cells for padding before the 1st
+            for (let i = 0; i < firstDayOfMonth; i++) {
+                calendarGrid.insertAdjacentHTML('beforeend', `<div class="calendar-day empty"></div>`);
+            }
+
+            // Add cells for each day of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayCell = document.createElement('div');
+                dayCell.className = 'calendar-day';
+                dayCell.textContent = day;
+                const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                dayCell.dataset.date = dateString;
+
+                const cellDate = new Date(dateString + 'T00:00:00'); // Normalize cell date
+
+                // Style past days and today
+                if (cellDate < today) {
+                    dayCell.classList.add('past-day');
+                } else if (cellDate.getTime() === today.getTime()) {
+                    // Style for today
+                    dayCell.style.backgroundColor = '#e6f2ff'; // Light blue background
+                    dayCell.style.fontWeight = 'bold';
+                    dayCell.style.border = '1px solid var(--primary-color)';
+                }
+                calendarGrid.appendChild(dayCell);
+            }
+        }
+
+        // --- **MODIFICATION:** Update Daily Schedule Generation ---
+        function generateDailySchedule(dateString) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); // Normalize today's date
+            const scheduleDate = new Date(dateString + 'T00:00:00'); // Normalize schedule date
+            const isPastDate = scheduleDate < today;
+
+            // Update subtitle based on date
+            dailyViewSubtitle.textContent = isPastDate
+                ? "This is a past date. You can only view details."
+                : "Click an available or blocked slot to manage it.";
+
+            timeSlotList.innerHTML = ''; // Clear previous slots
+
+            // --- Get Turf Data and Operating Hours ---
+            const turfData = getTurfData();
+            const operatingHours = turfData.operatingHours || {};
+            const slotDuration = turfData.slotDuration || 60; // Use stored or default 60 mins
+            const dayOfWeek = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][scheduleDate.getDay()];
+            const daySchedule = operatingHours[dayOfWeek.toLowerCase()] || { isOpen: true, open: '06:00', close: '23:00' }; // Use stored or default
+
+            // --- Check if Turf is Closed ---
+            if (!daySchedule.isOpen) {
+                timeSlotList.innerHTML = `<li class="time-slot" style="justify-content: center; color: var(--secondary-color); font-style: italic;">Turf is closed on this day.</li>`;
+                return;
+            }
+
+            // --- Prepare Booking Data (from localStorage) ---
+            const BOOKINGS_KEY = 'bookings';
+            const allBookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY) || '[]');
+            const pendingBookings = JSON.parse(localStorage.getItem('pendingBookings') || '[]');
+
+            // Filter bookings for this turf and date
+            const confirmedForDate = allBookings.filter(b => b.turfId === turfData.id && b.date === dateString && (b.bookingStatus === 'Confirmed' || b.bookingStatus === 'confirmed'));
+            const pendingForDate = pendingBookings.filter(b => b.turfId === turfData.id && b.date === dateString && new Date(b.expiryTime) > new Date());
+
+            // --- Generate Time Slots based on Operating Hours ---
+            const startTime = new Date(`${dateString}T${daySchedule.open}`);
+            const endTime = new Date(`${dateString}T${daySchedule.close}`);
+            let currentTime = new Date(startTime); // Use a new Date object for iteration
+            let slotsGenerated = false;
+
+            while (currentTime < endTime) {
+                const startStr = currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }); // "HH:MM"
+                const slotEndTime = new Date(currentTime.getTime() + slotDuration * 60000); // Calculate end time
+
+                // Check if slot end time exceeds closing time
+                if (slotEndTime > endTime) break;
+
+                const endStr = slotEndTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }); // "HH:MM" for display end
+                const timeStringForDisplay = `${currentTime.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} - ${slotEndTime.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`; // e.g., "6:00 PM - 7:00 PM"
+
+                slotsGenerated = true;
+                let slotHTML = '';
+                // Check confirmed bookings and pending bookings for this slot
+                const confirmedBooking = confirmedForDate.find(b => b.time.split(' - ')[0] === startStr);
+                const pendingBooking = pendingForDate.find(b => b.time.split(' - ')[0] === startStr);
+
+                if (confirmedBooking) {
+                    const name = confirmedBooking.customerName || confirmedBooking.userName || confirmedBooking.name || 'Customer';
+                    const phone = confirmedBooking.customerPhone || confirmedBooking.userPhone || '';
+                    slotHTML = `<li class="time-slot booked" data-time="${timeStringForDisplay}" data-start="${startStr}"><span class="slot-time">${timeStringForDisplay}</span><span class="slot-status"><span class="status-badge status-booked">Booked</span><strong>${name}</strong></span><button class="btn btn-secondary view-details-btn" data-name="${name}" data-phone="${phone}">View Details</button></li>`;
+                } else if (pendingBooking) {
+                    // Show as pending (unavailable until payment or expiry)
+                    const reason = pendingBooking.reason || '';
+                    slotHTML = `<li class="time-slot blocked" data-id="${pendingBooking.id}" data-time="${timeStringForDisplay}" data-reason="Pending Payment${reason ? ': ' + reason : ''}" data-start="${startStr}"><span class="slot-time">${timeStringForDisplay}</span><span class="slot-status"><span class="status-badge status-blocked">Pending</span><strong>${reason}</strong></span><button class="btn btn-primary pay-now-btn" data-id="${pendingBooking.id}">Pay Now</button></li>`;
+                } else {
+                    if (isPastDate) {
+                        slotHTML = `<li class="time-slot"><span class="slot-time">${timeStringForDisplay}</span><span class="slot-status"><span class="status-badge status-completed">Completed/Past</span></span></li>`;
+                    } else {
+                        // Check if slot start time is in the past for today
+                        if (scheduleDate.getTime() === today.getTime() && currentTime < new Date()) {
+                           slotHTML = `<li class="time-slot past-slot" style="cursor:not-allowed; background-color:#f7fafc; color:#a0aec0;"><span class="slot-time">${timeStringForDisplay}</span><span class="slot-status"><span class="status-badge status-completed">Past</span></span></li>`;
+                        } else {
+                           slotHTML = `<li class="time-slot available" data-time="${timeStringForDisplay}" data-start="${startStr}"><span class="slot-time">${timeStringForDisplay}</span><span class="slot-status"><span class="status-badge status-available">Available</span></span><button class="btn btn-primary book-now-btn">Book Now</button></li>`;
+                        }
+                    }
+                }
+                timeSlotList.insertAdjacentHTML('beforeend', slotHTML);
+                currentTime = slotEndTime; // Move to the next slot start time
+            } // End of while loop
+
+            if (!slotsGenerated) {
+                 timeSlotList.innerHTML = `<li class="time-slot" style="justify-content: center; color: var(--secondary-color); font-style: italic;">No time slots available within operating hours.</li>`;
+            }
+        }
+        // --- **END MODIFICATION** ---
+
+
+        // --- Event Listeners (unchanged logic, but references correct `data-time`) ---
+        prevMonthBtn.addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(currentDate); });
+        nextMonthBtn.addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(currentDate); });
+        backToCalendarBtn.addEventListener('click', () => { dailyView.classList.add('view-hidden'); monthlyView.classList.remove('view-hidden'); });
+
+        calendarGrid.addEventListener('click', function(e) {
+            if (e.target.classList.contains('past-day') || e.target.classList.contains('empty')) return; // Ignore past or empty cells
+            if (e.target.classList.contains('calendar-day')) {
+                selectedDate = e.target.dataset.date;
+                dailyViewDate.textContent = `Schedule for ${new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}`;
+                generateDailySchedule(selectedDate); // Generate schedule based on selected date
+                monthlyView.classList.add('view-hidden');
+                dailyView.classList.remove('view-hidden');
+            }
+        });
+
+        timeSlotList.addEventListener('click', function(e) {
+            const slotLi = e.target.closest('.time-slot');
+            if (!slotLi || slotLi.classList.contains('past-slot')) return; // Ignore clicks on non-slots or past slots
+            currentlySelectedSlotLi = slotLi; // Store the clicked LI element
+            const button = e.target.closest('button');
+            const timeString = slotLi.dataset.time; // The display time string (e.g., "6:00 PM - 7:00 PM")
+
+            if (button) { // A button inside the slot was clicked
+                if (button.classList.contains('book-now-btn')) {
+                    document.getElementById('booking-date-info').textContent = new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+                    document.getElementById('booking-time-info').textContent = timeString;
+                    // Clear previous entries then pre-fill owner fields if available
+                    createBookingForm.reset();
+                    const ownerName = localStorage.getItem('voltrixUserName');
+                    const ownerPhone = localStorage.getItem('voltrixUserPhone');
+                    if (ownerName) document.getElementById('walkin-customer-name').value = ownerName;
+                    if (ownerPhone) document.getElementById('walkin-customer-phone').value = ownerPhone;
+                    // If owner info exists, hide the walkin fields (owner booking)
+                    const ownerFields = document.getElementById('owner-walkin-fields');
+                    if (ownerName || ownerPhone) {
+                        ownerFields.style.display = 'none';
+                    } else {
+                        ownerFields.style.display = 'block';
+                    }
+                    createBookingModal.style.display = 'flex';
+                } else if (button.classList.contains('view-details-btn')) {
+                    document.getElementById('modal-customer-name').textContent = button.dataset.name;
+                    document.getElementById('modal-customer-phone').textContent = button.dataset.phone;
+                    detailsModal.style.display = 'flex';
+                } else if (button.classList.contains('pay-now-btn')) {
+                    // Re-open payment gateway for an existing pending booking
+                    const bookingId = button.dataset.id || slotLi.dataset.id;
+                    const pendingBookings = JSON.parse(localStorage.getItem('pendingBookings') || '[]');
+                    const pending = pendingBookings.find(b => b.id === bookingId);
+                    if (!pending) { alert('Pending booking not found or expired.'); return; }
+                    try {
+                        sessionStorage.setItem('tempVoltrixBooking', JSON.stringify(pending));
+                        window.location.href = 'payment-gateway.html';
+                    } catch (err) {
+                        console.error('Could not open payment for pending booking', err);
+                        alert('Could not open payment. Please try again.');
+                    }
+                }
+            } else { // The slot itself (not a button inside) was clicked
+                if (slotLi.classList.contains('available') || slotLi.classList.contains('blocked')) {
+                    // Open block/unblock modal
+                    document.getElementById('block-date-info').textContent = new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+                    document.getElementById('block-time-info').textContent = timeString;
+
+                    if (slotLi.classList.contains('available')) {
+                        // Setup modal for blocking
+                        document.getElementById('block-modal-title').textContent = 'Block Slot';
+                        document.getElementById('block-reason').value = ''; // Clear reason input
+                        document.getElementById('block-form-section').style.display = 'block';
+                        document.getElementById('unblock-info-section').style.display = 'none';
+                        confirmBlockBtn.style.display = 'inline-flex';
+                        confirmUnblockBtn.style.display = 'none';
+                    } else { // Slot is 'blocked'
+                        // Setup modal for unblocking
+                         document.getElementById('block-modal-title').textContent = 'Unblock Slot';
+                        document.getElementById('block-form-section').style.display = 'none';
+                        document.getElementById('unblock-info-section').style.display = 'block';
+                        document.getElementById('display-block-reason').textContent = slotLi.dataset.reason || 'No reason provided';
+                        confirmBlockBtn.style.display = 'none';
+                        confirmUnblockBtn.style.display = 'inline-flex';
+                    }
+                    blockSlotModal.style.display = 'flex';
+                }
+            }
+        });
+
+        // Modal Logic (unchanged)
+        closeDetailsModalBtn.addEventListener('click', () => detailsModal.style.display = 'none');
+        closeCreateModalBtn.addEventListener('click', () => createBookingModal.style.display = 'none');
+        closeBlockModalBtn.addEventListener('click', () => blockSlotModal.style.display = 'none');
+
+        // Modal - Create Booking Submission (create pending booking and redirect to payment)
+        createBookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Determine customer name/phone: prefer stored owner info, fall back to form
+            const ownerName = localStorage.getItem('voltrixUserName');
+            const ownerPhone = localStorage.getItem('voltrixUserPhone');
+            const customerName = ownerName || document.getElementById('walkin-customer-name').value || 'Walk-in';
+            const customerPhone = ownerPhone || document.getElementById('walkin-customer-phone').value || '';
+
+            // Use currentlySelectedSlotLi to get start
+            if (!currentlySelectedSlotLi) {
+                alert('No slot selected. Please select a slot first.');
+                return;
+            }
+
+            const startStr = currentlySelectedSlotLi.dataset.start; // HH:MM (24h)
+            const turfDetails = getTurfData();
+            const slotDuration = turfDetails.slotDuration || 60;
+            const startDateObj = new Date(`${selectedDate}T${startStr}`);
+            const endDateObj = new Date(startDateObj.getTime() + slotDuration * 60000);
+            const endStr = endDateObj.toTimeString().substring(0,5);
+
+            // Build pending booking
+            const bookingId = `BK-${Date.now().toString().slice(-6)}`;
+            const price = turfDetails.standardRate || turfDetails.basePrice || turfDetails.price || 0;
+            const tempBookingData = {
+                id: bookingId,
+                turfId: turfDetails.id,
+                turfName: turfDetails.name || turfDetails.turfName || 'Turf',
+                date: selectedDate,
+                time: `${startStr} - ${endStr}`,
+                bookingStatus: 'Pending Payment',
+                paymentStatus: 'Unpaid',
+                price: parseFloat(price),
+                customerName: customerName,
+                customerPhone: customerPhone,
+                expiryTime: new Date(Date.now() + 15 * 60000).toISOString()
+            };
+
+            // Save to pendingBookings and sessionStorage
+            const pendingBookings = JSON.parse(localStorage.getItem('pendingBookings') || '[]');
+            pendingBookings.push(tempBookingData);
+            localStorage.setItem('pendingBookings', JSON.stringify(pendingBookings));
+            try {
+                sessionStorage.setItem('tempVoltrixBooking', JSON.stringify(tempBookingData));
+                // Redirect to payment
+                window.location.href = 'payment-gateway.html';
+            } catch (err) {
+                console.error('Could not save booking to sessionStorage', err);
+                alert('Could not proceed to payment. Please try again.');
+            }
+        });
+
+        // Modal - Confirm Block Slot (unchanged simulation)
+        confirmBlockBtn.addEventListener('click', function() {
+            if (!currentlySelectedSlotLi) return;
+            const reason = document.getElementById('block-reason').value.trim();
+            const timeString = currentlySelectedSlotLi.dataset.time;
+            const startTime = currentlySelectedSlotLi.dataset.start;
+            // In a real app: save block info to localStorage/backend
+            console.log(`Simulating blocking slot ${timeString} with reason: ${reason}`);
+            currentlySelectedSlotLi.className = 'time-slot blocked'; // Visually update
+            currentlySelectedSlotLi.dataset.reason = reason;
+            currentlySelectedSlotLi.innerHTML = `<span class="slot-time">${timeString}</span><span class="slot-status"><span class="status-badge status-blocked">Blocked</span>${reason ? `<strong>${reason}</strong>` : ''}</span>`;
+            blockSlotModal.style.display = 'none';
+            document.getElementById('block-reason').value = '';
+        });
+
+        // Modal - Confirm Unblock Slot (unchanged simulation)
+        confirmUnblockBtn.addEventListener('click', function() {
+            if (!currentlySelectedSlotLi) return;
+            const timeString = currentlySelectedSlotLi.dataset.time;
+            const startTime = currentlySelectedSlotLi.dataset.start;
+            // In a real app: remove block info from localStorage/backend
+            console.log(`Simulating unblocking slot ${timeString}`);
+            currentlySelectedSlotLi.className = 'time-slot available'; // Visually update
+            delete currentlySelectedSlotLi.dataset.reason;
+            currentlySelectedSlotLi.innerHTML = `<span class="slot-time">${timeString}</span><span class="slot-status"><span class="status-badge status-available">Available</span></span><button class="btn btn-primary book-now-btn">Book Now</button>`;
+            blockSlotModal.style.display = 'none';
+        });
+
+        // --- New function to check URL on page load (unchanged) ---
+        function checkURLForOpenToday() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('openToday') === 'true') {
+                const today = new Date();
+                const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+                // Need to ensure calendar is rendered before querying
+                // Call renderCalendar if it hasn't been called yet might be needed in complex scenarios
+                const todayCell = calendarGrid.querySelector(`.calendar-day[data-date="${todayString}"]`);
+                if (todayCell) {
+                    todayCell.click(); // Simulate click to open daily view
+                } else {
+                    console.warn("Could not find today's cell immediately on load.");
+                    // Optional: Try again after a small delay if calendar rendering is slow
+                }
+            }
+        }
+
+        // --- Initial Render ---
+        renderCalendar(currentDate);
+        checkURLForOpenToday(); // Check if we need to open today's schedule immediately
+
+        // Check for openDate/openStart params (used after payment to auto-open the booked date/slot)
+        function checkURLForOpenDate() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const openDate = urlParams.get('openDate');
+            const openStart = urlParams.get('openStart');
+            if (!openDate) return;
+
+            const targetCell = calendarGrid.querySelector(`.calendar-day[data-date="${openDate}"]`);
+            if (targetCell) {
+                targetCell.click();
+                // Wait briefly for daily view rendering then highlight/scroll the slot
+                setTimeout(() => {
+                    if (!openStart) return;
+                    const targetSlot = timeSlotList.querySelector(`.time-slot[data-start="${openStart}"]`);
+                    if (targetSlot) {
+                        targetSlot.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        targetSlot.style.boxShadow = '0 0 0 4px rgba(37,99,235,0.18)';
+                        setTimeout(() => { targetSlot.style.boxShadow = ''; }, 3000);
+                    }
+                }, 250);
+            } else {
+                // If calendar hasn't rendered yet, try again shortly
+                setTimeout(checkURLForOpenDate, 200);
+            }
+        }
+
+        checkURLForOpenDate();
+
+            // Function to handle booking and redirect to payment
+            function handleBooking(date, startTime, timeSlot) {
+                const turfDetails = getTurfData();
+
+                // Check login via the app's convention (voltrixUserRole)
+                const userRole = localStorage.getItem('voltrixUserRole');
+                const userName = localStorage.getItem('voltrixUserName') || 'Walk-in';
+                const userPhone = localStorage.getItem('voltrixUserPhone') || '';
+
+                if (!userRole) {
+                    // Save redirect and ask user to login
+                    localStorage.setItem('loginRedirect', window.location.pathname + window.location.search);
+                    alert('Please login first to proceed to payment.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                // Build a temporary booking object consistent with turf-booking-details flow
+                const bookingId = `BK-${Date.now().toString().slice(-6)}`;
+                const price = turfDetails.standardRate || turfDetails.basePrice || turfDetails.price || 0;
+                const slotDuration = turfDetails.slotDuration || 60;
+                const start = startTime; // already in HH:MM (24h) format
+                const startDateObj = new Date(`${date}T${start}`);
+                const endDateObj = new Date(startDateObj.getTime() + slotDuration * 60000);
+                const end = endDateObj.toTimeString().substring(0,5);
+
+                const tempBookingData = {
+                    id: bookingId,
+                    turfId: turfDetails.id,
+                    turfName: turfDetails.name || turfDetails.turfName || 'Turf',
+                    date: date,
+                    time: `${start} - ${end}`, // e.g., "18:00 - 19:00" (24-hour)
+                    bookingStatus: 'Pending Payment',
+                    paymentStatus: 'Unpaid',
+                    price: parseFloat(price),
+                    customerName: userName,
+                    customerPhone: userPhone,
+                    expiryTime: new Date(Date.now() + 15 * 60000).toISOString() // 15 minutes from now
+                };
+
+                // Save to pendingBookings
+                const pendingBookings = JSON.parse(localStorage.getItem('pendingBookings') || '[]');
+                pendingBookings.push(tempBookingData);
+                localStorage.setItem('pendingBookings', JSON.stringify(pendingBookings));
+
+                // Save temp booking to sessionStorage so payment-gateway can read it
+                try {
+                    sessionStorage.setItem('tempVoltrixBooking', JSON.stringify(tempBookingData));
+                    // Redirect to payment page in the same folder
+                    window.location.href = 'payment-gateway.html';
+                } catch (err) {
+                    console.error('Could not save booking to sessionStorage', err);
+                    alert('Could not proceed to payment. Please try again.');
+                }
+            }
+
+    </script>
+</body>
+</html>

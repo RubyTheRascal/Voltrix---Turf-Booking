@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Turf Booking - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .stat-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            cursor: pointer; /* Add pointer cursor */
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        /* Revenue Modal Styles */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none; /* Hidden by default */
+            align-items: center; justify-content: center; z-index: 50;
+        }
+        .modal-content {
+            background-color: white; padding: 2rem; border-radius: 0.75rem;
+            max-width: 400px; width: 90%; text-align: center;
+        }
+
+        /* Tailwind classes referenced by JS for notifications */
+        .bg-yellow-100 { background-color: #fef3c7; } .text-yellow-500 { color: #f59e0b; }
+        .bg-red-100 { background-color: #fee2e2; } .text-red-500 { color: #ef4444; }
+        .bg-green-100 { background-color: #d1fae5; } .text-green-500 { color: #10b981; }
+        .bg-blue-100 { background-color: #dbeafe; } .text-blue-500 { color: #3b82f6; }
+        .bg-purple-100 { background-color: #f3e8ff; } .text-purple-500 { color: #9333ea; }
+        
+        /* Styles for new Top Turf List */
+        #top-turfs-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0.25rem;
+            border-bottom: 1px solid #f3f4f6; /* gray-100 */
+        }
+        #top-turfs-list li:last-child {
+            border-bottom: none;
+        }
+        #top-turfs-list .turf-rank {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6b7280; /* gray-500 */
+            width: 2rem; /* Fixed width for alignment */
+        }
+        #top-turfs-list .turf-name {
+            flex-grow: 1;
+            font-weight: 500;
+            color: #1f2937; /* gray-800 */
+        }
+        #top-turfs-list .turf-commission {
+            font-weight: 600;
+            color: #16a34a; /* green-600 */
+        }
+
+    </style>
+</head>
+<body class="text-gray-800 bg-gray-100">
+
+    <div class="flex h-screen">
+      
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1>
+            </div>
+            <ul class="flex flex-col py-4">
+                 <li><a href="admindashboard.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-800 bg-gray-100 border-l-4 border-green-500"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span><span class="text-sm font-medium">Dashboard</span></a></li>
+                 <li><a href="admin-bookings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span><span class="text-sm font-medium">Bookings</span></a></li>
+                 <li><a href="revenue.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-chart-pie"></i></span><span class="text-sm font-medium">Revenue Reports</span></a></li>
+                 <li><a href="turfs-add-delete.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span><span class="text-sm font-medium">Turfs</span></a></li>
+                 <li><a href="users.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span><span class="text-sm font-medium">Users</span></a></li>
+                 <li><a href="admin-settings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span><span class="text-sm font-medium">Settings</span></a></li>
+                 <li><a href="login.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span><span class="text-sm font-medium">Logout</span></a></li>
+            </ul>
+        </div>
+
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-30">
+                <div><h1 class="text-2xl font-bold">Dashboard</h1><p id="currentDate" class="text-sm text-gray-500"></p></div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative"><button id="notificationBtn" class="p-2 rounded-full hover:bg-gray-100 focus:outline-none"><i class="fas fa-bell text-gray-600"></i><span id="notification-dot" class="absolute top-2 right-2 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white hidden"></span></button><div id="notificationPanel" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-lg shadow-xl z-20 border"><div class="p-4 border-b flex justify-between items-center"><h3 class="font-semibold text-gray-800">Notifications</h3><button id="mark-all-read-btn" class="text-xs text-indigo-600 hover:underline">Mark all as read</button></div><ul id="notification-list" class="divide-y max-h-96 overflow-y-auto"></ul><div class="p-2 text-center border-t bg-gray-50 rounded-b-lg"><a href="admin-notifications.html" class="text-sm text-indigo-600 hover:underline font-medium">View All Notifications</a></div></div></div>
+                    <div class="flex items-center space-x-2">
+                        <div class="relative">
+                            <button id="profileBtn" class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 focus:outline-none">
+                                <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=A" alt="Admin" class="w-10 h-10 rounded-full">
+                                <div class="text-left">
+                                    <p class="font-semibold">Admin User</p>
+                                    <p class="text-xs text-gray-500">Super Admin</p>
+                                </div>
+                                <i class="fas fa-chevron-down text-gray-400"></i>
+                            </button>
+                            <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-xl z-30 border">
+                                <div class="py-1">
+                                    <a href="#" id="profileSettingsBtn" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-user mr-3 text-gray-400"></i>
+                                        Profile Settings
+                                    </a>
+                                    <a href="#" id="changePasswordBtn" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-key mr-3 text-gray-400"></i>
+                                        Change Password
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div id="card-bookings" class="stat-card bg-white p-6 rounded-xl shadow-md flex items-center space-x-4">
+                        <div class="bg-blue-100 p-3 rounded-full"><i class="fas fa-calendar-check fa-2x text-blue-500"></i></div>
+                        <div><p class="text-gray-500 text-sm">Today's Bookings</p><p id="todays-bookings" class="text-2xl font-bold">0</p></div>
+                    </div>
+                    <div id="card-daily-revenue" class="stat-card bg-white p-6 rounded-xl shadow-md flex items-center space-x-4">
+                        <div class="bg-green-100 p-3 rounded-full"><i class="fas fa-rupee-sign fa-2x text-green-500"></i></div>
+                        <div><p class="text-gray-500 text-sm">Today's Revenue (10%)</p><p id="todays-revenue-10percent" class="text-2xl font-bold">₹0</p></div>
+                    </div>
+                     <div id="card-monthly-revenue" class="stat-card bg-white p-6 rounded-xl shadow-md flex items-center space-x-4">
+                        <div class="bg-yellow-100 p-3 rounded-full"><i class="fas fa-chart-line fa-2x text-yellow-500"></i></div>
+                        <div><p class="text-gray-500 text-sm">Monthly Revenue (10%)</p><p id="monthly-revenue-10percent" class="text-2xl font-bold">₹0</p></div>
+                    </div>
+                    <div id="card-turfs" class="stat-card bg-white p-6 rounded-xl shadow-md flex items-center space-x-4">
+                        <div class="bg-purple-100 p-3 rounded-full"><i class="fas fa-futbol fa-2x text-purple-500"></i></div>
+                        <div><p class="text-gray-500 text-sm">Total Turfs</p><p id="total-turfs" class="text-2xl font-bold">0</p></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-md">
+                        <h2 class="text-xl font-bold mb-4">Top Earning Turfs (Today's Commission)</h2>
+                        <div class="max-h-96 overflow-y-auto">
+                            <ol id="top-turfs-list" class="space-y-4">
+                                <li class="text-center py-8 text-gray-500">Loading top turfs...</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                           <h2 class="text-xl font-bold mb-4">Quick Actions</h2>
+                            <div class="space-y-3">
+                                <a href="create-booking.html" class="w-full flex items-center justify-center bg-green-500 text-white font-semibold py-3 px-4 rounded-lg hover:bg-green-600 transition duration-200">
+                                    <i class="fas fa-plus mr-2"></i> Create New Booking
+                                </a>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                           <h2 class="text-xl font-bold mb-4">Recent Turf Updates</h2>
+                            <ul id="recent-activity-list" class="space-y-4 max-h-80 overflow-y-auto">
+                                <li class="text-sm text-gray-500">Loading activities...</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="revenueModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4" id="revenue-modal-title">Revenue Details</h3>
+            <p class="text-3xl font-bold text-green-600 mb-6" id="revenue-modal-amount">₹0</p>
+            <button id="closeRevenueModalBtn" class="w-full px-4 py-2 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300">Close</button>
+        </div>
+    </div>
+
+    <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    </div>
+    <div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    </div>
+
+    <script>
+    $(document).ready(function() {
+        // --- Get DOM Elements ---
+        const notificationBtn = $('#notificationBtn');
+        const notificationPanel = $('#notificationPanel');
+        const notificationDot = $('#notification-dot');
+        const notificationList = $('#notification-list');
+        const markAllReadBtn = $('#mark-all-read-btn');
+        
+        const profileBtn = $('#profileBtn');
+        const profileDropdown = $('#profileDropdown');
+        const profileSettingsBtn = $('#profileSettingsBtn');
+        const changePasswordBtn = $('#changePasswordBtn');
+        
+        const profileModal = $('#profileModal');
+        const passwordModal = $('#passwordModal');
+        const closeProfileModal = $('#closeProfileModal');
+        const closePasswordModal = $('#closePasswordModal');
+        const cancelProfileBtn = $('#cancelProfileBtn');
+        const cancelPasswordBtn = $('#cancelPasswordBtn');
+        const profileForm = $('#profileForm');
+        const passwordForm = $('#passwordForm');
+        
+        const dateElement = $('#currentDate');
+        const todaysBookingsEl = $('#todays-bookings');
+        const weeklyRevenueEl = $('#todays-revenue-10percent'); // Renamed from #weekly-revenue
+        const monthlyRevenueEl = $('#monthly-revenue-10percent'); // Renamed from #monthly-revenue
+        const totalTurfsEl = $('#total-turfs');
+        
+        // **MODIFICATION:** Replaced scheduleBody with topTurfsList
+        const topTurfsList = $('#top-turfs-list');
+        const activityList = $('#recent-activity-list');
+        
+        // **MODIFICATION:** Removed Offer elements
+        // const offerModal = $('#offerModal');
+        // const setOfferBtn = $('#setOfferBtn');
+        // ... (all other offer-related consts removed) ...
+
+        const revenueModal = $('#revenueModal');
+        const revenueModalTitle = $('#revenue-modal-title');
+        const revenueModalAmount = $('#revenue-modal-amount');
+        const closeRevenueModalBtn = $('#closeRevenueModalBtn');
+        
+        // --- Data & State ---
+        let allNotifications = JSON.parse(localStorage.getItem('notifications')) || [];
+        let calculatedTodayCommission = 0; // Renamed from calculatedWeeklyRevenue
+        let calculatedMonthCommission = 0; // Renamed from calculatedMonthlyRevenue
+        const COMMISSION_RATE = 0.10; // 10%
+
+        // --- Utilities ---
+        const formatCurrency = (amount) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }).format(amount);
+        const getTodayString = () => new Date().toISOString().split('T')[0];
+
+        // --- **MODIFICATION:** Complete rewrite of updateDashboard ---
+        function updateDashboard() {
+            console.log("Updating dashboard...");
+
+            // Reload data from localStorage
+            const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+            const turfs = JSON.parse(localStorage.getItem('turfs')) || [];
+
+            // Set Date
+            if (dateElement.length) { dateElement.text(new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })); }
+
+            // --- Stat Cards ---
+            const todayStr = getTodayString();
+            const todaysBookings = bookings.filter(b => b.date === todayStr);
+            todaysBookingsEl.text(todaysBookings.length);
+            totalTurfsEl.text(turfs.length);
+
+            // Filter for paid bookings
+            const paidBookings = bookings.filter(b => b.paymentStatus?.toLowerCase() === 'paid');
+
+            // Today's 10% Commission Calculation
+            const todayDt = new Date(); todayDt.setHours(0,0,0,0);
+            const todaysPaidBookings = paidBookings.filter(b => b.date === todayStr);
+            const totalTodayRevenue = todaysPaidBookings.reduce((sum, b) => sum + (parseFloat(b.price) || 0), 0);
+            calculatedTodayCommission = totalTodayRevenue * COMMISSION_RATE;
+            weeklyRevenueEl.text(formatCurrency(calculatedTodayCommission)); // Update the correct element
+
+            // Monthly 10% Commission Calculation
+            const startOfMonth = new Date(todayDt.getFullYear(), todayDt.getMonth(), 1);
+            const endOfMonth = new Date(todayDt.getFullYear(), todayDt.getMonth() + 1, 0); endOfMonth.setHours(23,59,59,999);
+             const monthlyPaidBookings = paidBookings
+                .filter(b => {
+                    try { const d = new Date(b.date + 'T00:00:00'); return d >= startOfMonth && d <= endOfMonth; } catch(e) { return false; }
+                });
+            const totalMonthRevenue = monthlyPaidBookings.reduce((sum, b) => sum + (parseFloat(b.price) || 0), 0);
+            calculatedMonthCommission = totalMonthRevenue * COMMISSION_RATE;
+            monthlyRevenueEl.text(formatCurrency(calculatedMonthCommission));
+
+            // --- Top Earning Turfs (Today's Commission) ---
+            const turfRevenueMap = {};
+            // Calculate total revenue for each turf from today's paid bookings
+            todaysPaidBookings.forEach(b => {
+                const name = b.turfName || 'Unknown Turf';
+                turfRevenueMap[name] = (turfRevenueMap[name] || 0) + (parseFloat(b.price) || 0);
+            });
+            // Convert to array, calculate 10% commission, and sort
+            const turfRevenueArray = Object.entries(turfRevenueMap).map(([name, total]) => ({
+                name: name,
+                commission: total * COMMISSION_RATE
+            }));
+            turfRevenueArray.sort((a, b) => b.commission - a.commission);
+            
+            topTurfsList.empty(); // Clear list
+            if(turfRevenueArray.length === 0) {
+                topTurfsList.html(`<li class="text-center py-8 text-gray-500">No turf revenue today.</li>`);
+            } else {
+                turfRevenueArray.slice(0, 5).forEach((turf, index) => { // Show top 5
+                    const li = `
+                        <li>
+                            <span class="turf-rank">#${index + 1}</span>
+                            <span class="turf-name">${turf.name}</span>
+                            <span class="turf-commission">${formatCurrency(turf.commission)}</span>
+                        </li>`;
+                    topTurfsList.append(li);
+                });
+            }
+
+            // --- Recent Activity (Recently Added Turfs Simulation) ---
+            activityList.empty();
+            // Sort turfs by ID (assuming ID is timestamp Date.now())
+            const recentTurfs = [...turfs]
+                .sort((a, b) => (b.id || 0) - (a.id || 0)) // Sort descending by ID
+                .slice(0, 5); // Get 5 most recent
+            
+            if (recentTurfs.length === 0) {
+                 activityList.html(`<li class="text-sm text-gray-500">No turf activity found.</li>`);
+            } else {
+                recentTurfs.forEach(turf => {
+                    const li = `
+                        <li class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-purple-100 text-purple-500 flex items-center justify-center rounded-full flex-shrink-0"><i class="fas fa-futbol"></i></div>
+                            <div>
+                                <p class="text-sm">New turf added: <span class="font-semibold text-gray-800">${turf.name}</span></p>
+                                <p class="text-xs text-gray-500">${turf.location || 'Location not set'}</p>
+                            </div>
+                        </li>
+                    `;
+                    activityList.append(li);
+                });
+            }
+        }
+        // --- **END MODIFICATION** ---
+
+        // --- Profile Dropdown Functionality (unchanged) ---
+        profileBtn.on('click', function(event) { /* ... */ });
+        $(window).on('click', function(event) { /* ... */ });
+        profileSettingsBtn.on('click', function(event) { /* ... */ });
+        closeProfileModal.on('click', function() { /* ... */ });
+        cancelProfileBtn.on('click', function() { /* ... */ });
+        profileModal.on('click', function(event) { /* ... */ });
+        profileForm.on('submit', function(event) { /* ... */ });
+        changePasswordBtn.on('click', function(event) { /* ... */ });
+        closePasswordModal.on('click', function() { /* ... */ });
+        cancelPasswordBtn.on('click', function() { /* ... */ });
+        passwordModal.on('click', function(event) { /* ... */ });
+        passwordForm.on('submit', function(event) { /* ... */ });
+
+        // --- Notification Logic (unchanged) ---
+        function renderNotificationsPopup() { /* ... unchanged ... */ }
+        notificationBtn.on('click', function(event) { event.stopPropagation(); notificationPanel.toggleClass('hidden'); renderNotificationsPopup(); });
+        markAllReadBtn.on('click', function() { allNotifications.forEach(n => n.read = true); localStorage.setItem('notifications', JSON.stringify(allNotifications)); renderNotificationsPopup(); });
+        // Window click listener for notification is combined with profile dropdown listener
+        $(window).on('click', function(event) {
+            if (notificationPanel.is(':visible') && !notificationPanel[0].contains(event.target) && !notificationBtn[0].contains(event.target)) {
+                notificationPanel.addClass('hidden');
+            }
+            if (profileDropdown.is(':visible') && !profileDropdown[0].contains(event.target) && !profileBtn[0].contains(event.target)) {
+                profileDropdown.addClass('hidden');
+            }
+        });
+
+
+        // --- **MODIFICATION:** Offer Modal Logic REMOVED ---
+        // All event listeners for setOfferBtn, offerForm, offerList, etc., are deleted.
+
+        // --- Stat Card Click Handlers (MODIFIED for new revenue card IDs) ---
+        $('#card-bookings').on('click', function() { window.location.href = 'admin-bookings.html'; });
+        $('#card-turfs').on('click', function() { window.location.href = 'turfs-add-delete.html'; });
+        // Use the new ID for the 10% daily revenue card
+        $('#card-daily-revenue').on('click', function() { 
+            revenueModalTitle.text("Today's Commission (10%)");
+            revenueModalAmount.text(formatCurrency(calculatedTodayCommission));
+            revenueModal.css('display', 'flex');
+        });
+        $('#card-monthly-revenue').on('click', function() {
+            revenueModalTitle.text("Monthly Commission (10%)");
+            revenueModalAmount.text(formatCurrency(calculatedMonthCommission));
+            revenueModal.css('display', 'flex');
+        });
+        closeRevenueModalBtn.on('click', function() { revenueModal.css('display', 'none'); });
+        revenueModal.on('click', function(e) { if (e.target === this) { revenueModal.css('display', 'none'); } });
+
+        // --- Initial Page Load ---
+        updateDashboard(); // Run once on load
+        const initialUnreadCount = allNotifications.filter(n => !n.read).length;
+        notificationDot.toggleClass('hidden', initialUnreadCount === 0);
+
+        // --- Focus Listener (unchanged) ---
+        $(window).on('focus', function() {
+            console.log("Window focused, updating dashboard...");
+            updateDashboard(); // Re-calculate all stats
+            // Refresh notification dot
+            const currentUnreadCount = (JSON.parse(localStorage.getItem('notifications')) || []).filter(n => !n.read).length;
+            notificationDot.toggleClass('hidden', currentUnreadCount === 0);
+            if(notificationPanel.is(':visible')) {
+                renderNotificationsPopup(); // Refresh list if panel is open
+            }
+        });
+
+    }); // End jQuery ready function
+    </script>
+    <script src="../scripts/logout-confirmation.js"></script>
+</body>
+</html>

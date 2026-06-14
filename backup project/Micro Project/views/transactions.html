@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Transaction History - Admin Panel</title>
+    <link rel="stylesheet" href="/styles/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Transaction History</h1>
+            <input type="search" class="search-bar" placeholder="Search by Transaction or Booking ID...">
+        </header>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Booking ID</th>
+                    <th>Customer Name</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PAY_A1B2C3D4</td>
+                    <td>BK-1024</td>
+                    <td>Arun Kumar</td>
+                    <td>₹1,500</td>
+                    <td>UPI</td>
+                    <td><span class="status status-active">Success</span></td>
+                    <td>20 Sep 2025, 11:30 AM</td>
+                </tr>
+                <tr>
+                    <td>PAY_E5F6G7H8</td>
+                    <td>BK-1023</td>
+                    <td>Priya Sharma</td>
+                    <td>₹1,200</td>
+                    <td>Credit Card</td>
+                    <td><span class="status status-active">Success</span></td>
+                    <td>19 Sep 2025, 08:15 PM</td>
+                </tr>
+                <tr>
+                    <td>PAY_I9J0K1L2</td>
+                    <td>BK-1022</td>
+                    <td>Rohan Das</td>
+                    <td>₹1,500</td>
+                    <td>Net Banking</td>
+                    <td><span class="status status-failed">Failed</span></td>
+                    <td>19 Sep 2025, 05:00 PM</td>
+                </tr>
+                 <tr>
+                    <td>PAY_M3N4O5P6</td>
+                    <td>BK-1015</td>
+                    <td>Anjali Mehta</td>
+                    <td>₹1,000</td>
+                    <td>Credit Card</td>
+                    <td><span class="status status-refunded">Refunded</span></td>
+                    <td>15 Sep 2025, 10:00 AM</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

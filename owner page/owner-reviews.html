@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Turf Owner Portal</title>
+    <link rel="stylesheet" href="/styles/owner-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <!-- Sidebar content copied from dashboard -->
+        <div class="sidebar-header"><h2>My Turf Portal</h2></div>
+        <ul class="sidebar-nav">
+            <li class="nav-item"><a href="owner-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="owner-calendar.html"><i class="fas fa-calendar-alt"></i> Booking Calendar</a></li>
+            <li class="nav-item"><a href="owner-turf-management.html"><i class="fas fa-futbol"></i> Turf Management</a></li>
+            <li class="nav-item"><a href="owner-revenue.html"><i class="fas fa-wallet"></i> Revenue & Payouts</a></li>
+            <li class="nav-item"><a href="owner-reviews.html" class="active"><i class="fas fa-star"></i> Customer Reviews</a></li>
+            <li class="nav-item"><a href="owner-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </aside>
+
+     <main class="main-content">
+        <div class="container">
+            <header class="page-header"><h1>Customer Reviews</h1></header>
+            <div class="card">
+                <div class="review-card">
+                    <p><strong>Arun Kumar</strong> <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span></p>
+                    <p>"Amazing turf, well-maintained and the lights are great. Will definitely book again!"</p>
+                    <button class="btn btn-secondary reply-btn">Reply</button>
+                    <div class="review-reply-form"><textarea placeholder="Write your reply..."></textarea><button class="btn btn-primary" style="margin-top: 5px;">Submit</button></div>
+                </div>
+                 <div class="review-card">
+                    <p><strong>Priya Sharma</strong> <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span></p>
+                    <p>"Good place to play, but parking can be a bit of an issue on weekends."</p>
+                    <button class="btn btn-secondary reply-btn">Reply</button>
+                     <div class="review-reply-form"><textarea placeholder="Write your reply..."></textarea><button class="btn btn-primary" style="margin-top: 5px;">Submit</button></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('.reply-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const form = this.nextElementSibling;
+                form.style.display = form.style.display === 'block' ? 'none' : 'block';
+            });
+        });
+    </script>
+</body>
+</html>

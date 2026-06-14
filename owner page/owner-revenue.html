@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revenue - Turf Owner Portal</title>
+    <link rel="stylesheet" href="/styles/owner-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+     <aside class="sidebar">
+        <!-- Sidebar content copied from dashboard -->
+        <div class="sidebar-header"><h2>My Turf Portal</h2></div>
+        <ul class="sidebar-nav">
+            <li class="nav-item"><a href="owner-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="owner-calendar.html"><i class="fas fa-calendar-alt"></i> Booking Calendar</a></li>
+            <li class="nav-item"><a href="owner-turf-management.html"><i class="fas fa-futbol"></i> Turf Management</a></li>
+            <li class="nav-item"><a href="owner-revenue.html" class="active"><i class="fas fa-wallet"></i> Revenue & Payouts</a></li>
+            <li class="nav-item"><a href="owner-reviews.html"><i class="fas fa-star"></i> Customer Reviews</a></li>
+            <li class="nav-item"><a href="owner-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </aside>
+
+     <main class="main-content">
+        <div class="container">
+            <header class="page-header"><h1>Revenue & Payouts</h1></header>
+            <div class="card" style="margin-bottom: 25px;">
+                <h2>Earnings Report (Last 30 Days)</h2>
+                <h3>Total Earnings: ₹1,25,000</h3>
+                <div style="height: 250px; display: flex; align-items: center; justify-content: center; background: #f9f9f9; border-radius: 8px;">Chart.js would render here</div>
+            </div>
+            <div class="card">
+                <h2>Payout History</h2>
+                <table class="data-table">
+                    <thead><tr><th>Date</th><th>Amount</th><th>Transaction ID</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>15 Sep 2025</td><td>₹55,000</td><td>PAYOUT_XYZ123</td><td>Completed</td></tr>
+                        <tr><td>1 Sep 2025</td><td>₹70,000</td><td>PAYOUT_ABC456</td><td>Completed</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Create New Booking - Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .time-slot {
+            padding: 0.75rem 1rem; border: 1px solid #d1d5db; border-radius: 0.5rem;
+            cursor: pointer; transition: all 0.2s ease-in-out; text-align: center; font-weight: 500;
+        }
+        .time-slot:not(:disabled):hover { background-color: #f3f4f6; }
+        .time-slot:disabled { background-color: #e5e7eb; color: #9ca3af; cursor: not-allowed; text-decoration: line-through; }
+        .time-slot.selected { background-color: #22c55e; color: white; border-color: #16a34a; }
+        .error-message { color: #ef4444; font-size: 0.8rem; margin-top: 0.25rem; display: none; }
+        input.invalid, select.invalid { border-color: #ef4444; box-shadow: 0 0 0 1px #ef4444; }
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.6); display: none; align-items: center; justify-content: center; z-index: 50; }
+        .modal-content { background-color: white; padding: 1.5rem 2rem; border-radius: 0.75rem; max-width: 450px; width: 90%; text-align: center; }
+        .modal-actions { margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem; }
+    </style>
+</head>
+<body class="text-gray-800 bg-gray-100">
+
+    <div class="flex h-screen">
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+             <div class="flex items-center justify-center h-20 shadow-md"> <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1> </div>
+             <ul class="flex flex-col py-4">
+                 <li><a href="admindashboard.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span><span class="text-sm font-medium">Dashboard</span></a></li>
+                 <li><a href="admin-bookings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-800 bg-gray-100 border-l-4 border-green-500"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span><span class="text-sm font-medium">Bookings</span></a></li>
+                 <li><a href="revenue.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-chart-pie"></i></span><span class="text-sm font-medium">Revenue Reports</span></a></li>
+                 <li><a href="turfs-add-delete.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span><span class="text-sm font-medium">Turfs</span></a></li>
+                 <li><a href="users.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span><span class="text-sm font-medium">Users</span></a></li>
+                 <li><a href="admin-settings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span><span class="text-sm font-medium">Settings</span></a></li>
+                 <li><a href="login.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span><span class="text-sm font-medium">Logout</span></a></li>
+             </ul>
+        </div>
+
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-10">
+                <div><h1 class="text-2xl font-bold">Create New Booking</h1><p class="text-sm text-gray-500">Manually book a slot for a customer.</p></div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <form id="create-booking-form" class="bg-white p-8 rounded-xl shadow-md space-y-6" novalidate>
+                    <div><a href="admin-bookings.html" class="text-indigo-600 hover:underline text-sm"><i class="fas fa-arrow-left mr-2"></i>Back to All Bookings</a></div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-semibold border-b pb-2">Booking Details</h3>
+                             <div>
+                                <label for="turf-select" class="block text-sm font-medium text-gray-700">Select Turf</label>
+                                <select id="turf-select" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                    <option value="">-- Choose a Turf --</option>
+                                </select>
+                                <p id="turf-error" class="error-message">Please select a turf.</p>
+                            </div>
+                             <div>
+                                <label for="booking-date" class="block text-sm font-medium text-gray-700">Select Date</label>
+                                <input type="date" id="booking-date" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                <p id="date-error" class="error-message">Please select a valid date (today or future).</p>
+                            </div>
+                             <div>
+                                <h4 class="text-sm font-medium text-gray-700 mb-2">Select Time Slot</h4>
+                                <div id="time-slots-container" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+                                    <p class="text-gray-500 col-span-full">Please select a turf and date to see available slots.</p>
+                                </div>
+                                <input type="hidden" id="selected-time-slot" required> 
+                                <p id="slot-error" class="error-message">Please select an available time slot.</p>
+                            </div>
+                            <div id="price-display-area" class="mt-4 bg-green-50 p-3 rounded-lg text-center hidden">
+                                <p class="text-sm text-green-700 font-medium">Calculated Price for Selected Slot</p>
+                                <p id="calculated-price" class="text-2xl font-bold text-green-800 mt-1">₹--</p>
+                                <p id="price-offer-info" class="text-xs text-blue-600 mt-1"></p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-semibold border-b pb-2">Customer Details</h3>
+                            <div>
+                                <label for="customer-name" class="block text-sm font-medium text-gray-700">Customer Name</label>
+                                <input type="text" id="customer-name" placeholder="Enter full name" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                <p id="name-error" class="error-message">Please enter the customer's name.</p>
+                            </div>
+                            <div>
+                                <label for="customer-phone" class="block text-sm font-medium text-gray-700">Customer Phone</label>
+                                <input type="tel" id="customer-phone" placeholder="Enter 10-12 digit phone" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                                <p id="phone-error" class="error-message">Please enter a valid phone number (10-12 digits).</p>
+                            </div>
+                            <div>
+                                <label for="offer-code" class="block text-sm font-medium text-gray-700">Offer Code (Optional)</label>
+                                <input type="text" id="offer-code" placeholder="Enter offer code if any" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t text-right">
+                        <button type="submit" class="bg-green-500 text-white font-semibold py-2 px-6 rounded-lg hover:bg-green-600 transition duration-200">
+                           Proceed to Payment Simulation
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal-overlay">
+         <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4">Confirm Payment</h3>
+            <p class="mb-2 text-sm text-gray-600">Please confirm payment collection for:</p>
+            <div class="bg-gray-100 p-3 rounded text-left text-sm mb-4 border">
+                <p><strong>Turf:</strong> <span id="modal-turf-name"></span></p>
+                <p><strong>Date:</strong> <span id="modal-date"></span></p>
+                <p><strong>Time:</strong> <span id="modal-time"></span></p>
+                <p><strong>Customer:</strong> <span id="modal-customer-name"></span></p>
+                <p><strong>Price:</strong> <span id="modal-price" class="font-bold text-green-700">₹--</span></p>
+                <p id="modal-offer-applied" class="text-blue-600 font-medium hidden"></p>
+            </div>
+            <div class="mb-4 text-center"><img src="https://placehold.co/150x150/e2e8f0/333?text=Scan+QR" alt="Placeholder QR Code" class="mx-auto mb-2 border rounded"><p class="text-xs text-gray-500">(Simulated Payment - QR Code/Options)</p></div>
+            <div class="modal-actions"><button type="button" id="cancelPaymentBtn" class="px-4 py-2 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300">Cancel</button><button type="button" id="confirmPaymentBtn" class="px-4 py-2 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600">Confirm Payment Received</button></div>
+        </div>
+    </div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- DOM Elements ---
+        const turfSelect = document.getElementById('turf-select');
+        const dateSelect = document.getElementById('booking-date');
+        const slotsContainer = document.getElementById('time-slots-container');
+        const selectedTimeSlotInput = document.getElementById('selected-time-slot'); // Hidden input
+        const bookingForm = document.getElementById('create-booking-form');
+        const customerNameInput = document.getElementById('customer-name');
+        const customerPhoneInput = document.getElementById('customer-phone');
+        const offerCodeInput = document.getElementById('offer-code');
+        const turfError = document.getElementById('turf-error');
+        const dateError = document.getElementById('date-error');
+        const slotError = document.getElementById('slot-error');
+        const nameError = document.getElementById('name-error');
+        const phoneError = document.getElementById('phone-error');
+        const paymentModal = document.getElementById('paymentModal');
+        const cancelPaymentBtn = document.getElementById('cancelPaymentBtn');
+        const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
+        const priceDisplayArea = document.getElementById('price-display-area');
+        const calculatedPriceEl = document.getElementById('calculated-price');
+        const priceOfferInfoEl = document.getElementById('price-offer-info');
+
+        // --- Data & State ---
+        let turfs = []; // Will be loaded from backend
+        // Bookings are loaded dynamically in generateTimeSlots
+        let tempBookingData = null;
+        let calculatedPrice = 0;
+        const today = new Date().toISOString().split('T')[0];
+        const BACKEND_URL = 'http://localhost:5000'; // Your backend server address
+
+        // --- Default Schedule (Fallback - Keep for safety) ---
+        const DEFAULT_OPERATING_HOURS = { /* ... default hours object ... */ };
+
+        // --- Initialization ---
+        function initializeApp() {
+            dateSelect.setAttribute('min', today);
+
+            // **MODIFICATION:** Fetch turfs from backend
+            console.log("Fetching turfs from backend...");
+            fetch(`${BACKEND_URL}/api/turfs`) // Fetch from your backend URL
+                .then(response => {
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    return response.json();
+                })
+                .then(fetchedTurfs => {
+                    turfs = fetchedTurfs; // Store fetched turfs globally in this script
+                    console.log("Turfs loaded from backend:", turfs.length);
+
+                    // Populate dropdown
+                    turfSelect.innerHTML = '<option value="">-- Choose a Turf --</option>'; // Clear existing
+                    turfs.forEach(turf => {
+                        // Ensure defaults exist locally if needed for immediate use (though backend should handle defaults)
+                        if (!turf.operatingHours) turf.operatingHours = { ...DEFAULT_OPERATING_HOURS };
+                        if (turf.slotDuration === undefined) turf.slotDuration = 60;
+                        if (turf.standardRate === undefined && turf.basePrice === undefined) turf.standardRate = 1000;
+
+                        // Add to dropdown (use MongoDB _id)
+                        const option = document.createElement('option');
+                        option.value = turf._id; // <-- Use MongoDB ID (usually _id)
+                        option.textContent = turf.name;
+                        turfSelect.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching turfs:', error);
+                    alert('Failed to load turfs. Please ensure the backend server is running and accessible.');
+                    turfSelect.disabled = true; // Disable dropdown if loading fails
+                });
+        }
+        initializeApp();
+
+        // --- Price Calculation Logic ---
+        function calculatePriceLogic(turf, date, startTime) {
+             if (!turf || !date || !startTime) return { finalPrice: 0, offerText: '' };
+             const dayOfWeekShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(date + 'T00:00:00Z').getUTCDay()];
+             let price = parseFloat(turf.standardRate) || parseFloat(turf.basePrice) || 1000;
+             const peakRule = turf.peakPricingRule;
+             if (peakRule && peakRule.rate && peakRule.startTime && peakRule.endTime && peakRule.days?.length > 0) {
+                  const isDayMatch = peakRule.days.includes(dayOfWeekShort);
+                  const isTimeMatch = startTime >= peakRule.startTime && startTime < peakRule.endTime;
+                  if (isDayMatch && isTimeMatch) { price = parseFloat(peakRule.rate); }
+             }
+             const offerCode = offerCodeInput.value.trim().toUpperCase(); let offerAppliedText = '';
+             if (offerCode === 'SAVE100') { price = Math.max(0, price - 100); offerAppliedText = 'Offer SAVE100 applied (-₹100)'; }
+             return { finalPrice: price, offerText: offerAppliedText };
+        }
+
+        // --- Calculate and Display Price ---
+        function calculateAndDisplayPrice() {
+            const turfIdValue = turfSelect.value; const selectedDate = dateSelect.value; const selectedTimeRange = selectedTimeSlotInput.value;
+            if (!turfIdValue || !selectedDate || !selectedTimeRange) { priceDisplayArea.classList.add('hidden'); calculatedPrice = 0; return; }
+            // **Use MongoDB _id for comparison**
+            const turf = turfs.find(t => t._id === turfIdValue); // Match _id string
+            const startTime = selectedTimeRange.split(' - ')[0];
+            if (!turf) { priceDisplayArea.classList.add('hidden'); calculatedPrice = 0; return; }
+            const priceInfo = calculatePriceLogic(turf, selectedDate, startTime);
+            calculatedPrice = priceInfo.finalPrice;
+            calculatedPriceEl.textContent = `₹${calculatedPrice}`;
+            if (priceInfo.offerText) { priceOfferInfoEl.textContent = priceInfo.offerText; priceOfferInfoEl.classList.remove('hidden'); }
+            else { priceOfferInfoEl.textContent = ''; priceOfferInfoEl.classList.add('hidden'); }
+            priceDisplayArea.classList.remove('hidden');
+        }
+
+        // --- Time Slot Generation ---
+        const generateTimeSlots = async () => { // **MODIFICATION:** Make async for fetch
+             console.log("%c--- generateTimeSlots ---", "color: blue; font-weight: bold;");
+
+             // **MODIFICATION:** No need to reload turfs here, use the globally loaded 'turfs' array
+
+             const turfIdValue = turfSelect.value; // ID from dropdown (string, now MongoDB _id)
+             const selectedDate = dateSelect.value; // "YYYY-MM-DD" string
+
+             // Clear previous state
+             slotsContainer.innerHTML = '<p class="text-gray-500 col-span-full">Loading slots...</p>'; // Show loading message
+             selectedTimeSlotInput.value = '';
+             resetError(slotError, selectedTimeSlotInput);
+             priceDisplayArea.classList.add('hidden');
+
+             if (!turfIdValue || !selectedDate) { slotsContainer.innerHTML = '<p class="text-gray-500 col-span-full">Please select a turf and date.</p>'; return; }
+             if (selectedDate < today) { slotsContainer.innerHTML = '<p class="text-red-500 font-semibold col-span-full">Cannot select a past date.</p>'; showError(dateError, dateSelect); return; }
+             else { resetError(dateError, dateSelect); }
+
+             // Find turf using the MongoDB _id
+             const turf = turfs.find(t => t._id === turfIdValue);
+             console.log(`Searching for turf ID: ${turfIdValue}`);
+             if (!turf) { console.error("CRITICAL: Selected Turf not found in loaded data!", turfIdValue); slotsContainer.innerHTML = '<p class="text-red-500 font-semibold col-span-full">Error: Could not find turf data.</p>'; return; }
+             console.log("Found Turf Data:", JSON.parse(JSON.stringify(turf)));
+
+             // Get Operating Hours (logic unchanged, relies on 'turf' object)
+             let turfOperatingHours = turf.operatingHours;
+             if (!turfOperatingHours || typeof turfOperatingHours !== 'object' || Object.keys(turfOperatingHours).length === 0) {
+                 console.warn(`Operating hours OBJECT not found or empty. Using default.`);
+                 turfOperatingHours = { ...DEFAULT_OPERATING_HOURS };
+             } else { console.log("Using Stored Operating Hours:", JSON.stringify(turfOperatingHours)); }
+
+             const slotDuration = turf.slotDuration || 60;
+             const selectedDateObj = new Date(selectedDate + 'T00:00:00Z');
+             const dayIndex = selectedDateObj.getUTCDay();
+             const dayOfWeekKey = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][dayIndex];
+             let dailyScheduleData = turfOperatingHours[dayOfWeekKey];
+             if (!dailyScheduleData || typeof dailyScheduleData !== 'object' || dailyScheduleData.open === undefined || dailyScheduleData.close === undefined || dailyScheduleData.isOpen === undefined) {
+                  console.warn(`Schedule data FOR '${dayOfWeekKey}' invalid. Using day default.`);
+                  dailyScheduleData = { isOpen: true, open: '06:00', close: '23:00' };
+             }
+             const isOpen = dailyScheduleData.isOpen;
+             const openTimeStr = dailyScheduleData.open;
+             const closeTimeStr = dailyScheduleData.close;
+             console.log(`Final schedule for ${dayOfWeekKey}: Open=${isOpen}, Start=${openTimeStr}, End=${closeTimeStr}, Duration=${slotDuration}`);
+
+             if (!isOpen) { slotsContainer.innerHTML = '<p class="text-red-500 font-semibold col-span-full">This turf is closed on the selected day.</p>'; return; }
+
+             // **MODIFICATION:** Fetch Bookings for the day/turf
+             let bookedSlotsForDay = [];
+             try {
+                 console.log(`Fetching bookings for turf ${turfIdValue} on ${selectedDate}...`);
+                 const response = await fetch(`${BACKEND_URL}/api/bookings?turfId=${turfIdValue}&date=${selectedDate}`);
+                 if (!response.ok) {
+                     throw new Error(`HTTP error! status: ${response.status}`);
+                 }
+                 const todaysBookings = await response.json();
+                 bookedSlotsForDay = todaysBookings.map(b => b.time.split(' - ')[0]); // Get start times
+                 console.log("Booked Slots loaded from backend:", bookedSlotsForDay);
+             } catch (error) {
+                 console.error("Error fetching today's bookings:", error);
+                 slotsContainer.innerHTML = '<p class="text-red-500 font-semibold col-span-full">Error loading existing booking data.</p>';
+                 return; // Stop if bookings can't be loaded
+             }
+             // --- **END MODIFICATION** ---
+
+
+             // Generate Slots using UTC Dates (logic unchanged)
+             const now = new Date(); const isToday = (selectedDateObj.toDateString() === now.toDateString());
+             slotsContainer.innerHTML = ''; // Clear loading message now
+
+             if(!openTimeStr || !closeTimeStr || typeof openTimeStr !== 'string' || typeof closeTimeStr !== 'string' || !openTimeStr.includes(':') || !closeTimeStr.includes(':')) {
+                 slotsContainer.innerHTML = '<p class="text-red-500 font-semibold col-span-full">Invalid operating times format stored.</p>'; console.error("Invalid time format", dailyScheduleData); return;
+             }
+             let currentTime = new Date(`${selectedDate}T${openTimeStr}:00Z`);
+             const closingTime = new Date(`${selectedDate}T${closeTimeStr}:00Z`);
+             if (isNaN(currentTime.getTime()) || isNaN(closingTime.getTime()) || currentTime >= closingTime) {
+                 slotsContainer.innerHTML = '<p class="text-red-500 font-semibold col-span-full">Invalid operating times values set.</p>'; console.error("Invalid time values", dailyScheduleData); return;
+             }
+             console.log("Looping from (UTC):", currentTime.toISOString(), "to:", closingTime.toISOString());
+
+             let hasSlots = false;
+             while (currentTime < closingTime) {
+                 const slotStartTimeStr = `${String(currentTime.getUTCHours()).padStart(2,'0')}:${String(currentTime.getUTCMinutes()).padStart(2,'0')}`;
+                 const slotEndTime = new Date(currentTime.getTime() + slotDuration * 60000);
+                 if (slotEndTime > closingTime) { console.log(`Slot ${slotStartTimeStr} ends after closing. Stop.`); break; }
+                 const slotEndTimeStr = `${String(slotEndTime.getUTCHours()).padStart(2,'0')}:${String(slotEndTime.getUTCMinutes()).padStart(2,'0')}`;
+                 if (isToday && currentTime < now) { console.log(`Skipping past slot: ${slotStartTimeStr}`); currentTime = slotEndTime; continue; }
+
+                 hasSlots = true;
+                 const slotButton = document.createElement('button'); slotButton.type = 'button'; slotButton.className = 'time-slot';
+                 slotButton.textContent = slotStartTimeStr;
+                 slotButton.dataset.time = `${slotStartTimeStr} - ${slotEndTimeStr}`;
+
+                 if (bookedSlotsForDay.includes(slotStartTimeStr)) {
+                     slotButton.disabled = true; slotButton.title = 'Booked';
+                 }
+                 slotsContainer.appendChild(slotButton);
+                 currentTime = slotEndTime;
+             }
+              if (!hasSlots) {
+                  slotsContainer.innerHTML = '<p class="text-gray-500 col-span-full">No available slots found within operating hours.</p>';
+                  console.log("No slots generated.");
+              }
+             console.log("--- generateTimeSlots Finished ---");
+        };
+
+        // --- Validation Functions ---
+        function showError(errorElement, inputElement) { /* ... */ }
+        function resetError(errorElement, inputElement) { /* ... */ }
+        function validatePhoneNumber() { /* ... */ }
+        customerPhoneInput.addEventListener('input', validatePhoneNumber);
+        customerPhoneInput.addEventListener('blur', validatePhoneNumber);
+
+        // --- Slot Selection Handler ---
+        slotsContainer.addEventListener('click', (e) => { /* ... unchanged ... */ });
+
+        // Trigger price calculation on offer code change
+        offerCodeInput.addEventListener('input', calculateAndDisplayPrice);
+
+        // --- Form Submission Handler ---
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault(); let isValid = true;
+            // --- Validation Checks ---
+            const selectedTurfId = turfSelect.value; // MongoDB _id (string)
+            const selectedDate = dateSelect.value; const selectedTime = selectedTimeSlotInput.value;
+            const customerName = customerNameInput.value.trim(); const customerPhone = customerPhoneInput.value.trim(); const isPhoneValid = validatePhoneNumber();
+            // ... (Validation checks unchanged, ensure they run) ...
+            if (!selectedTurfId) { showError(turfError, turfSelect); isValid = false; console.log("Validation failed: Turf"); } else { resetError(turfError, turfSelect); }
+            if (!selectedDate || selectedDate < today) { showError(dateError, dateSelect); isValid = false; console.log("Validation failed: Date"); } else { resetError(dateError, dateSelect); }
+            if (!selectedTime) { showError(slotError, selectedTimeSlotInput); isValid = false; console.log("Validation failed: Slot"); } else { resetError(slotError, selectedTimeSlotInput); }
+            if (!customerName) { showError(nameError, customerNameInput); isValid = false; console.log("Validation failed: Name"); } else { resetError(nameError, customerNameInput); }
+            if (!customerPhone || !isPhoneValid) { showError(phoneError, customerPhoneInput); isValid = false; console.log("Validation failed: Phone"); } else { resetError(phoneError, customerPhoneInput); }
+
+            if (!isValid) { alert('Please correct the errors in the form.'); return; }
+            console.log("Validation passed.");
+
+            // --- Prepare Booking Data ---
+            const turf = turfs.find(t => t._id === selectedTurfId); // Match _id string
+            if (!turf) { alert('Error: Selected turf data could not be found. Please refresh.'); console.error("Turf not found during submit:", selectedTurfId); return; }
+            const priceInfo = calculatePriceLogic(turf, selectedDate, selectedTime.split(' - ')[0]);
+
+            tempBookingData = {
+                // id will be generated by backend
+                customerName, customerPhone,
+                turfId: turf._id, // Use MongoDB _id
+                turfName: turf.name, // Denormalize turf name
+                date: selectedDate, time: selectedTime,
+                bookingStatus: 'Pending Confirmation', paymentStatus: 'Unpaid',
+                price: calculatedPrice, // Use globally stored price
+                offerCode: offerCodeInput.value.trim() || null
+            };
+            console.log("Prepared tempBookingData for modal:", tempBookingData);
+
+            // --- Populate and Show Modal ---
+            try {
+                document.getElementById('modal-turf-name').textContent = tempBookingData.turfName;
+                document.getElementById('modal-date').textContent = new Date(tempBookingData.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone:'UTC'});
+                document.getElementById('modal-time').textContent = tempBookingData.time;
+                document.getElementById('modal-customer-name').textContent = tempBookingData.customerName;
+                document.getElementById('modal-price').textContent = `₹${tempBookingData.price}`;
+                const offerAppliedEl = document.getElementById('modal-offer-applied');
+                if (priceInfo.offerText) { offerAppliedEl.textContent = priceInfo.offerText; offerAppliedEl.classList.remove('hidden'); }
+                else { offerAppliedEl.classList.add('hidden'); }
+
+                console.log("Showing payment modal...");
+                paymentModal.style.display = 'flex';
+            } catch (modalError) { console.error("Error populating or showing modal:", modalError); alert("An error occurred showing payment confirmation."); }
+        });
+
+        // --- Payment Modal Button Handlers ---
+        cancelPaymentBtn.addEventListener('click', () => { /* ... unchanged ... */ });
+
+        confirmPaymentBtn.addEventListener('click', () => {
+            console.log("Confirm payment clicked. Temp data:", tempBookingData);
+            if (!tempBookingData) { /* ... error handling ... */ return; }
+
+            const button = confirmPaymentBtn; button.disabled = true; button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Confirming...';
+
+            // **MODIFICATION:** Send data to backend using fetch
+            fetch(`${BACKEND_URL}/api/bookings`, { // Use POST to create booking
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                // Send data, backend defaults status if needed
+                body: JSON.stringify({
+                    turfId: tempBookingData.turfId,
+                    turfName: tempBookingData.turfName,
+                    customerName: tempBookingData.customerName,
+                    customerPhone: tempBookingData.customerPhone,
+                    date: tempBookingData.date,
+                    time: tempBookingData.time,
+                    price: tempBookingData.price,
+                    offerCode: tempBookingData.offerCode,
+                    // Let backend set default status (e.g., 'Confirmed', 'Paid')
+                }),
+            })
+            .then(response => {
+                if (!response.ok) { // Check for HTTP errors (like 4xx, 5xx)
+                    return response.json().then(err => { throw new Error(err.message || `Server error: ${response.status}`) });
+                }
+                return response.json(); // Parse successful JSON response
+            })
+            .then(savedBooking => { // Handle successful booking save
+                console.log("Booking saved via API:", savedBooking);
+                alert(`Booking created successfully! ID: #${savedBooking._id}`); // Use backend ID
+                window.location.href = 'admin-bookings.html'; // Redirect
+            })
+            .catch(error => { // Handle fetch errors or errors thrown from response check
+                console.error('Error saving booking:', error);
+                alert(`Booking failed: ${error.message}. Please check server logs and try again.`);
+                button.disabled = false; // Re-enable button on error
+                button.innerHTML = 'Confirm Payment Received';
+            });
+            // --- **END MODIFICATION** ---
+
+            // **MODIFICATION:** Remove old localStorage logic
+            // setTimeout(() => { ... }, 500);
+        });
+
+        paymentModal.addEventListener('click', (e) => { /* ... unchanged ... */ });
+
+        // Event listeners to trigger slot/price updates
+        turfSelect.addEventListener('change', () => { generateTimeSlots(); calculateAndDisplayPrice(); });
+        dateSelect.addEventListener('change', () => { generateTimeSlots(); calculateAndDisplayPrice(); });
+
+    }); // End DOMContentLoaded
+    </script>
+</body>
+</html>

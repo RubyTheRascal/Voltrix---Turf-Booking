@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Details - Admin Panel</title>
+    <link rel="stylesheet" href="/styles/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <main class="container">
+        <header class="profile-header">
+            <a href="admin-bookings.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to All Bookings</a>
+            <h1>Booking Details: #1025</h1>
+        </header>
+
+        <div class="profile-grid">
+            <!-- Left Column -->
+            <section>
+                <div class="card" style="margin-bottom: 20px;">
+                    <h2>Booking Summary</h2>
+                    <ul class="profile-details-list">
+                        <li><span>Status:</span> <strong><span class="status status-active">Confirmed</span></strong></li>
+                        <li><span>Turf:</span> <strong>Main Football Arena</strong></li>
+                        <li><span>Date:</span> <strong>21 September 2025</strong></li>
+                        <li><span>Time Slot:</span> <strong>7:00 PM - 8:00 PM</strong></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h2>Customer Information</h2>
+                     <ul class="profile-details-list">
+                        <li><span>Name:</span> <strong>Arun Kumar</strong></li>
+                        <li><span>Email:</span> <strong>arun.k@example.com</strong></li>
+                        <li><span>Phone:</span> <strong>+91 9876543210</strong></li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Right Column -->
+            <section>
+                <div class="card" style="margin-bottom: 20px;">
+                    <h2>Payment Details</h2>
+                    <ul class="profile-details-list">
+                        <li><span>Payment Status:</span> <strong><span class="payment-status payment-paid">Paid</span></strong></li>
+                        <li><span>Total Amount:</span> <strong>₹1,800</strong></li>
+                        <li><span>Payment Method:</span> <strong>Online (UPI)</strong></li>
+                        <li><span>Transaction ID:</span> <strong>PAY_A1B2C3D4</strong></li>
+                    </ul>
+                </div>
+
+                <div class="card" style="margin-bottom: 20px;">
+                    <h2>Actions</h2>
+                    <div class="admin-actions">
+                        <button class="btn btn-secondary"><i class="fas fa-receipt"></i> Resend Confirmation</button>
+                        <button class="btn btn-success"><i class="fas fa-check-circle"></i> Mark as Paid (Cash)</button>
+                        <button class="btn btn-danger" id="cancel-btn"><i class="fas fa-times-circle"></i> Cancel Booking</button>
+                    </div>
+                </div>
+
+                 <div class="card">
+                    <h2>Booking History Log</h2>
+                    <ul class="booking-log">
+                        <li>Booking Paid Online <span class="timestamp">20 Sep 2025, 11:30 AM</span></li>
+                        <li>Booking Created by Customer <span class="timestamp">20 Sep 2025, 11:29 AM</span></li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Cancellation Modal -->
+    <div class="modal-overlay" id="cancel-modal">
+        <div class="modal-content">
+            <h3>Are you sure?</h3>
+            <p>This action will cancel the booking. This cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn btn-danger" id="confirm-cancel-btn">Yes, Cancel Booking</button>
+                <button class="btn btn-secondary" id="close-modal-btn">Go Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cancelBtn = document.getElementById('cancel-btn');
+        const cancelModal = document.getElementById('cancel-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+
+        cancelBtn.addEventListener('click', () => {
+            cancelModal.style.display = 'flex';
+        });
+        closeModalBtn.addEventListener('click', () => {
+            cancelModal.style.display = 'none';
+        });
+        // You can add the actual cancellation logic to this button
+        confirmCancelBtn.addEventListener('click', () => {
+            alert('Booking has been cancelled.'); // Placeholder for actual logic
+            cancelModal.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

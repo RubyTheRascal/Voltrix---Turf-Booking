@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Admin Panel</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel ="stylesheet" href = "/styles/admin-style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header class="page-header">
+            <h1>User Management</h1>
+            <input type="search" class="search-bar" placeholder="Search by Name, Email, or Phone...">
+        </header>
+
+        <section class="user-list">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>Contact Info</th>
+                        <th>Date Registered</th>
+                        <th>Total Bookings</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>USR-001</td>
+                        <td>Arun Kumar</td>
+                        <td>arun.k@example.com<br>+91 9876543210</td>
+                        <td>2025-09-15</td>
+                        <td>12</td>
+                        <td><span class="status status-active">Active</span></td>
+                        <td><a href="user-profile.html" class="btn btn-primary"><i class="fas fa-eye"></i> View</a></td>
+                    </tr>
+                    <tr>
+                        <td>USR-002</td>
+                        <td>Priya Sharma</td>
+                        <td>priya.s@example.com<br>+91 9123456780</td>
+                        <td>2025-08-22</td>
+                        <td>5</td>
+                        <td><span class="status status-active">Active</span></td>
+                        <td><a href="user-profile.html" class="btn btn-primary"><i class="fas fa-eye"></i> View</a></td>
+                    </tr>
+                    <tr>
+                        <td>USR-003</td>
+                        <td>Vikram Singh</td>
+                        <td>vikram.s@example.com<br>+91 9555123456</td>
+                        <td>2025-07-01</td>
+                        <td>8</td>
+                        <td><span class="status status-suspended">Suspended</span></td>
+                        <td><a href="user-profile.html" class="btn btn-primary"><i class="fas fa-eye"></i> View</a></td>
+                    </tr>
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+    
+
+</body>
+</html>

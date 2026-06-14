@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+  <title>Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=sCATROeiCxbL0no5Kdqk3b4urd3DKOZUK0Qn7ZCttb59oF_wAMy4wP1GMe39CFnRag61QwHF9g7yGSiQtFyxoYpLZ9_oiX8hM6WLQaDE8VNtR3rEWWk2grjKEp6MgWrIMrF_zTzRnMnEWcVqTYxRr8E0fu7N5WYJGsL6zOaaj414j9g-VeOuGXtIC5fcSpWHvXTdtESWu1QCQqsFWcnz0aLbonYZMinDXRwL4brZZ3ueumBaHLWa8lqAvQXeTUMzrbfWMuz2C8KXP4uVepMdOq7qyqvWZvXdLn1F3MrHVwOfNFwA0dBzxRqApzDBHjEOIXPHGoc8cOSKGMtBG7YiE7IZtVgW23NtXflhmBgGpBu_1TZsYJe-TH2xloL3616in-rDUaEtdEglcTLano9MNk9xb-m_ATrtfDoT7mdavyhdp9t9-DJdeumMKjRin3ejHmyYHBweDdfj_vX3Trl0FXeAlzg07oRR2U9X8TgsVezU_M3eBtzBUixjLBTZMbAbjzlRSqQGx1J9DFyr05MlmBs9-qbqzl5lnUrbw1z3xaB8Or5PYaVUh7AGi0mtup8ylb0BiiBq3t2UKuerzpRfM3_ECLvbOmZyHOBMEbiJGoFQK7RpVMh3iZ1wAbJzk9aMyZPVurXJzBXvgGHBQBdSdtlIhURFNbgMqU_l7HPSoOlddEQGNBJqWFy_YVm7Cp3y-WyZYSInrZoGo8PenJotbuvObSQnN8LeSZxirUG2A0zw8QWA-4OsH8p75aPL2PoPMDqGy7w1gj2LWkVfom0wJEbC_WuPlTj-d9wjyZuj83q_-sNl0_WWv6ETvJC2TFVY5WS4fV6tPrvtOK8kwf_w-Ch4N6n6O6KBQm4IIWqaMXFXpuVr810vPcBR7ckDzf_pnkzYU2s2xKbTcd8HBJnV55sYGdY1j6dgrDaEDb4I5udtGVFLAHrEE5vwHXhDcy0CJWx7sFOsl1QFHEpyVes2UZq-4lvjo96ggFgOQfNS56SK5cIsLBo23TlJYdCvQpSrzHl9JDk-bOUn2WfeYHyhkyxeJPmN1puNfhZNKtLlDuiBYMEg-jVDhEXxB3q-OIiJ1EFMF23e5BRybD5bnTKsoRgNZnTAiRWB7FJlqyyY1R4UNFQmyaZ1qQ61Y1D_22jciqbRswNoY-6g9Uv5OXx4zJ8UwoDOeXSQRW0UpTbDskQVC9tUOi1SEPk_NuKlzM3sT6GMs9WLcdHaoLr6Oxh_bnSOqIUlx5gidVMyTAAN0fxQUyel0wY8EehoIrLbQYPjAoOlON_kQ_Pm5X2-kEw8VP0QLkOvPdat1bRBTept9iXii1NVGaYZZIcRKhPB1-NNrZs7FA7nwncLQK_3FKuIKfcGn-OCcl8T5_7F6o0WkmAJk42KziCx3Yc7kvw6U0WXB_MdNBGYehMOs_Kv5-fkdPDhnLPF-z-RmRYySH-Qmzmx6E1UIWbhu7oBVNxnxl8rRXTDkBxHAG0eJNgvwldA10-4aZuMcCPzCPYGZtvVJjHU84U5kJjOFueybVyCKFVkGjy8d1Lq-QJBWnLl4yDmbrk7jiCyalcE1VdQ4J2jWtZB4aJkV0v23yUHUjQB0tMlWAtZ8lMqxWVg1soNTflATAejhp-yQ6A8bM9nkeyuf4I6aQGhYhVSXODZLA8bGE031p9tZEL6TQ4WNdLJ_G-5PgMTWLuvGzx1liRuaLWzHXzkMiFAiq5Dya8oStqMJgC7dcMpt8cKfwmXdCARGCzj2w" nonce="5c1110f50f8383cdfb2b13352efa8898" charset="UTF-8"></script><style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #212c21; 
+    }
+    /* Styles for Modals */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .modal-overlay.show {
+        display: flex;
+        opacity: 1;
+    }
+    .modal-content {
+        background: white;
+        padding: 2rem 2.5rem;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    .modal-content h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #1f2937;
+    }
+    .modal-content p {
+        font-size: 0.9rem;
+        color: #4b5563;
+        margin-bottom: 2rem;
+        line-height: 1.5;
+    }
+    .modal-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    .modal-btn {
+        flex: 1;
+        border: none;
+        padding: 0.75rem 0;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    #cancel-delete-btn {
+        background-color: #e5e7eb;
+        color: #374151;
+    }
+    #confirm-delete-btn {
+        background-color: #dc2626; /* Red for destructive action */
+        color: white;
+    }
+
+    /* Styles for Notification Switch */
+    .setting-item {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .setting-item p {
+        margin-bottom: 0;
+    }
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 28px;
+        flex-shrink: 0;
+    }
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+    }
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .4s;
+    }
+    input:checked + .slider {
+        background-color: #2196F3;
+    }
+    input:checked + .slider:before {
+        transform: translateX(22px);
+    }
+    .slider.round {
+        border-radius: 34px;
+    }
+    .slider.round:before {
+        border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="sidebar">
+    <h2 id="sidebar-name">abc</h2>
+    <p id="sidebar-phone">9876543210</p>
+    <p id="sidebar-email">abc@gmail.com</p>
+    <a href="Profile.html"> My Profile</a>
+    <a href="bookings.html">Bookings</a>
+    <a href="settings.html" class="active">Settings</a>
+  </div>
+
+  <div class="main">
+    <a href="index.html" style="text-decoration: none; color: #333; font-size: 1rem; margin-bottom: 1rem; display: inline-block;">&#8592; Back to Home</a>
+    <h2>Account Settings</h2>
+
+    <div class="profile-card" id="account-settings-card">
+      <div class="setting-item">
+        <span>Notification: <span id="notif-status-text">Enabled</span></span>
+        <label class="switch">
+          <input type="checkbox" id="notif-toggle-switch">
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <p>Password: ********</p>
+        <button class="btn" id="show-password-form-btn">Change</button>
+      </div>
+    </div>
+
+    <div class="profile-card" id="password-form-card" style="display:none;">
+        <h3>Change Password</h3>
+        <label>Current Password: <input type="password" id="current-pass" style="width: 100%; padding: 8px; margin-top: 5px;"></label><br><br>
+        <label>New Password: <input type="password" id="new-pass" style="width: 100%; padding: 8px; margin-top: 5px;"></label><br><br>
+        <label>Confirm Password: <input type="password" id="confirm-pass" style="width: 100%; padding: 8px; margin-top: 5px;"></label><br><br>
+        <button class="btn" id="save-password-btn">Save</button>
+        <button class="btn" id="cancel-password-btn" style="background:#777;">Cancel</button>
+    </div>
+
+    <div class="profile-card">
+        <h3>Delete Account</h3>
+        <p>Delete your account, please be certain.</p>
+        <button class="btn" id="delete-account-btn" style="background-color: #e74c3c; color: white;">Delete Account</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="delete-account-modal">
+    <div class="modal-content">
+        <h2>Delete Account</h2>
+        <p>Are you sure you want to delete your account? </p>
+        <div class="modal-buttons">
+            <button id="cancel-delete-btn" class="modal-btn">Cancel</button>
+            <button id="confirm-delete-btn" class="modal-btn">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function validatePassword(pass) {
+        if (pass.length < 8) {
+            return "Password must be at least 8 characters long.";
+        }
+        if (!/[0-9]/.test(pass)) {
+            return "Password must contain at least one number.";
+        }
+        return null;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadProfileData();
+
+        const notifToggleSwitch = document.getElementById('notif-toggle-switch');
+        const notifStatusText = document.getElementById('notif-status-text');
+        let notifStatus = localStorage.getItem('voltrixNotifStatus') || 'Enabled';
+
+        notifStatusText.innerText = notifStatus;
+        notifToggleSwitch.checked = (notifStatus === 'Enabled');
+
+        notifToggleSwitch.addEventListener('change', () => {
+            notifStatus = notifToggleSwitch.checked ? 'Enabled' : 'Disabled';
+            notifStatusText.innerText = notifStatus;
+            localStorage.setItem('voltrixNotifStatus', notifStatus);
+        });
+
+        const showPasswordFormBtn = document.getElementById('show-password-form-btn');
+        const accountSettingsCard = document.getElementById('account-settings-card');
+        const passwordFormCard = document.getElementById('password-form-card');
+        const savePasswordBtn = document.getElementById('save-password-btn');
+        const cancelPasswordBtn = document.getElementById('cancel-password-btn');
+
+        showPasswordFormBtn.addEventListener('click', () => {
+            accountSettingsCard.style.display = 'none';
+            passwordFormCard.style.display = 'block';
+        });
+
+        cancelPasswordBtn.addEventListener('click', () => {
+            passwordFormCard.style.display = 'none';
+            accountSettingsCard.style.display = 'block';
+            document.getElementById('current-pass').value = '';
+            document.getElementById('new-pass').value = '';
+            document.getElementById('confirm-pass').value = '';
+        });
+
+        savePasswordBtn.addEventListener('click', () => {
+            const currentPass = document.getElementById('current-pass').value;
+            const newPass = document.getElementById('new-pass').value;
+            const confirmPass = document.getElementById('confirm-pass').value;
+            const hardcodedCurrentPass = '123456';
+
+            if (!currentPass || !newPass || !confirmPass) {
+                alert('Please fill all password fields.');
+                return;
+            }
+
+            if (currentPass !== hardcodedCurrentPass) {
+                alert('Current password is incorrect. (Hint: try "123456")');
+                return;
+            }
+
+            const validationError = validatePassword(newPass);
+            if (validationError) {
+                alert(validationError);
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                alert('New passwords do not match.');
+                return;
+            }
+
+            alert('Password changed successfully!');
+
+            passwordFormCard.style.display = 'none';
+            accountSettingsCard.style.display = 'block';
+            document.getElementById('current-pass').value = '';
+            document.getElementById('new-pass').value = '';
+            document.getElementById('confirm-pass').value = '';
+        });
+
+        const deleteAccountBtn = document.getElementById('delete-account-btn');
+        const deleteAccountModal = document.getElementById('delete-account-modal');
+        const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+        deleteAccountBtn.addEventListener('click', () => {
+            deleteAccountModal.classList.add('show');
+        });
+
+        cancelDeleteBtn.addEventListener('click', () => {
+            deleteAccountModal.classList.remove('show');
+        });
+
+        confirmDeleteBtn.addEventListener('click', () => {
+            localStorage.removeItem('voltrixUserRole');
+            localStorage.removeItem('voltrixUserName');
+            localStorage.removeItem('voltrixUserPhone');
+            localStorage.removeItem('voltrixUserEmail');
+            localStorage.removeItem('voltrixBookingCancelled');
+            localStorage.removeItem('voltrixNotifStatus');
+
+            deleteAccountModal.classList.remove('show');
+
+            alert('Account has been deleted.');
+
+            // Corrected path for redirect
+            window.location.href = '../index.html';
+        });
+    });
+
+    function loadProfileData() {
+        const name = localStorage.getItem('voltrixUserName') || 'abc';
+        const phone = localStorage.getItem('voltrixUserPhone') || '9876543210';
+        const email = localStorage.getItem('voltrixUserEmail') || 'abc@gmail.com';
+
+        document.getElementById("sidebar-name").innerText = name;
+        document.getElementById("sidebar-phone").innerText = phone;
+        document.getElementById("sidebar-email").innerText = email;
+    }
+</script>
+
+</body>
+</html>

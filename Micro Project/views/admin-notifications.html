@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Turf Booking - All Notifications</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style for clickable list items */
+        #notification-list li {
+            cursor: pointer;
+        }
+        /* Style for resolved/read notifications */
+        #notification-list li.resolved {
+            opacity: 0.6;
+            background-color: #f9fafb; /* gray-50 slightly darker */
+        }
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none; /* Hidden by default */
+            align-items: center; justify-content: center; z-index: 50;
+        }
+        .modal-content {
+            background-color: white; padding: 1.5rem 2rem; border-radius: 0.75rem;
+            max-width: 500px; width: 90%;
+        }
+        .modal-actions { margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem; }
+
+        /* Style for Reply Area */
+        #modal-reply-section {
+             margin-top: 1rem;
+             padding-top: 1rem;
+             border-top: 1px solid #e5e7eb; /* gray-200 */
+        }
+        #modal-reply-textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db; /* gray-300 */
+            border-radius: 0.375rem; /* rounded-md */
+            resize: vertical;
+        }
+
+        /* Tailwind classes referenced by JS */
+        .bg-blue-100 { background-color: #DBEAFE; } .text-blue-500 { color: #3B82F6; }
+        .bg-yellow-100 { background-color: #FEF3C7; } .text-yellow-500 { color: #F59E0B; }
+        .bg-red-100 { background-color: #FEE2E2; } .text-red-500 { color: #EF4444; }
+        .bg-green-100 { background-color: #D1FAE5; } .text-green-500 { color: #10B981; }
+        .bg-gray-100 { background-color: #F3F4F6; } .text-gray-500 { color: #6B7280; }
+
+    </style>
+</head>
+<body class="text-gray-800 bg-gray-100">
+
+    <div class="flex h-screen">
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1>
+            </div>
+            <ul class="flex flex-col py-4">
+                 <li><a href="admindashboard.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span><span class="text-sm font-medium">Dashboard</span></a></li>
+                 <li><a href="admin-bookings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span><span class="text-sm font-medium">Bookings</span></a></li>
+                 <li><a href="revenue.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-chart-pie"></i></span><span class="text-sm font-medium">Revenue Reports</span></a></li>
+                 <li><a href="turfs-add-delete.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span><span class="text-sm font-medium">Turfs</span></a></li>
+                 <li><a href="users.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span><span class="text-sm font-medium">Users</span></a></li>
+                 <li><a href="admin-settings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span><span class="text-sm font-medium">Settings</span></a></li>
+                 <li><a href="login.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span><span class="text-sm font-medium">Logout</span></a></li>
+            </ul>
+        </div>
+
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-10">
+                <div><h1 class="text-2xl font-bold">Notifications</h1></div>
+                <div class="flex items-center space-x-2">
+                    <div class="relative">
+                        <button id="profileBtn" class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 focus:outline-none">
+                            <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=A" alt="Admin" class="w-10 h-10 rounded-full">
+                            <div class="text-left">
+                                <p class="font-semibold">Admin User</p>
+                                <p class="text-xs text-gray-500">Super Admin</p>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-400"></i>
+                        </button>
+                        <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-xl z-30 border">
+                            <div class="py-1">
+                                <a href="#" id="profileSettingsBtn" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-user mr-3 text-gray-400"></i>
+                                    Profile Settings
+                                </a>
+                                <a href="#" id="changePasswordBtn" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-key mr-3 text-gray-400"></i>
+                                    Change Password
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <div class="bg-white rounded-xl shadow-md">
+                    <div class="border-b border-gray-200">
+                        <nav class="-mb-px flex space-x-6 px-6" aria-label="Tabs">
+                            <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-indigo-600 border-indigo-500" data-filter="all">All</button>
+                            <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300 border-transparent" data-filter="message">Messages</button>
+                            <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300 border-transparent" data-filter="review">Reviews</button>
+                             <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300 border-transparent" data-filter="payment">Payments</button>
+                        </nav>
+                    </div>
+
+                    <ul id="notification-list" class="divide-y divide-gray-200">
+                        <li class="p-6 text-center text-gray-500">Loading notifications...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="notification-detail-modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800" id="modal-title">Notification Details</h3>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            </div>
+            <div id="modal-body" class="text-sm text-gray-700 space-y-3 mb-6">
+                <p><strong>Type:</strong> <span id="modal-type"></span></p>
+                <p><strong>Time:</strong> <span id="modal-time"></span></p>
+                <p><strong>Subject:</strong> <span id="modal-subject"></span></p>
+                <div id="modal-details-container">
+                </div>
+            </div>
+            <div id="modal-reply-section" class="hidden">
+                 <label for="modal-reply-textarea" class="block text-sm font-medium text-gray-700 mb-1">Your Reply:</label>
+                 <textarea id="modal-reply-textarea" placeholder="Type your reply here..."></textarea>
+            </div>
+            <div id="modal-actions" class="modal-actions">
+                <button id="modal-close-action-btn" class="px-4 py-2 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Settings Modal -->
+    <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Profile Settings</h2>
+                <button id="closeProfileModal" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form id="profileForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="adminName" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="adminName" value="Admin User" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label for="adminEmail" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" id="adminEmail" value="admin@turf.com" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" id="cancelProfileBtn" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-500 text-white font-semibold rounded-lg hover:bg-indigo-600">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Change Password</h2>
+                <button id="closePasswordModal" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form id="passwordForm">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="currentPassword" class="block text-sm font-medium text-gray-700">Current Password</label>
+                        <input type="password" id="currentPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label for="newPassword" class="block text-sm font-medium text-gray-700">New Password</label>
+                        <input type="password" id="newPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" id="cancelPasswordBtn" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-500 text-white font-semibold rounded-lg hover:bg-indigo-600">Change Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            const notificationList = $('#notification-list');
+            const modalOverlay = $('#notification-detail-modal');
+            const modalTitle = $('#modal-title');
+            const modalBody = $('#modal-body');
+            const modalActions = $('#modal-actions');
+            const modalCloseBtn = $('#close-modal-btn');
+            const modalCloseActionBtn = $('#modal-close-action-btn');
+            const modalReplySection = $('#modal-reply-section');
+            const modalReplyTextarea = $('#modal-reply-textarea');
+
+            const NOTIFICATIONS_KEY = 'adminNotificationsData';
+
+            // --- Sample Data Structure ---
+            let notificationsData = [
+                { id: 1, type: 'message', subject: "New message from 'Alpha Turf'", detail: "Hi, can we reschedule the maintenance for next week?", time: "5 minutes ago", category: 'message', status: 'action_needed' },
+                { id: 2, type: 'review', subject: 'New 5-star review from Priya S.', detail: "Great facilities and very clean. Will visit again!", time: "20 minutes ago", category: 'review', status: 'action_needed', rating: 5 },
+                { id: 3, type: 'payment', subject: 'Payment failed for Booking #108', detail: "Customer: Rohan Das", time: "1 hour ago", category: 'payment', status: 'action_needed', bookingId: 'BK-108' },
+                { id: 4, type: 'review', subject: 'New 3-star review from Amit K.', detail: "The ground was a bit wet, but overall a good experience.", time: "Yesterday", category: 'review', status: 'resolved', rating: 3 },
+                { id: 5, type: 'payment', subject: 'Payment received for Booking #107', detail: "Amount: ₹1,800", time: "Yesterday", category: 'payment', status: 'resolved', bookingId: 'BK-107' }
+            ];
+
+            // --- Load/Save Notifications ---
+            function loadNotifications() { /* ... unchanged ... */
+                 const storedData = localStorage.getItem(NOTIFICATIONS_KEY);
+                 if (storedData) {
+                     notificationsData = JSON.parse(storedData);
+                 } else {
+                     localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(notificationsData));
+                 }
+            }
+            function saveNotifications() { /* ... unchanged ... */
+                 localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(notificationsData));
+            }
+
+            // --- Render Notifications ---
+            function renderNotifications(filter = 'all') { /* ... unchanged ... */
+                 notificationList.empty();
+                 const filteredNotifications = (filter === 'all')
+                     ? notificationsData
+                     : notificationsData.filter(n => n.category === filter);
+
+                 if (filteredNotifications.length === 0) {
+                      notificationList.html('<li class="p-6 text-center text-gray-500">No notifications in this category.</li>');
+                      return;
+                 }
+
+                 filteredNotifications.forEach(n => {
+                     let iconClass = 'fa-info-circle'; let colorClass = 'gray';
+                     if (n.type === 'message') { iconClass = 'fa-envelope'; colorClass = 'blue'; }
+                     else if (n.type === 'review') { iconClass = 'fa-star'; colorClass = 'yellow'; }
+                     else if (n.type === 'payment' && n.subject.includes('failed')) { iconClass = 'fa-exclamation-triangle'; colorClass = 'red'; }
+                     else if (n.type === 'payment' && n.subject.includes('received')) { iconClass = 'fa-check-circle'; colorClass = 'green'; }
+                     const resolvedClass = n.status === 'resolved' ? 'resolved' : '';
+                     const itemHTML = `
+                         <li class="p-4 sm:p-6 hover:bg-gray-50 ${resolvedClass}" data-id="${n.id}" data-category="${n.category}">
+                             <div class="flex items-start space-x-4">
+                                 <div class="w-10 h-10 bg-${colorClass}-100 text-${colorClass}-500 flex items-center justify-center rounded-full flex-shrink-0">
+                                     <i class="fas ${iconClass}"></i>
+                                 </div>
+                                 <div class="flex-1 min-w-0">
+                                     <p class="text-sm font-medium text-gray-800 truncate">${n.subject}</p>
+                                     <p class="text-sm text-gray-600 mt-1 truncate">${n.detail}</p>
+                                     <p class="text-xs text-gray-500 mt-1">${n.time}</p>
+                                 </div>
+                                 ${n.status === 'resolved' ? '<i class="fas fa-check-circle text-green-500 mt-1" title="Resolved"></i>' : ''}
+                             </div>
+                         </li>`;
+                     notificationList.append(itemHTML);
+                 });
+            }
+
+            // --- Tab Filtering ---
+            $('.tab-btn').on('click', function() { /* ... unchanged ... */
+                 $('.tab-btn').removeClass('text-indigo-600 border-indigo-500').addClass('text-gray-500 hover:text-gray-700 hover:border-gray-300 border-transparent');
+                 $(this).addClass('text-indigo-600 border-indigo-500').removeClass('text-gray-500 hover:text-gray-700 hover:border-gray-300 border-transparent');
+                 const filter = $(this).data('filter');
+                 renderNotifications(filter);
+            });
+
+            // --- **MODIFICATION:** Update Modal Logic ---
+            function showNotificationModal(notificationId) {
+                const notification = notificationsData.find(n => n.id == notificationId);
+                if (!notification) return;
+
+                modalOverlay.data('current-id', notification.id);
+
+                // Populate basic info (unchanged)
+                modalTitle.text(notification.subject);
+                modalBody.find('#modal-type').text(notification.type);
+                modalBody.find('#modal-time').text(notification.time);
+                modalBody.find('#modal-subject').text(notification.subject);
+
+                // Populate specific details (unchanged)
+                const detailsContainer = modalBody.find('#modal-details-container');
+                detailsContainer.empty();
+                if (notification.type === 'review') {
+                     detailsContainer.append(`<p><strong>Rating:</strong> ${notification.rating} stars</p>`);
+                     detailsContainer.append(`<p><strong>Comment:</strong> ${notification.detail}</p>`);
+                } else {
+                     detailsContainer.append(`<p><strong>Details:</strong> ${notification.detail}</p>`);
+                }
+
+                // --- Handle Reply Section and Action Buttons ---
+                modalActions.find('.dynamic-action').remove(); // Clear previous dynamic buttons
+                modalReplySection.addClass('hidden'); // Hide reply section by default
+                modalReplyTextarea.val(''); // Clear previous reply text
+
+                if (notification.status !== 'resolved') {
+                    // **MODIFIED:** Always show reply section if not resolved
+                    modalReplySection.removeClass('hidden');
+                    // Add Send Reply button
+                    modalActions.append('<button id="modal-send-reply-btn" class="dynamic-action px-4 py-2 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600">Send Reply</button>');
+
+                    // Optionally, add other buttons if needed based on type
+                    if (notification.type === 'payment' && notification.bookingId) {
+                        modalActions.append(`<button id="modal-view-booking-btn" data-booking-id="${notification.bookingId}" class="dynamic-action px-4 py-2 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600">View Booking</button>`);
+                    }
+                    // Add Mark as Resolved button if you still want it separate from replying
+                    modalActions.append('<button id="modal-mark-resolved-btn" class="dynamic-action px-4 py-2 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600">Mark as Resolved</button>');
+
+                } else {
+                    // If already resolved, hide reply section and show resolved message
+                    modalReplySection.addClass('hidden');
+                    detailsContainer.append(`<p class="mt-2 text-green-600 font-medium"><i class="fas fa-check-circle mr-1"></i> This notification is resolved.</p>`);
+                }
+
+                modalOverlay.css('display', 'flex'); // Show modal
+            }
+            // --- **END MODIFICATION** ---
+
+            function hideNotificationModal() { /* ... unchanged ... */
+                 modalOverlay.css('display', 'none');
+                 modalOverlay.removeData('current-id');
+            }
+
+            // --- Event Handlers (using jQuery) ---
+
+            // Click on a notification item (unchanged)
+            notificationList.on('click', 'li', function() {
+                const notificationId = $(this).data('id');
+                if (notificationId) {
+                    showNotificationModal(notificationId);
+                }
+            });
+
+            // Close modal buttons (unchanged)
+            modalCloseBtn.on('click', hideNotificationModal);
+            modalCloseActionBtn.on('click', hideNotificationModal);
+            modalOverlay.on('click', function(e) {
+                if (e.target === this) {
+                    hideNotificationModal();
+                }
+            });
+
+            // Dynamic Action Button Handlers (unchanged logic for existing buttons)
+            modalActions.on('click', '#modal-mark-resolved-btn', function() {
+                 const notificationId = modalOverlay.data('current-id');
+                if (!notificationId) return;
+                const button = $(this);
+                button.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-2"></i>Marking...');
+                // Simulate AJAX
+                setTimeout(() => {
+                    const notification = notificationsData.find(n => n.id == notificationId);
+                    if (notification) { notification.status = 'resolved'; saveNotifications(); renderNotifications($('.tab-btn.border-indigo-500').data('filter')); }
+                    hideNotificationModal();
+                    // Reset button state if needed (though modal closes)
+                    // button.prop('disabled', false).text('Mark as Resolved');
+                }, 750);
+            });
+
+            modalActions.on('click', '#modal-view-booking-btn', function() {
+                 const bookingId = $(this).data('booking-id');
+                if (bookingId) { window.location.href = `booking-details.html?id=${bookingId}`; }
+                 hideNotificationModal();
+            });
+
+            // **MODIFIED:** Send Reply Button Handler (logic remains same, now applies to all types)
+            modalActions.on('click', '#modal-send-reply-btn', function() {
+                 const notificationId = modalOverlay.data('current-id');
+                 const replyText = modalReplyTextarea.val().trim();
+                 if (!notificationId || !replyText) {
+                     alert('Please enter a reply.');
+                     modalReplyTextarea.focus();
+                     return;
+                 }
+
+                 const button = $(this);
+                 button.prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-2"></i>Sending...');
+
+                 // Simulate AJAX call to send reply
+                 console.log(`Simulating sending reply for notification ${notificationId}: "${replyText}"`);
+                 setTimeout(() => {
+                    // Mark notification as resolved after sending reply
+                    const notification = notificationsData.find(n => n.id == notificationId);
+                    if (notification) {
+                        notification.status = 'resolved'; // Mark as resolved
+                        // Optionally, you could store the reply text somewhere in the notification object
+                        // notification.reply = replyText;
+                        saveNotifications(); // Persist change
+                        renderNotifications($('.tab-btn.border-indigo-500').data('filter')); // Re-render current tab
+                    }
+                    hideNotificationModal();
+                    // Reset button state is not strictly needed as modal closes
+                 }, 1000); // Simulate 1 second delay
+            });
+
+
+            // --- Profile Dropdown Functionality ---
+            const profileBtn = $('#profileBtn');
+            const profileDropdown = $('#profileDropdown');
+            const profileSettingsBtn = $('#profileSettingsBtn');
+            const changePasswordBtn = $('#changePasswordBtn');
+            
+            // --- Modal Elements ---
+            const profileModal = $('#profileModal');
+            const passwordModal = $('#passwordModal');
+            const closeProfileModal = $('#closeProfileModal');
+            const closePasswordModal = $('#closePasswordModal');
+            const cancelProfileBtn = $('#cancelProfileBtn');
+            const cancelPasswordBtn = $('#cancelPasswordBtn');
+            const profileForm = $('#profileForm');
+            const passwordForm = $('#passwordForm');
+
+            if (profileBtn.length && profileDropdown.length) {
+                profileBtn.on('click', function(event) {
+                    event.stopPropagation();
+                    profileDropdown.toggleClass('hidden');
+                });
+
+                // Close dropdown when clicking outside
+                $(window).on('click', function(event) {
+                    if (!profileBtn[0].contains(event.target) && !profileDropdown[0].contains(event.target)) {
+                        profileDropdown.addClass('hidden');
+                    }
+                });
+            }
+
+            // --- Profile Settings Modal ---
+            if (profileSettingsBtn.length && profileModal.length) {
+                profileSettingsBtn.on('click', function(event) {
+                    event.preventDefault();
+                    profileDropdown.addClass('hidden');
+                    profileModal.removeClass('hidden');
+                });
+
+                closeProfileModal.on('click', function() {
+                    profileModal.addClass('hidden');
+                });
+
+                cancelProfileBtn.on('click', function() {
+                    profileModal.addClass('hidden');
+                });
+
+                profileModal.on('click', function(event) {
+                    if (event.target === this) {
+                        profileModal.addClass('hidden');
+                    }
+                });
+
+                profileForm.on('submit', function(event) {
+                    event.preventDefault();
+                    alert('Profile settings saved successfully!');
+                    profileModal.addClass('hidden');
+                });
+            }
+
+            // --- Change Password Modal ---
+            if (changePasswordBtn.length && passwordModal.length) {
+                changePasswordBtn.on('click', function(event) {
+                    event.preventDefault();
+                    profileDropdown.addClass('hidden');
+                    passwordModal.removeClass('hidden');
+                });
+
+                closePasswordModal.on('click', function() {
+                    passwordModal.addClass('hidden');
+                });
+
+                cancelPasswordBtn.on('click', function() {
+                    passwordModal.addClass('hidden');
+                });
+
+                passwordModal.on('click', function(event) {
+                    if (event.target === this) {
+                        passwordModal.addClass('hidden');
+                    }
+                });
+
+                passwordForm.on('submit', function(event) {
+                    event.preventDefault();
+                    const currentPassword = $('#currentPassword').val();
+                    const newPassword = $('#newPassword').val();
+                    const confirmPassword = $('#confirmPassword').val();
+
+                    if (newPassword !== confirmPassword) {
+                        alert('New passwords do not match!');
+                        return;
+                    }
+
+                    if (newPassword.length < 6) {
+                        alert('New password must be at least 6 characters long!');
+                        return;
+                    }
+
+                    alert('Password changed successfully!');
+                    passwordModal.addClass('hidden');
+                    passwordForm[0].reset();
+                });
+            }
+
+            // --- Initial Load ---
+            loadNotifications();
+            renderNotifications();
+
+        }); // End jQuery ready function
+    </script>
+    <script src="../scripts/logout-confirmation.js"></script>
+</body>
+</html>

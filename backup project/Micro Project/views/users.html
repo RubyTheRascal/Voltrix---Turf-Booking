@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>User Management - Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .status { padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; display: inline-block; }
+        .status-active { background-color: #d1fae5; color: #065f46; }
+        .status-suspended { background-color: #fee2e2; color: #991b1b; }
+        /* Tailwind needs to know about these dynamic classes. For a real project, you'd safelist them in your tailwind.config.js */
+        .bg-yellow-100 { background-color: #fef3c7; } .text-yellow-500 { color: #f59e0b; }
+        .bg-red-100 { background-color: #fee2e2; } .text-red-500 { color: #ef4444; }
+    </style>
+</head>
+<body class="text-gray-800 bg-gray-100">
+
+    <div class="flex h-screen">
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1>
+            </div>
+            <ul class="flex flex-col py-4">
+                <li>
+                    <a href="admindashboard.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span>
+                        <span class="text-sm font-medium">Dashboard</span>
+                    </a>
+                </li>
+                 <li>
+                    <a href="admin-bookings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span>
+                        <span class="text-sm font-medium">Bookings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="revenue.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-chart-pie"></i></span>
+                        <span class="text-sm font-medium">Revenue Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="turfs-add-delete.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span>
+                        <span class="text-sm font-medium">Turfs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="users.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-800 bg-gray-100 border-l-4 border-green-500">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span>
+                        <span class="text-sm font-medium">Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-settings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span>
+                        <span class="text-sm font-medium">Settings</span>
+                    </a>
+                </li>
+                 <li>
+                    <a href="login.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span>
+                        <span class="text-sm font-medium">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="flex flex-col flex-1 overflow-y-auto">
+             <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-10">
+                <div>
+                    <h1 class="text-2xl font-bold">User Management</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button id="notificationBtn" class="p-2 rounded-full hover:bg-gray-100 focus:outline-none">
+                            <i class="fas fa-bell text-gray-600"></i>
+                            <span id="notification-dot" class="absolute top-2 right-2 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white hidden"></span>
+                        </button>
+                        <div id="notificationPanel" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-lg shadow-xl z-20 border">
+                            <div class="p-4 border-b flex justify-between items-center">
+                                <h3 class="font-semibold text-gray-800">Notifications</h3>
+                                <button id="mark-all-read-btn" class="text-xs text-indigo-600 hover:underline">Mark all as read</button>
+                            </div>
+                            <ul id="notification-list" class="divide-y max-h-96 overflow-y-auto">
+                                </ul>
+                            <div class="p-2 text-center border-t bg-gray-50 rounded-b-lg">
+                                <a href="admin-notifications.html" class="text-sm text-indigo-600 hover:underline font-medium">View All Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="relative">
+                            <button id="profileBtn" class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 focus:outline-none">
+                                <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=A" alt="Admin" class="w-10 h-10 rounded-full">
+                                <div class="text-left">
+                                    <p class="font-semibold">Admin User</p>
+                                    <p class="text-xs text-gray-500">Super Admin</p>
+                                </div>
+                                <i class="fas fa-chevron-down text-gray-400"></i>
+                            </button>
+                            <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-xl z-30 border">
+                                <div class="py-1">
+                                    <a href="#" id="profileSettingsBtn" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-user mr-3 text-gray-400"></i>
+                                        Profile Settings
+                                    </a>
+                                    <a href="#" id="changePasswordBtn" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-key mr-3 text-gray-400"></i>
+                                        Change Password
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <div class="bg-white p-4 rounded-xl shadow-md mb-8">
+                    <input type="search" id="user-search-input" class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Search by Name, Email, or Phone...">
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-500">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">User ID</th>
+                                <th scope="col" class="px-6 py-3">Name</th>
+                                <th scope="col" class="px-6 py-3">Contact Info</th>
+                                <th scope="col" class="px-6 py-3">Date Registered</th>
+                                <th scope="col" class="px-6 py-3">Total Bookings</th>
+                                <th scope="col" class="px-6 py-3">Status</th>
+                                <th scope="col" class="px-6 py-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Settings Modal -->
+    <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Profile Settings</h2>
+                <button id="closeProfileModal" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form id="profileForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="adminName" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="adminName" value="Admin User" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label for="adminEmail" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" id="adminEmail" value="admin@turf.com" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" id="cancelProfileBtn" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-500 text-white font-semibold rounded-lg hover:bg-indigo-600">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Change Password</h2>
+                <button id="closePasswordModal" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form id="passwordForm">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="currentPassword" class="block text-sm font-medium text-gray-700">Current Password</label>
+                        <input type="password" id="currentPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label for="newPassword" class="block text-sm font-medium text-gray-700">New Password</label>
+                        <input type="password" id="newPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" id="cancelPasswordBtn" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-500 text-white font-semibold rounded-lg hover:bg-indigo-600">Change Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- USER MANAGEMENT LOGIC ---
+            const userTableBody = document.getElementById('user-table-body');
+            const searchInput = document.getElementById('user-search-input');
+            const USERS_STORAGE_KEY = 'turfAdminUsers';
+
+            function initializeUsers() {
+                const existingUsers = localStorage.getItem(USERS_STORAGE_KEY);
+                if (!existingUsers) {
+                    const initialUsers = [
+                        { id: 'USR-001', name: 'Arun Kumar', email: 'arun.k@example.com', phone: '+91 9876543210', registeredDate: '2025-09-15', totalBookings: 12, status: 'Active', adminNotes: 'Regular player, prefers evening slots.' },
+                        { id: 'USR-002', name: 'Priya Sharma', email: 'priya.s@example.com', phone: '+91 9123456780', registeredDate: '2025-08-22', totalBookings: 5, status: 'Active', adminNotes: '' },
+                        { id: 'USR-003', name: 'Vikram Singh', email: 'vikram.s@example.com', phone: '+91 9555123456', registeredDate: '2025-07-01', totalBookings: 8, status: 'Suspended', adminNotes: 'Suspended due to repeated no-shows.' }
+                    ];
+                    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(initialUsers));
+                }
+            }
+
+            function renderUsers(users) {
+                userTableBody.innerHTML = '';
+                if (users.length === 0) {
+                     userTableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4">No users found.</td></tr>`;
+                     return;
+                }
+                users.forEach(user => {
+                    const statusClass = user.status === 'Active' ? 'status-active' : 'status-suspended';
+                    const row = `
+                        <tr class="bg-white border-b">
+                            <td class="px-6 py-4 font-semibold text-gray-700">${user.id}</td>
+                            <td class="px-6 py-4">${user.name}</td>
+                            <td class="px-6 py-4">${user.email}<br><span class="text-xs text-gray-500">${user.phone}</span></td>
+                            <td class="px-6 py-4">${user.registeredDate}</td>
+                            <td class="px-6 py-4 font-semibold">${user.totalBookings}</td>
+                            <td class="px-6 py-4"><span class="status ${statusClass}">${user.status}</span></td>
+                            <td class="px-6 py-4"><a href="user-profile.html?id=${user.id}" class="font-medium text-indigo-600 hover:underline">View</a></td>
+                        </tr>
+                    `;
+                    userTableBody.innerHTML += row;
+                });
+            }
+
+            searchInput.addEventListener('keyup', () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                const allUsers = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+                const filteredUsers = allUsers.filter(user =>
+                    user.name.toLowerCase().includes(searchTerm) ||
+                    user.email.toLowerCase().includes(searchTerm) ||
+                    user.phone.toLowerCase().includes(searchTerm)
+                );
+                renderUsers(filteredUsers);
+            });
+            
+            initializeUsers();
+            const allUsers = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+            renderUsers(allUsers);
+            
+            // --- NOTIFICATION LOGIC ---
+            const notificationBtn = document.getElementById('notificationBtn');
+            const notificationPanel = document.getElementById('notificationPanel');
+            const notificationDot = document.getElementById('notification-dot');
+            const notificationList = document.getElementById('notification-list');
+            const markAllReadBtn = document.getElementById('mark-all-read-btn');
+            const bookings = []; // Dummy variable for notification compatibility
+
+            let notifications = JSON.parse(localStorage.getItem('notifications')) || [
+                { id: 1, text: "New 5-star review from Priya S.", detail: "Great facilities and very clean.", time: "20 minutes ago", read: false, icon: 'fa-star', color: 'yellow' },
+                { id: 2, text: `Payment failed for Booking #${bookings.length > 0 ? bookings[0].id : '108'}`, detail: `Customer: ${bookings.length > 0 ? bookings[0].customerName : 'Rohan D.'}`, time: "1 hour ago", read: false, icon: 'fa-exclamation-triangle', color: 'red' }
+            ];
+
+            function renderNotifications() {
+                notificationList.innerHTML = '';
+                let unreadCount = 0;
+                if (notifications.length === 0) {
+                    notificationList.innerHTML = `<li class="p-4 text-center text-sm text-gray-500">No new notifications.</li>`;
+                } else {
+                    notifications.forEach(n => {
+                        if (!n.read) unreadCount++;
+                        const li = `
+                            <li class="p-4 hover:bg-gray-50 cursor-pointer ${n.read ? 'opacity-60' : ''}">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 bg-${n.color}-100 text-${n.color}-500 flex items-center justify-center rounded-full flex-shrink-0"><i class="fas ${n.icon}"></i></div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-800">${n.text}</p>
+                                        <p class="text-sm text-gray-600">${n.detail}</p>
+                                        <p class="text-xs text-gray-500 mt-1">${n.time}</p>
+                                    </div>
+                                </div>
+                            </li>
+                        `;
+                        notificationList.innerHTML += li;
+                    });
+                }
+                notificationDot.classList.toggle('hidden', unreadCount === 0);
+            }
+
+            notificationBtn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                notificationPanel.classList.toggle('hidden');
+            });
+
+            markAllReadBtn.addEventListener('click', () => {
+                notifications.forEach(n => n.read = true);
+                localStorage.setItem('notifications', JSON.stringify(notifications));
+                renderNotifications();
+            });
+
+            window.addEventListener('click', (event) => {
+                if (notificationPanel && !notificationPanel.classList.contains('hidden') && !notificationPanel.contains(event.target) && !notificationBtn.contains(event.target)) {
+                    notificationPanel.classList.add('hidden');
+                }
+            });
+
+            renderNotifications();
+
+            // --- Profile Dropdown Functionality ---
+            const profileBtn = document.getElementById('profileBtn');
+            const profileDropdown = document.getElementById('profileDropdown');
+            const profileSettingsBtn = document.getElementById('profileSettingsBtn');
+            const changePasswordBtn = document.getElementById('changePasswordBtn');
+            
+            // --- Modal Elements ---
+            const profileModal = document.getElementById('profileModal');
+            const passwordModal = document.getElementById('passwordModal');
+            const closeProfileModal = document.getElementById('closeProfileModal');
+            const closePasswordModal = document.getElementById('closePasswordModal');
+            const cancelProfileBtn = document.getElementById('cancelProfileBtn');
+            const cancelPasswordBtn = document.getElementById('cancelPasswordBtn');
+            const profileForm = document.getElementById('profileForm');
+            const passwordForm = document.getElementById('passwordForm');
+
+            if (profileBtn && profileDropdown) {
+                profileBtn.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    profileDropdown.classList.toggle('hidden');
+                });
+
+                // Close dropdown when clicking outside
+                window.addEventListener('click', function(event) {
+                    if (!profileBtn.contains(event.target) && !profileDropdown.contains(event.target)) {
+                        profileDropdown.classList.add('hidden');
+                    }
+                });
+            }
+
+            // --- Profile Settings Modal ---
+            if (profileSettingsBtn && profileModal) {
+                profileSettingsBtn.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    profileDropdown.classList.add('hidden');
+                    profileModal.classList.remove('hidden');
+                });
+
+                closeProfileModal.addEventListener('click', function() {
+                    profileModal.classList.add('hidden');
+                });
+
+                cancelProfileBtn.addEventListener('click', function() {
+                    profileModal.classList.add('hidden');
+                });
+
+                profileModal.addEventListener('click', function(event) {
+                    if (event.target === this) {
+                        profileModal.classList.add('hidden');
+                    }
+                });
+
+                profileForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    alert('Profile settings saved successfully!');
+                    profileModal.classList.add('hidden');
+                });
+            }
+
+            // --- Change Password Modal ---
+            if (changePasswordBtn && passwordModal) {
+                changePasswordBtn.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    profileDropdown.classList.add('hidden');
+                    passwordModal.classList.remove('hidden');
+                });
+
+                closePasswordModal.addEventListener('click', function() {
+                    passwordModal.classList.add('hidden');
+                });
+
+                cancelPasswordBtn.addEventListener('click', function() {
+                    passwordModal.classList.add('hidden');
+                });
+
+                passwordModal.addEventListener('click', function(event) {
+                    if (event.target === this) {
+                        passwordModal.classList.add('hidden');
+                    }
+                });
+
+                passwordForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    const currentPassword = document.getElementById('currentPassword').value;
+                    const newPassword = document.getElementById('newPassword').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+
+                    if (newPassword !== confirmPassword) {
+                        alert('New passwords do not match!');
+                        return;
+                    }
+
+                    if (newPassword.length < 6) {
+                        alert('New password must be at least 6 characters long!');
+                        return;
+                    }
+
+                    alert('Password changed successfully!');
+                    passwordModal.classList.add('hidden');
+                    passwordForm.reset();
+                });
+            }
+        });
+    </script>
+    <script src="../scripts/logout-confirmation.js"></script>
+</body>
+</html>

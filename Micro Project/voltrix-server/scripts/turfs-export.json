@@ -1,0 +1,181 @@
+[
+  {
+    "_id": "68fe588f1d48f3dc8c806456",
+    "name": "Greenfield Sports Arena",
+    "location": "Sector 7, City",
+    "type": "Football, Tennis",
+    "description": "Well maintained grass and synthetic turfs.",
+    "amenities": [
+      "Parking",
+      "Shower",
+      "Lights"
+    ],
+    "photos": [
+      "/images/Turf life 🎾.jpeg"
+    ],
+    "slotDuration": 60,
+    "standardRate": 500,
+    "basePrice": 500,
+    "peakPricingRule": {
+      "days": [
+        "Sat",
+        "Sun"
+      ],
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "rate": 700
+    },
+    "operatingHours": {},
+    "blockedDates": [],
+    "status": "Active",
+    "__v": 0,
+    "createdAt": "2025-10-26T17:21:19.575Z",
+    "updatedAt": "2025-10-26T17:21:19.575Z"
+  },
+  {
+    "_id": "68fe588f1d48f3dc8c806457",
+    "name": "Downtown Turf Center",
+    "location": "Main Road, City",
+    "type": "Cricket, Football",
+    "description": "Indoor turf with floodlights and seating.",
+    "amenities": [
+      "Cafeteria",
+      "Parking"
+    ],
+    "photos": [],
+    "slotDuration": 60,
+    "standardRate": 400,
+    "basePrice": 400,
+    "peakPricingRule": {
+      "days": [
+        "Sat"
+      ],
+      "startTime": "17:00",
+      "endTime": "21:00",
+      "rate": 600
+    },
+    "operatingHours": {},
+    "blockedDates": [],
+    "status": "Active",
+    "__v": 0,
+    "createdAt": "2025-10-26T17:21:19.576Z",
+    "updatedAt": "2025-10-26T17:21:19.576Z"
+  },
+  {
+    "_id": "68fe5bf95116ef8078754cff",
+    "name": "Your First Turf Name",
+    "location": "Address, City",
+    "type": "Football, Tennis",
+    "description": "Short description",
+    "amenities": [
+      "Parking",
+      "Lights"
+    ],
+    "photos": [
+      "/images/your-photo.jpg"
+    ],
+    "slotDuration": 60,
+    "standardRate": 500,
+    "basePrice": 500,
+    "peakPricingRule": {
+      "days": [
+        "Sat"
+      ],
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "rate": 700
+    },
+    "operatingHours": {},
+    "blockedDates": [],
+    "status": "Active",
+    "createdAt": "2025-10-26T17:35:53.045Z",
+    "updatedAt": "2025-10-26T17:35:53.045Z",
+    "__v": 0
+  },
+  {
+    "_id": "68fe5bf95116ef8078754d02",
+    "name": "Your Second Turf Name",
+    "location": "Address, City",
+    "type": "Cricket",
+    "description": "Short description",
+    "amenities": [
+      "Parking"
+    ],
+    "photos": [],
+    "slotDuration": 60,
+    "standardRate": 400,
+    "basePrice": 400,
+    "peakPricingRule": {
+      "days": [
+        "Sun"
+      ],
+      "startTime": "17:00",
+      "endTime": "20:00",
+      "rate": 600
+    },
+    "operatingHours": {},
+    "blockedDates": [],
+    "status": "Active",
+    "createdAt": "2025-10-26T17:35:53.051Z",
+    "updatedAt": "2025-10-26T17:35:53.051Z",
+    "__v": 0
+  },
+  {
+    "_id": "68fe5e7677110d1a6b3c1d07",
+    "name": "Central Arena - 5s Football",
+    "location": "Alappuzha",
+    "type": "5-a-side Football",
+    "description": "FIFA-approved grass.",
+    "amenities": [
+      "Floodlights",
+      "Parking"
+    ],
+    "photos": [
+      "/images/download (1).jpeg"
+    ],
+    "slotDuration": 60,
+    "standardRate": 1200,
+    "basePrice": 1200,
+    "peakPricingRule": {
+      "days": [
+        "Sat",
+        "Sun"
+      ],
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "rate": 1600
+    },
+    "operatingHours": {},
+    "blockedDates": [],
+    "status": "Active",
+    "createdAt": "2025-10-26T17:46:30.607Z",
+    "updatedAt": "2025-10-26T17:46:30.607Z",
+    "__v": 0
+  },
+  {
+    "_id": "68fe5e7677110d1a6b3c1d0a",
+    "name": "North End Cricket Nets",
+    "location": "Ernakulam",
+    "type": "Box Cricket",
+    "description": "Professional grade nets.",
+    "amenities": [
+      "Parking",
+      "Drinking Water"
+    ],
+    "photos": [
+      "/images/download (3).jpeg"
+    ],
+    "slotDuration": 60,
+    "standardRate": 1000,
+    "basePrice": 1000,
+    "peakPricingRule": {
+      "days": []
+    },
+    "operatingHours": {},
+    "blockedDates": [],
+    "status": "Active",
+    "createdAt": "2025-10-26T17:46:30.613Z",
+    "updatedAt": "2025-10-26T17:46:30.613Z",
+    "__v": 0
+  }
+]

@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+}
+body{
+    background-color: rgb(38,41,15);
+}
+.complete{
+    display: flex;
+    flex-direction: row;
+}
+.turf-name{
+    font-size: 29px;
+    margin-left: 25px;
+    color: #ffffff;
+}
+.turf-address{
+    font-size: 19px;
+    margin-left:2px;
+    margin-top: 13px;
+    color: #d5c9b3;
+}
+.time-schedule{
+    font-size: 17px;
+    margin-left:5px;
+    margin-top: 15px;
+    color: #d5c9b3;
+}
+.turf-pic{
+    width: auto;
+    height: 320px;
+    border: 5px black solid;
+    border-radius: 15px;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+.locdiv,.timediv{
+    display: flex;
+    flex-direction: row;
+}
+.loc-icon,.time-icon{
+    width: auto;
+    height: 30px;
+    margin-left: 20px;
+    margin-top: 5px;
+}
+
+@media (min-width: 576px) {
+    .col-sm-6 {
+        flex: 0 0 auto;
+        width: 50%;
+        margin-left: 20px;
+    }
+}
+
+[data-coreui-toggle="date-picker"] input::placeholder {
+  color: rgb(38,41,15);
+}
+
+[data-coreui-toggle="time-picker"] input::placeholder {
+  color: rgb(38,41,15);
+}
+
+.comp-payment{
+    margin-left: 20px;
+    margin-top: 20px;
+    width:300px;
+    height: 40px;
+    border-radius: 25px;
+    border-color: rgb(38,41,15) 2px solid;
+}
+
+.comp-payment:hover{
+    background-color:#d5c9b3;
+    color: rgb(38,41,15);
+    cursor:pointer
+}
+
+.page-logo{
+    width: 30%;   /* or a fixed size like 200px */
+    height: auto; /* maintain aspect ratio */
+    object-fit: contain;
+}
+
+hr {
+   border: none;
+   border-left: 2px solid #d5c9b3; /* vertical line */
+   margin-top: 20px;
+   margin-left: 200px;
+   align-self: stretch;              /* optional: shorter line */
+}
+
+
+.logo-section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.name{
+    color: #ffffff;
+    font-size: 60px;
+}
+
+li{
+    color: #d5c9b3;
+    font-size: 20px;
+}

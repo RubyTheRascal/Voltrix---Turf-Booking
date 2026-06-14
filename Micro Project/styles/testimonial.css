@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+.third-page{
+    background-color: #232220;
+}
+.head{
+    /*color:rgb(0, 0, 0);
+    text-align: center;
+    font-weight: 400;
+    margin-top: 50px;
+    padding: 10px;*/
+    display: inline-block;
+    background-color: #ffffff; /* Green background */
+    color: black;
+    padding: 10px 20px;
+    border-radius: 25px; 
+    font-weight:500;
+}
+.head-container{
+    display: flex;
+    margin-top:50px;
+    justify-content: center; /* Horizontal centering */
+    align-items: center;
+}
+.head2{
+    text-align: center;
+    margin-top: 30px;
+    font-size: 40px;
+    font-weight: 500;
+    color: #D4CDBB;
+}
+.head3{
+    text-align: center;
+    margin-top: 40px;
+    font-size: 30px;
+    font-weight: 500;
+    color: #D4CDBB;
+}
+.testimonials{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.test1-container{
+    display: inline-block;
+    align-content: center;
+    background-color: #D4CDBB; /* Green background */
+    color: black;
+    padding: 20px 30px;
+    border-radius: 25px; 
+    font-size:25px;
+    font-weight:400;
+    margin-top: 50px;
+}
+.test2-container{
+    display: inline-block;
+    align-content: center;
+    background-color: #D4CDBB; /* Green background */
+    color: black;
+    padding: 20px 30px;
+    border-radius: 25px; 
+    font-size:25px;
+    font-weight:400;
+    margin-top: 50px;
+    margin-left:50px;
+}
+.test3-container{
+    display: inline-block;
+    align-content: center;
+    background-color: #D4CDBB; /* Green background */
+    color: black;
+    padding: 20px 30px;
+    border-radius: 25px; 
+    font-size:25px;
+    font-weight:400;
+    margin-top: 50px;
+    margin-left:50px;
+}
+.test1-container .author,.test2-container .author,.test3-container .author{
+    text-align: center;
+    font-weight: 600;
+    font-size: 20px;
+}
+.test1-container .place,.test2-container .place,.test3-container .place{
+    text-align: center;
+    font-size: 15px;
+    font-weight: 200;
+}
+.feedback{
+  padding: 15px 15px;
+  font-size: 15px;
+  margin-left: 450px;
+  width: 600px;
+  height:55px;
+  border-radius: 40px;
+}
+.feedback-container{
+    align-items: center;
+    justify-content: center;
+}
+.feedback-button
+{
+    width: 100px;
+    height:40px;
+    border:none;
+    margin-left: -109px;
+    font-size: 12px;
+    color: #D4CDBB;
+    background-color: #232220;
+    text-align: center;
+}
+.feedback-button:hover
+{
+    cursor:pointer;
+}
+p{
+    font-size: 20px;
+}
+.copyright
+{
+    color: #D4CDBB;
+    text-align: center;
+    padding-bottom: 5px;
+    font-size: 15px;
+}

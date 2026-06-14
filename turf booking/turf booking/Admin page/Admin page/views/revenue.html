@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf Booking - Revenue Reports</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="flex h-screen bg-gray-100">
+        <!-- Sidebar -->
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1>
+            </div>
+            <ul class="flex flex-col py-4">
+                <li>
+                    <a href="admin_dashboard.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span>
+                        <span class="text-sm font-medium">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span>
+                        <span class="text-sm font-medium">Bookings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="revenue_reports.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800 bg-gray-100 border-l-4 border-green-500">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-chart-pie"></i></span>
+                        <span class="text-sm font-medium">Revenue Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="turf_management.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span>
+                        <span class="text-sm font-medium">Turfs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span>
+                        <span class="text-sm font-medium">Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span>
+                        <span class="text-sm font-medium">Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span>
+                        <span class="text-sm font-medium">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main content -->
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-10">
+                <div>
+                    <h1 class="text-2xl font-bold">Revenue Reports</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=A" alt="Admin" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="font-semibold">Admin User</p>
+                        <p class="text-xs text-gray-500">Super Admin</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <!-- Filters -->
+                <div class="bg-white p-4 rounded-xl shadow-md mb-8">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                        <div>
+                            <label for="turfFilter" class="block text-sm font-medium text-gray-700">Filter by Turf</label>
+                            <select id="turfFilter" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                <option>All Turfs</option>
+                                <option>Alpha Turf 5s</option>
+                                <option>Beta Turf 7s</option>
+                                <option>Gamma Box Cricket</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="dateStart" class="block text-sm font-medium text-gray-700">Date Range</label>
+                            <input type="date" id="dateStart" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                             <label for="dateEnd" class="block text-sm font-medium text-gray-700 invisible">End Date</label>
+                            <input type="date" id="dateEnd" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <button class="w-full bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-600 transition duration-200">Apply Filters</button>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-gray-500 text-sm">Total Revenue</h3>
+                        <p class="text-3xl font-bold text-green-600 mt-1">₹12,850</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-gray-500 text-sm">Total Bookings</h3>
+                        <p class="text-3xl font-bold mt-1">42</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-gray-500 text-sm">Avg. Revenue / Booking</h3>
+                        <p class="text-3xl font-bold mt-1">₹305.95</p>
+                    </div>
+                </div>
+
+                <!-- Revenue Breakdown and Details Table -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-md">
+                        <h2 class="text-xl font-bold mb-4">Revenue by Turf</h2>
+                        <div id="revenueList" class="space-y-4 max-h-96 overflow-y-auto pr-2">
+                           <!-- Revenue list will be dynamically generated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-bold">Transaction History</h2>
+                            <button class="text-sm bg-green-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-600 transition duration-200"><i class="fas fa-file-excel mr-2"></i>Export to CSV</button>
+                        </div>
+                        <div class="overflow-auto max-h-96">
+                            <table class="w-full text-sm text-left text-gray-500">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 sticky top-0">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Date</th>
+                                        <th scope="col" class="px-6 py-3">Booking ID</th>
+                                        <th scope="col" class="px-6 py-3">Customer</th>
+                                        <th scope="col" class="px-6 py-3">Turf</th>
+                                        <th scope="col" class="px-6 py-3">Amount</th>
+                                        <th scope="col" class="px-6 py-3">Transaction ID</th>
+                                        <th scope="col" class="px-6 py-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-white border-b"><td class="px-6 py-4">2025-09-21</td><td class="px-6 py-4">#101</td><td class="px-6 py-4">S. Singh</td><td class="px-6 py-4">Beta Turf 7s</td><td class="px-6 py-4 font-semibold">₹1200</td><td class="px-6 py-4 font-mono text-xs">PAY_A1B2C3D4</td><td class="px-6 py-4"><span class="px-2 py-1 font-semibold text-xs leading-tight text-green-700 bg-green-100 rounded-full">Success</span></td></tr>
+                                    <tr class="bg-white border-b"><td class="px-6 py-4">2025-09-21</td><td class="px-6 py-4">#102</td><td class="px-6 py-4">R. Kumar</td><td class="px-6 py-4">Alpha Turf 5s</td><td class="px-6 py-4 font-semibold">₹2000</td><td class="px-6 py-4 font-mono text-xs">PAY_E5F6G7H8</td><td class="px-6 py-4"><span class="px-2 py-1 font-semibold text-xs leading-tight text-green-700 bg-green-100 rounded-full">Success</span></td></tr>
+                                    <tr class="bg-white border-b"><td class="px-6 py-4">2025-09-20</td><td class="px-6 py-4">#100</td><td class="px-6 py-4">Priya Sharma</td><td class="px-6 py-4">Gamma Box Cricket</td><td class="px-6 py-4 font-semibold">₹1500</td><td class="px-6 py-4 font-mono text-xs">PAY_I9J0K1L2</td><td class="px-6 py-4"><span class="px-2 py-1 font-semibold text-xs leading-tight text-red-700 bg-red-100 rounded-full">Failed</span></td></tr>
+                                    <tr class="bg-white border-b"><td class="px-6 py-4">2025-09-20</td><td class="px-6 py-4">#99</td><td class="px-6 py-4">Amit Patel</td><td class="px-6 py-4">Alpha Turf 5s</td><td class="px-6 py-4 font-semibold">₹1000</td><td class="px-6 py-4 font-mono text-xs">PAY_M3N4O5P6</td><td class="px-6 py-4"><span class="px-2 py-1 font-semibold text-xs leading-tight text-green-700 bg-green-100 rounded-full">Success</span></td></tr>
+                                    <tr class="bg-white border-b"><td class="px-6 py-4">2025-09-19</td><td class="px-6 py-4">#98</td><td class="px-6 py-4">Anjali Mehta</td><td class="px-6 py-4">Beta Turf 7s</td><td class="px-6 py-4 font-semibold">₹2400</td><td class="px-6 py-4 font-mono text-xs">PAY_Q7R8S9T0</td><td class="px-6 py-4"><span class="px-2 py-1 font-semibold text-xs leading-tight text-blue-700 bg-blue-100 rounded-full">Refunded</span></td></tr>
+                                    <tr class="bg-white border-b"><td class="px-6 py-4">2025-09-19</td><td class="px-6 py-4">#97</td><td class="px-6 py-4">Rohan Das</td><td class="px-6 py-4">Alpha Turf 5s</td><td class="px-6 py-4 font-semibold">₹1250</td><td class="px-6 py-4 font-mono text-xs">PAY_U1V2W3X4</td><td class="px-6 py-4"><span class="px-2 py-1 font-semibold text-xs leading-tight text-green-700 bg-green-100 rounded-full">Success</span></td></tr>
+                                    <tr class="bg-white border-b"><td class="px-6 py-4">2025-09-18</td><td class="px-6 py-4">#96</td><td class="px-6 py-4">Corporate Corp</td><td class="px-6 py-4">Gamma Box Cricket</td><td class="px-6 py-4 font-semibold">₹3000</td><td class="px-6 py-4 font-mono text-xs">PAY_Y5Z6A7B8</td><td class="px-6 py-4"><span class="px-2 py-1 font-semibold text-xs leading-tight text-green-700 bg-green-100 rounded-full">Success</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function renderRevenueList() {
+                const turfRevenueData = [
+                    { name: 'Alpha Turf 5s', revenue: 5250, color: 'bg-blue-500' },
+                    { name: 'Gamma Box Cricket', revenue: 4500, color: 'bg-yellow-500' },
+                    { name: 'Beta Turf 7s', revenue: 3600, color: 'bg-green-500' },
+                    { name: 'Delta Turf 11s', revenue: 2800, color: 'bg-purple-500' },
+                    { name: 'Epsilon Futsal', revenue: 2100, color: 'bg-pink-500' },
+                    { name: 'Zeta Indoor Cricket', revenue: 1500, color: 'bg-indigo-500' },
+                    { name: 'Omega Rooftop 6s', revenue: 950, color: 'bg-red-500' },
+                ];
+
+                turfRevenueData.sort((a, b) => b.revenue - a.revenue);
+
+                const revenueListContainer = document.getElementById('revenueList');
+                if (!revenueListContainer) return;
+
+                const maxRevenue = turfRevenueData.length > 0 ? turfRevenueData[0].revenue : 0;
+                
+                revenueListContainer.innerHTML = '';
+
+                turfRevenueData.forEach(turf => {
+                    const percentage = maxRevenue > 0 ? (turf.revenue / maxRevenue) * 100 : 0;
+                    const formattedRevenue = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }).format(turf.revenue);
+
+                    const listItemHTML = `
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">${turf.name}</span>
+                                <span class="text-sm font-bold text-gray-800">${formattedRevenue}</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="${turf.color} h-2.5 rounded-full" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                    `;
+                    revenueListContainer.innerHTML += listItemHTML;
+                });
+            }
+            
+            renderRevenueList();
+        });
+    </script>
+</body>
+</html>
+

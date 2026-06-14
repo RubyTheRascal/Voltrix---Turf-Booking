@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Turf Booking - Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #4ade80;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #4ade80;
+        }
+    </style>
+</head>
+<body class="text-gray-800 bg-gray-100">
+
+    <div class="flex h-screen">
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1>
+            </div>
+            <ul class="flex flex-col py-4">
+                <li>
+                    <a href="admindashboard.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span>
+                        <span class="text-sm font-medium">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-bookings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span>
+                        <span class="text-sm font-medium">Bookings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="revenue.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-chart-pie"></i></span>
+                        <span class="text-sm font-medium">Revenue Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="turfs-add-delete.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span>
+                        <span class="text-sm font-medium">Turfs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="users.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span>
+                        <span class="text-sm font-medium">Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-settings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-800 bg-gray-100 border-l-4 border-green-500">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span>
+                        <span class="text-sm font-medium">Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="login.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span>
+                        <span class="text-sm font-medium">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-10">
+                <div>
+                    <h1 class="text-2xl font-bold">Settings</h1>
+                    <p class="text-sm text-gray-500">Manage your website and booking configurations.</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button id="notificationBtn" class="p-2 rounded-full hover:bg-gray-100 focus:outline-none">
+                            <i class="fas fa-bell text-gray-600"></i>
+                            <span id="notification-dot" class="absolute top-2 right-2 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white hidden"></span>
+                        </button>
+                        <div id="notificationPanel" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-lg shadow-xl z-20 border">
+                            <div class="p-4 border-b flex justify-between items-center">
+                                <h3 class="font-semibold text-gray-800">Notifications</h3>
+                                <button id="mark-all-read-btn" class="text-xs text-indigo-600 hover:underline">Mark all as read</button>
+                            </div>
+                            <ul id="notification-list" class="divide-y max-h-96 overflow-y-auto">
+                                </ul>
+                            <div class="p-2 text-center border-t bg-gray-50 rounded-b-lg">
+                                <a href="admin-notifications.html" class="text-sm text-indigo-600 hover:underline font-medium">View All Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="relative">
+                            <button id="profileBtn" class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 focus:outline-none">
+                                <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=A" alt="Admin" class="w-10 h-10 rounded-full">
+                                <div class="text-left">
+                                    <p class="font-semibold">Admin User</p>
+                                    <p class="text-xs text-gray-500">Super Admin</p>
+                                </div>
+                                <i class="fas fa-chevron-down text-gray-400"></i>
+                            </button>
+                            <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-xl z-30 border">
+                                <div class="py-1">
+                                    <a href="#" id="profileSettingsBtn" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-user mr-3 text-gray-400"></i>
+                                        Profile Settings
+                                    </a>
+                                    <a href="#" id="changePasswordBtn" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-key mr-3 text-gray-400"></i>
+                                        Change Password
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8 space-y-8">
+                
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h2 class="text-xl font-bold mb-4 border-b pb-2">Website Settings</h2>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                         <div>
+                             <label for="websiteName" class="block text-sm font-medium text-gray-700">Website Name</label>
+                             <input type="text" id="websiteName" value="TurfBook" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                         </div>
+                          <div>
+                             <label for="websiteLogo" class="block text-sm font-medium text-gray-700">Website Logo</label>
+                             <input type="file" id="websiteLogo" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                         </div>
+                    </div>
+                     <div class="mt-4 text-right">
+                         <button class="bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-600 transition duration-200">Save Changes</button>
+                     </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h2 class="text-xl font-bold mb-4 border-b pb-2">Booking Policies</h2>
+                      <div class="space-y-4">
+                          <div>
+                             <label for="cancellationPolicy" class="block text-sm font-medium text-gray-700">Cancellation Window (hours)</label>
+                             <input type="number" id="cancellationPolicy" value="24" class="mt-1 block w-full max-w-xs px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., 24">
+                             <p class="text-xs text-gray-500 mt-1">Allow users to cancel up to X hours before their slot starts.</p>
+                          </div>
+                          <div class="flex items-center">
+                              <input id="allow-reschedule" name="allow-reschedule" type="checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                              <label for="allow-reschedule" class="ml-2 block text-sm text-gray-900">Allow users to reschedule bookings.</label>
+                          </div>
+                      </div>
+                      <div class="mt-4 text-right">
+                          <button class="bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-600 transition duration-200">Save Changes</button>
+                      </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h2 class="text-xl font-bold mb-4 border-b pb-2">Payment Gateway</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="gatewayProvider" class="block text-sm font-medium text-gray-700">Provider</label>
+                            <select id="gatewayProvider" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                <option>Razorpay</option>
+                                <option>Stripe</option>
+                                <option>PayU</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="apiKey" class="block text-sm font-medium text-gray-700">API Key</label>
+                            <input type="password" id="apiKey" value="************" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div class="mt-4 text-right">
+                        <button class="bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-600 transition duration-200">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Settings Modal -->
+    <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Profile Settings</h2>
+                <button id="closeProfileModal" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form id="profileForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="adminName" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="adminName" value="Admin User" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label for="adminEmail" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" id="adminEmail" value="admin@turf.com" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" id="cancelProfileBtn" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-500 text-white font-semibold rounded-lg hover:bg-indigo-600">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Change Password</h2>
+                <button id="closePasswordModal" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form id="passwordForm">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="currentPassword" class="block text-sm font-medium text-gray-700">Current Password</label>
+                        <input type="password" id="currentPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label for="newPassword" class="block text-sm font-medium text-gray-700">New Password</label>
+                        <input type="password" id="newPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" id="cancelPasswordBtn" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-500 text-white font-semibold rounded-lg hover:bg-indigo-600">Change Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- PROFILE DROPDOWN LOGIC ---
+            const profileBtn = document.getElementById('profileBtn');
+            const profileDropdown = document.getElementById('profileDropdown');
+            const profileSettingsBtn = document.getElementById('profileSettingsBtn');
+            const changePasswordBtn = document.getElementById('changePasswordBtn');
+            
+            // --- MODAL ELEMENTS ---
+            const profileModal = document.getElementById('profileModal');
+            const passwordModal = document.getElementById('passwordModal');
+            const closeProfileModal = document.getElementById('closeProfileModal');
+            const closePasswordModal = document.getElementById('closePasswordModal');
+            const cancelProfileBtn = document.getElementById('cancelProfileBtn');
+            const cancelPasswordBtn = document.getElementById('cancelPasswordBtn');
+            const profileForm = document.getElementById('profileForm');
+            const passwordForm = document.getElementById('passwordForm');
+
+            // --- NOTIFICATION LOGIC ---
+            const notificationBtn = document.getElementById('notificationBtn');
+            const notificationPanel = document.getElementById('notificationPanel');
+            const notificationDot = document.getElementById('notification-dot');
+            const notificationList = document.getElementById('notification-list');
+            const markAllReadBtn = document.getElementById('mark-all-read-btn');
+            const bookings = []; // Added for dummy notification compatibility
+
+            let notifications = JSON.parse(localStorage.getItem('notifications')) || [
+                { id: 1, text: "New 5-star review from Priya S.", detail: "Great facilities and very clean.", time: "20 minutes ago", read: false, icon: 'fa-star', color: 'yellow' },
+                { id: 2, text: `Payment failed for Booking #${bookings.length > 0 ? bookings[0].id : '108'}`, detail: `Customer: ${bookings.length > 0 ? bookings[0].customerName : 'Rohan D.'}`, time: "1 hour ago", read: false, icon: 'fa-exclamation-triangle', color: 'red' }
+            ];
+
+            function renderNotifications() {
+                notificationList.innerHTML = '';
+                let unreadCount = 0;
+                if (notifications.length === 0) {
+                    notificationList.innerHTML = `<li class="p-4 text-center text-sm text-gray-500">No new notifications.</li>`;
+                }
+                notifications.forEach(n => {
+                    if (!n.read) unreadCount++;
+                    const li = `
+                        <li class="p-4 hover:bg-gray-50 cursor-pointer ${n.read ? 'opacity-60' : ''}">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-${n.color}-100 text-${n.color}-500 flex items-center justify-center rounded-full flex-shrink-0"><i class="fas ${n.icon}"></i></div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-800">${n.text}</p>
+                                    <p class="text-sm text-gray-600">${n.detail}</p>
+                                    <p class="text-xs text-gray-500 mt-1">${n.time}</p>
+                                </div>
+                            </div>
+                        </li>
+                    `;
+                    notificationList.innerHTML += li;
+                });
+                notificationDot.classList.toggle('hidden', unreadCount === 0);
+            }
+
+            notificationBtn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                notificationPanel.classList.toggle('hidden');
+            });
+
+            markAllReadBtn.addEventListener('click', () => {
+                notifications.forEach(n => n.read = true);
+                localStorage.setItem('notifications', JSON.stringify(notifications));
+                renderNotifications();
+            });
+
+            window.addEventListener('click', (event) => {
+                if (notificationPanel && !notificationPanel.classList.contains('hidden') && !notificationPanel.contains(event.target) && !notificationBtn.contains(event.target)) {
+                    notificationPanel.classList.add('hidden');
+                }
+            });
+
+            // Initial render
+            renderNotifications();
+
+            // --- PROFILE DROPDOWN FUNCTIONALITY ---
+            profileBtn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                profileDropdown.classList.toggle('hidden');
+            });
+
+            // Close dropdown when clicking outside
+            window.addEventListener('click', (event) => {
+                if (!profileBtn.contains(event.target) && !profileDropdown.contains(event.target)) {
+                    profileDropdown.classList.add('hidden');
+                }
+            });
+
+            // --- PROFILE SETTINGS MODAL ---
+            profileSettingsBtn.addEventListener('click', (event) => {
+                event.preventDefault();
+                profileDropdown.classList.add('hidden');
+                profileModal.classList.remove('hidden');
+            });
+
+            closeProfileModal.addEventListener('click', () => {
+                profileModal.classList.add('hidden');
+            });
+
+            cancelProfileBtn.addEventListener('click', () => {
+                profileModal.classList.add('hidden');
+            });
+
+            profileModal.addEventListener('click', (event) => {
+                if (event.target === profileModal) {
+                    profileModal.classList.add('hidden');
+                }
+            });
+
+            profileForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                // Here you would typically save the profile data
+                alert('Profile settings saved successfully!');
+                profileModal.classList.add('hidden');
+            });
+
+            // --- CHANGE PASSWORD MODAL ---
+            changePasswordBtn.addEventListener('click', (event) => {
+                event.preventDefault();
+                profileDropdown.classList.add('hidden');
+                passwordModal.classList.remove('hidden');
+            });
+
+            closePasswordModal.addEventListener('click', () => {
+                passwordModal.classList.add('hidden');
+            });
+
+            cancelPasswordBtn.addEventListener('click', () => {
+                passwordModal.classList.add('hidden');
+            });
+
+            passwordModal.addEventListener('click', (event) => {
+                if (event.target === passwordModal) {
+                    passwordModal.classList.add('hidden');
+                }
+            });
+
+            passwordForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (newPassword !== confirmPassword) {
+                    alert('New passwords do not match!');
+                    return;
+                }
+
+                if (newPassword.length < 6) {
+                    alert('New password must be at least 6 characters long!');
+                    return;
+                }
+
+                // Here you would typically validate current password and save new password
+                alert('Password changed successfully!');
+                passwordModal.classList.add('hidden');
+                passwordForm.reset();
+            });
+        });
+    </script>
+    <script src="../scripts/logout-confirmation.js"></script>
+</body>
+</html>

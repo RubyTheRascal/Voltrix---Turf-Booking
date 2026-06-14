@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f7f8;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    form, .search-container {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    form input, form button {
+      padding: 8px;
+      margin: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #007bff;
+      color: #fff;
+    }
+    button {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .edit-btn { background: #28a745; color: #fff; }
+    .delete-btn { background: #dc3545; color: #fff; }
+    .avg-marks {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Management System</h2>
+
+  <!-- Search -->
+  <div class="search-container">
+    <input type="text" id="search" placeholder="Search by Name or Department">
+  </div>
+
+  <!-- Form -->
+  <form id="studentForm">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="text" id="roll" placeholder="Roll No" required>
+    <input type="text" id="dept" placeholder="Department" required>
+    <input type="number" id="marks" placeholder="Marks" required>
+    <button type="submit">Add Student</button>
+  </form>
+
+  <!-- Table -->
+  <table id="studentTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Department</th>
+        <th>Marks</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- Average -->
+  <div class="avg-marks" id="avgMarks">Average Marks: 0</div>
+
+  <script>
+    const form = document.getElementById('studentForm');
+    const tableBody = document.querySelector('#studentTable tbody');
+    const searchInput = document.getElementById('search');
+    const avgMarksDisplay = document.getElementById('avgMarks');
+    let editingRow = null;
+
+    // Add Student
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const roll = document.getElementById('roll').value;
+      const dept = document.getElementById('dept').value;
+      const marks = document.getElementById('marks').value;
+
+      if (editingRow) {
+        // Update existing row
+        editingRow.cells[0].textContent = name;
+        editingRow.cells[1].textContent = roll;
+        editingRow.cells[2].textContent = dept;
+        editingRow.cells[3].textContent = marks;
+        editingRow = null;
+      } else {
+        // Add new row
+        const row = tableBody.insertRow();
+        row.innerHTML = `
+          <td>${name}</td>
+          <td>${roll}</td>
+          <td>${dept}</td>
+          <td>${marks}</td>
+          <td>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Delete</button>
+          </td>`;
+      }
+
+      form.reset();
+      updateAverage();
+    });
+
+    // Event Delegation for Edit & Delete
+    tableBody.addEventListener('click', function(e) {
+      if (e.target.classList.contains('delete-btn')) {
+        e.target.closest('tr').remove();
+        updateAverage();
+      }
+
+      if (e.target.classList.contains('edit-btn')) {
+        editingRow = e.target.closest('tr');
+        document.getElementById('name').value = editingRow.cells[0].textContent;
+        document.getElementById('roll').value = editingRow.cells[1].textContent;
+        document.getElementById('dept').value = editingRow.cells[2].textContent;
+        document.getElementById('marks').value = editingRow.cells[3].textContent;
+      }
+    });
+
+    // Search Filter
+    searchInput.addEventListener('input', function() {
+      const filter = searchInput.value.toLowerCase();
+      const rows = tableBody.getElementsByTagName('tr');
+      for (let row of rows) {
+        const name = row.cells[0].textContent.toLowerCase();
+        const dept = row.cells[2].textContent.toLowerCase();
+        row.style.display = (name.includes(filter) || dept.includes(filter)) ? '' : 'none';
+      }
+    });
+
+    // Average Marks
+    function updateAverage() {
+      let rows = tableBody.getElementsByTagName('tr');
+      if (rows.length === 0) {
+        avgMarksDisplay.textContent = "Average Marks: 0";
+        return;
+      }
+      let total = 0;
+      for (let row of rows) {
+        total += parseFloat(row.cells[3].textContent);
+      }
+      avgMarksDisplay.textContent = "Average Marks: " + (total / rows.length).toFixed(2);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Booking Management - Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .filter-bar { background-color: white; padding: 1rem; border-radius: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1); margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+        .filter-group { flex: 1 1 180px; }
+        .data-table { width: 100%; text-align: left; }
+        .data-table th, .data-table td { padding: 1rem; border-bottom: 1px solid #e5e7eb; }
+        .data-table thead { background-color: #f9fafb; }
+        .status { padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; display: inline-block; } /* Added display: inline-block */
+        .status-confirmed { background-color: #d1fae5; color: #065f46; }
+        .status-pending { background-color: #fef3c7; color: #92400e; }
+        .status-completed { background-color: #e5e7eb; color: #374151; }
+        .status-cancelled { background-color: #fee2e2; color: #991b1b; }
+        .status-pending payment { background-color: #fef9c3; color: #a16207; } /* light yellow */
+
+        .payment-status { font-weight: 600; }
+        .payment-paid { color: #16a34a; }
+        .payment-unpaid { color: #d97706; }
+        .payment-refunded { color: #3b82f6; }
+
+        /* Tailwind classes referenced */
+        .bg-gray-100 { background-color: #f3f4f6; }
+        .text-gray-800 { color: #1f2937; }
+        .bg-white { background-color: #ffffff; }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+        .text-green-600 { color: #16a34a; }
+        .text-gray-500 { color: #6b7280; }
+        .hover\:text-gray-800:hover { color: #1f2937; }
+        .border-l-4 { border-left-width: 4px; }
+        .border-green-500 { border-color: #22c55e; }
+        .text-lg { font-size: 1.125rem; }
+        .text-gray-400 { color: #9ca3af; }
+        .text-sm { font-size: 0.875rem; }
+        .font-medium { font-weight: 500; }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+        .sticky { position: sticky; } .top-0 { top: 0; } .z-10 { z-index: 10; } .z-20 { z-index: 20; }
+        .rounded-full { border-radius: 9999px; } .rounded-md { border-radius: 0.375rem; } .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; }
+        .hover\:bg-gray-100:hover { background-color: #f3f4f6; }
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .absolute { position: absolute; } .right-0 { right: 0; } .mt-2 { margin-top: 0.5rem; }
+        .text-indigo-600 { color: #4f46e5; } .hover\:underline:hover { text-decoration: underline; }
+        .hover\:text-indigo-900:hover { color: #312e81; }
+        .focus\:ring-indigo-500:focus { --tw-ring-color: #6366f1;  }
+        .focus\:border-indigo-500:focus { border-color: #6366f1; }
+    </style>
+</head>
+<body class="text-gray-800 bg-gray-100">
+
+    <div class="flex h-screen">
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1>
+            </div>
+            <ul class="flex flex-col py-4">
+                 <li><a href="admindashboard.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span><span class="text-sm font-medium">Dashboard</span></a></li>
+                 <li><a href="admin-bookings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-800 bg-gray-100 border-l-4 border-green-500"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span><span class="text-sm font-medium">Bookings</span></a></li>
+                 <li><a href="revenue.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-chart-pie"></i></span><span class="text-sm font-medium">Revenue Reports</span></a></li>
+                 <li><a href="turfs-add-delete.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span><span class="text-sm font-medium">Turfs</span></a></li>
+                 <li><a href="users.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span><span class="text-sm font-medium">Users</span></a></li>
+                 <li><a href="admin-settings.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span><span class="text-sm font-medium">Settings</span></a></li>
+                 <li><a href="login.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800"><span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span><span class="text-sm font-medium">Logout</span></a></li>
+            </ul>
+        </div>
+
+        <div class="flex flex-col flex-1 overflow-y-auto">
+             <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-10">
+                <div><h1 class="text-2xl font-bold">Booking Management</h1></div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button id="notificationBtn" class="p-2 rounded-full hover:bg-gray-100 focus:outline-none"><i class="fas fa-bell text-gray-600"></i><span id="notification-dot" class="absolute top-2 right-2 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white hidden"></span></button>
+                        <div id="notificationPanel" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-lg shadow-xl z-20 border"></div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="relative">
+                            <button id="profileBtn" class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 focus:outline-none">
+                                <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=A" alt="Admin" class="w-10 h-10 rounded-full">
+                                <div class="text-left">
+                                    <p class="font-semibold">Admin User</p>
+                                    <p class="text-xs text-gray-500">Super Admin</p>
+                                </div>
+                                <i class="fas fa-chevron-down text-gray-400"></i>
+                            </button>
+                            <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-xl z-30 border">
+                                <div class="py-1">
+                                    <a href="#" id="profileSettingsBtn" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-user mr-3 text-gray-400"></i>
+                                        Profile Settings
+                                    </a>
+                                    <a href="#" id="changePasswordBtn" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-key mr-3 text-gray-400"></i>
+                                        Change Password
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                
+                 <section class="filter-bar">
+                    <div class="filter-group">
+                        <label for="search-booking" class="block text-sm font-medium text-gray-700">Search</label>
+                        <input type="search" id="search-booking" placeholder="ID, Name, or Phone..." class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-turf" class="block text-sm font-medium text-gray-700">Filter by Turf</label>
+                        <select id="filter-turf" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">All Turfs</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-status" class="block text-sm font-medium text-gray-700">Booking Status</label>
+                        <select id="filter-status" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">All</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-payment" class="block text-sm font-medium text-gray-700">Payment Status</label>
+                        <select id="filter-payment" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">All</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-date" class="block text-sm font-medium text-gray-700">Date</label>
+                        <input type="date" id="filter-date" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </section>
+
+                <div class="bg-white p-6 rounded-xl shadow-md overflow-x-auto">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Turf</th>
+                                <th>Date & Time</th>
+                                <th>Booking Status</th>
+                                <th>Payment</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Settings Modal -->
+    <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Profile Settings</h2>
+                <button id="closeProfileModal" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form id="profileForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="adminName" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="adminName" value="Admin User" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label for="adminEmail" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" id="adminEmail" value="admin@turf.com" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" id="cancelProfileBtn" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-500 text-white font-semibold rounded-lg hover:bg-indigo-600">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Change Password</h2>
+                <button id="closePasswordModal" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form id="passwordForm">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="currentPassword" class="block text-sm font-medium text-gray-700">Current Password</label>
+                        <input type="password" id="currentPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label for="newPassword" class="block text-sm font-medium text-gray-700">New Password</label>
+                        <input type="password" id="newPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" id="cancelPasswordBtn" class="px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-500 text-white font-semibold rounded-lg hover:bg-indigo-600">Change Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const BOOKINGS_KEY = 'bookings';
+        const TURFS_KEY = 'turfs';
+
+        // --- Initialize Dummy Data (No Change) ---
+        function initializeDummyBookings() {
+             const existingBookings = localStorage.getItem(BOOKINGS_KEY);
+             const turfs = JSON.parse(localStorage.getItem(TURFS_KEY)) || [];
+             if (!existingBookings && turfs.length > 0) {
+                 const today = new Date(); const tomorrow = new Date(); tomorrow.setDate(today.getDate() + 1);
+                 const formatDate = (date) => date.toISOString().split('T')[0];
+                 const dummyBookings = [
+                     { id: `BK-${Date.now() - 100000}`, turfId: turfs[0].id, turfName: turfs[0].name, customerName: 'Arun Kumar', customerPhone: '9876543210', date: formatDate(today), time: '18:00 - 19:00', bookingStatus: 'Confirmed', paymentStatus: 'Paid', price: 1600 },
+                     { id: `BK-${Date.now() - 50000}`, turfId: turfs.length > 1 ? turfs[1].id : turfs[0].id, turfName: turfs.length > 1 ? turfs[1].name : turfs[0].name, customerName: 'Priya Sharma', customerPhone: '9123456780', date: formatDate(tomorrow), time: '10:00 - 11:00', bookingStatus: 'Confirmed', paymentStatus: 'paid', price: 1200 },
+                     { id: `BK-${Date.now() - 20000}`, turfId: turfs[0].id, turfName: turfs[0].name, customerName: 'Vikram Singh', customerPhone: '9555123456', date: formatDate(tomorrow), time: '12:00 - 13:00', bookingStatus: 'Pending Payment', paymentStatus: 'Unpaid', price: 1200 },
+                     { id: `BK-${Date.now() - 10000}`, turfId: turfs[0].id, turfName: turfs[0].name, customerName: 'Test User', customerPhone: '9000000000', date: formatDate(today), time: '19:00 - 20:00', bookingStatus: 'confirmed', paymentStatus: 'Paid', price: 1600 },
+                 ];
+                 localStorage.setItem(BOOKINGS_KEY, JSON.stringify(dummyBookings));
+             }
+        }
+        initializeDummyBookings();
+
+        // --- Load Data (No Change) ---
+        const allBookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY)) || [];
+        const allTurfs = JSON.parse(localStorage.getItem(TURFS_KEY)) || [];
+
+        // --- Get DOM Elements (No Change) ---
+        const tableBody = document.getElementById('bookings-table-body');
+        const turfFilter = document.getElementById('filter-turf');
+        const searchInput = document.getElementById('search-booking');
+        const statusFilter = document.getElementById('filter-status');
+        const paymentFilter = document.getElementById('filter-payment');
+        const dateFilter = document.getElementById('filter-date');
+
+        // --- Populate Turf Filter (No Change) ---
+        allTurfs.forEach(turf => {
+            const option = document.createElement('option'); option.value = turf.name; option.textContent = turf.name; turfFilter.appendChild(option);
+        });
+
+        // --- Populate Status Filters (No Change - already handles case-insensitivity) ---
+        function populateFilterDropdown(element, dataKey) {
+             const uniqueValues = [...new Set(allBookings.map(b => b[dataKey]?.toLowerCase()).filter(Boolean))];
+             uniqueValues.sort();
+             uniqueValues.forEach(value => {
+                 const option = document.createElement('option'); option.value = value;
+                 option.textContent = value.charAt(0).toUpperCase() + value.slice(1); element.appendChild(option);
+             });
+        }
+        populateFilterDropdown(statusFilter, 'bookingStatus');
+        populateFilterDropdown(paymentFilter, 'paymentStatus');
+
+        // --- **MODIFICATION:** Render Table Function (Comment Removed) ---
+        const renderTable = (bookingList) => {
+            tableBody.innerHTML = '';
+            if (bookingList.length === 0) {
+                 tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-gray-500 py-8">No bookings found matching your criteria.</td></tr>';
+                 return;
+            }
+
+            bookingList.sort((a, b) => {
+                const dateTimeA = new Date(`${a.date}T${a.time.split(' - ')[0]}`);
+                const dateTimeB = new Date(`${b.date}T${b.time.split(' - ')[0]}`);
+                return dateTimeB - dateTimeA;
+            });
+
+            bookingList.forEach(booking => {
+                const bookingDate = new Date(booking.date + 'T00:00:00');
+                const formattedDate = bookingDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric'});
+                const bookingStatusNormalized = (booking.bookingStatus || 'pending').toLowerCase();
+                const paymentStatusNormalized = (booking.paymentStatus || 'unpaid').toLowerCase();
+                const bookingStatusDisplay = bookingStatusNormalized.charAt(0).toUpperCase() + bookingStatusNormalized.slice(1);
+                const paymentStatusDisplay = paymentStatusNormalized.charAt(0).toUpperCase() + paymentStatusNormalized.slice(1);
+
+                const row = document.createElement('tr');
+                row.className = 'bg-white border-b';
+                // **COMMENT REMOVED FROM BELOW**
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-semibold text-gray-700">${booking.id}</td>
+                    <td class="px-6 py-4">${booking.customerName}<br><small class="text-gray-500">${booking.customerPhone}</small></td>
+                    <td class="px-6 py-4">${booking.turfName}</td>
+                    <td class="px-6 py-4">${formattedDate}<br><small class="text-gray-500">${booking.time}</small></td>
+                    <td class="px-6 py-4"><span class="status status-${bookingStatusNormalized}">${bookingStatusDisplay}</span></td>
+                    <td class="px-6 py-4"><span class="payment-status payment-${paymentStatusNormalized}">${paymentStatusDisplay}</span></td>
+                    <td class="px-6 py-4"><a href="booking-details.html?id=${booking.id}" class="text-indigo-600 hover:text-indigo-900 font-semibold">View</a></td>
+                `;
+                tableBody.appendChild(row);
+            });
+        };
+        // --- **END MODIFICATION** ---
+
+        // --- Apply Filters Function (No Change - already handles case-insensitivity) ---
+        function applyFilters() {
+            let filteredBookings = [...allBookings];
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedTurf = turfFilter.value;
+            const selectedStatus = statusFilter.value.toLowerCase();
+            const selectedPayment = paymentFilter.value.toLowerCase();
+            const selectedDate = dateFilter.value;
+
+            if (searchTerm) { filteredBookings = filteredBookings.filter(b => b.id.toLowerCase().includes(searchTerm) || b.customerName.toLowerCase().includes(searchTerm) || b.customerPhone.includes(searchTerm)); }
+            if (selectedTurf) { filteredBookings = filteredBookings.filter(b => b.turfName === selectedTurf); }
+            if (selectedStatus) { filteredBookings = filteredBookings.filter(b => b.bookingStatus?.toLowerCase() === selectedStatus); }
+            if (selectedPayment) { filteredBookings = filteredBookings.filter(b => b.paymentStatus?.toLowerCase() === selectedPayment); }
+            if (selectedDate) { filteredBookings = filteredBookings.filter(b => b.date === selectedDate); }
+            renderTable(filteredBookings);
+        }
+
+        // --- Event Listeners (No Change) ---
+        searchInput.addEventListener('input', applyFilters);
+        turfFilter.addEventListener('change', applyFilters);
+        statusFilter.addEventListener('change', applyFilters);
+        paymentFilter.addEventListener('change', applyFilters);
+        dateFilter.addEventListener('change', applyFilters);
+
+        // --- Initial Render (No Change) ---
+        renderTable(allBookings);
+
+        // --- Profile Dropdown Functionality ---
+        const profileBtn = document.getElementById('profileBtn');
+        const profileDropdown = document.getElementById('profileDropdown');
+        const profileSettingsBtn = document.getElementById('profileSettingsBtn');
+        const changePasswordBtn = document.getElementById('changePasswordBtn');
+        
+        // --- Modal Elements ---
+        const profileModal = document.getElementById('profileModal');
+        const passwordModal = document.getElementById('passwordModal');
+        const closeProfileModal = document.getElementById('closeProfileModal');
+        const closePasswordModal = document.getElementById('closePasswordModal');
+        const cancelProfileBtn = document.getElementById('cancelProfileBtn');
+        const cancelPasswordBtn = document.getElementById('cancelPasswordBtn');
+        const profileForm = document.getElementById('profileForm');
+        const passwordForm = document.getElementById('passwordForm');
+
+        if (profileBtn && profileDropdown) {
+            profileBtn.addEventListener('click', function(event) {
+                event.stopPropagation();
+                profileDropdown.classList.toggle('hidden');
+            });
+
+            // Close dropdown when clicking outside
+            window.addEventListener('click', function(event) {
+                if (!profileBtn.contains(event.target) && !profileDropdown.contains(event.target)) {
+                    profileDropdown.classList.add('hidden');
+                }
+            });
+        }
+
+        // --- Profile Settings Modal ---
+        if (profileSettingsBtn && profileModal) {
+            profileSettingsBtn.addEventListener('click', function(event) {
+                event.preventDefault();
+                profileDropdown.classList.add('hidden');
+                profileModal.classList.remove('hidden');
+            });
+
+            closeProfileModal.addEventListener('click', function() {
+                profileModal.classList.add('hidden');
+            });
+
+            cancelProfileBtn.addEventListener('click', function() {
+                profileModal.classList.add('hidden');
+            });
+
+            profileModal.addEventListener('click', function(event) {
+                if (event.target === this) {
+                    profileModal.classList.add('hidden');
+                }
+            });
+
+            profileForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                alert('Profile settings saved successfully!');
+                profileModal.classList.add('hidden');
+            });
+        }
+
+        // --- Change Password Modal ---
+        if (changePasswordBtn && passwordModal) {
+            changePasswordBtn.addEventListener('click', function(event) {
+                event.preventDefault();
+                profileDropdown.classList.add('hidden');
+                passwordModal.classList.remove('hidden');
+            });
+
+            closePasswordModal.addEventListener('click', function() {
+                passwordModal.classList.add('hidden');
+            });
+
+            cancelPasswordBtn.addEventListener('click', function() {
+                passwordModal.classList.add('hidden');
+            });
+
+            passwordModal.addEventListener('click', function(event) {
+                if (event.target === this) {
+                    passwordModal.classList.add('hidden');
+                }
+            });
+
+            passwordForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (newPassword !== confirmPassword) {
+                    alert('New passwords do not match!');
+                    return;
+                }
+
+                if (newPassword.length < 6) {
+                    alert('New password must be at least 6 characters long!');
+                    return;
+                }
+
+                alert('Password changed successfully!');
+                passwordModal.classList.add('hidden');
+                passwordForm.reset();
+            });
+        }
+
+        // --- Notification Panel Logic (Placeholder - No Change) ---
+        // Add notification panel toggle logic if needed, similar to admindashboard.html
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationPanel = document.getElementById('notificationPanel');
+        if (notificationBtn && notificationPanel) {
+            notificationBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                notificationPanel.classList.toggle('hidden');
+                // You might want to add code here to *render* notifications when opened
+            });
+            window.addEventListener('click', (e) => {
+                 if (!notificationPanel.classList.contains('hidden') && !notificationPanel.contains(e.target) && !notificationBtn.contains(e.target)) {
+                    notificationPanel.classList.add('hidden');
+                }
+            });
+            // Add placeholder content or rendering logic for notifications if desired
+            notificationPanel.innerHTML = '<div class="p-4 text-center text-sm text-gray-500">Notifications would show here.</div>';
+        }
+
+    }); // End DOMContentLoaded
+    </script>
+    <script src="../scripts/logout-confirmation.js"></script>
+</body>
+</html>

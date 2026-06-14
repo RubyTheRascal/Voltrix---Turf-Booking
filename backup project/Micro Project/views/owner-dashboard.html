@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Dashboard - Turf Owner Portal</title>
+    <link rel="stylesheet" href="/styles/owner-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Styles from previous version */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 400px; }
+        .booking-count-display { text-align: center; margin: 20px 0; padding: 20px; background-color: var(--light-color); border-radius: 8px; }
+        .booking-count-display p { color: var(--secondary-color); margin: 0; font-size: 1rem; font-weight: 500; }
+        .booking-count-display span { display: block; font-size: 4rem; font-weight: 700; color: var(--primary-color); line-height: 1; }
+        #mini-calendar-body .calendar-date { cursor: pointer; border-radius: 4px; transition: background-color 0.2s; }
+        #mini-calendar-body .calendar-date:hover { background-color: #e9ecef; }
+
+        /* **MODIFICATION START:** Style for the turf selector */
+        .turf-selector-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem; /* Space between welcome message and dropdown */
+        }
+        #turf-select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            min-width: 200px; /* Give it some initial width */
+        }
+        /* **MODIFICATION END:** Style for the turf selector */
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>My Turf Portal</h2></div>
+        <ul class="sidebar-nav">
+            <li class="nav-item"><a href="owner-dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="owner-calendar.html"><i class="fas fa-calendar-alt"></i> Booking Calendar</a></li>
+            <li class="nav-item"><a href="owner-turf-management.html"><i class="fas fa-futbol"></i> Turf Management</a></li>
+            <li class="nav-item"><a href="owner-revenue.html"><i class="fas fa-wallet"></i> Revenue & Payouts</a></li>
+            <li class="nav-item"><a href="owner-reviews.html"><i class="fas fa-star"></i> Customer Reviews</a></li>
+            <li class="nav-item"><a href="owner-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+            <li class = "nav-item"><a href="/views/login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header">
+                
+                <div class="turf-selector-container">
+                    <h1 id="welcome-message">Welcome, [Turf Name]!</h1>
+                    <select id="turf-select">
+                        {/* Options will be populated by JavaScript */}
+                    </select>
+                </div>
+               
+            </header>
+
+           
+            <section class="dashboard-grid" style="margin-bottom: 25px;">
+                <div class="metric-card"><h3>Today's Bookings</h3> <p style="font-size: 2rem; font-weight: bold;">5</p></div>
+                <div class="metric-card"><h3>Upcoming (48h)</h3><p style="font-size: 2rem; font-weight: bold;">8</p></div>
+                <div class="metric-card"><h3>Today's Revenue</h3><p style="font-size: 2rem; font-weight: bold;">₹7,500</p></div>
+            </section>
+
+            
+            <section class="page-header">
+                <h2>Quick Actions</h2>
+                <div>
+                    <a href="owner-calendar.html?openToday=true" class="btn btn-success" style="padding: 15px 25px; background-color: var(--success-color);"><i class="fas fa-plus-circle"></i> Create New Booking</a>
+                    <a href="owner-calendar.html" class="btn btn-primary" style="padding: 15px 25px;"><i class="fas fa-calendar-alt"></i> View Full Calendar</a>
+                </div>
+            </section>
+
+            
+            <div class="dashboard-grid">
+                <div class="card mini-calendar">
+                    <h2>This Week at a Glance</h2>
+                    <table class="data-table">
+                        <thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead>
+                        <tbody id="mini-calendar-body"></tbody>
+                    </table>
+                </div>
+                <div class="card activity-feed">
+                    <h2>Recent Activity</h2>
+                    <ul>
+                        <li><i class="fas fa-plus-circle" style="color: var(--success-color);"></i> New booking from Rahul S. for 7 PM today.</li>
+                        <li><i class="fas fa-times-circle" style="color: var(--danger-color);"></i> Priya K. cancelled her 5 PM booking for tomorrow.</li>
+                        <li><i class="fas fa-star" style="color: var(--warning-color);"></i> New 5-star review received.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    <div class="modal-overlay" id="daily-bookings-modal">
+        <div class="modal-content">
+            <h2 id="modal-date-header" class="page-header" style="font-size: 1.5rem; margin-bottom: 1rem;"></h2>
+            <div class="booking-count-display">
+                <p>Total Bookings</p>
+                <span id="modal-booking-count"></span>
+            </div>
+            <button class="btn btn-secondary" id="close-bookings-modal-btn" style="width: 100%;">Close</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Existing DOM References ---
+            const miniCalendarBody = document.getElementById('mini-calendar-body');
+            const bookingsModal = document.getElementById('daily-bookings-modal');
+            const closeBookingsModalBtn = document.getElementById('close-bookings-modal-btn');
+            const modalDateHeader = document.getElementById('modal-date-header');
+            const modalBookingCount = document.getElementById('modal-booking-count');
+
+            // --- **MODIFICATION START:** New DOM References ---
+            const welcomeMessage = document.getElementById('welcome-message');
+            const turfSelect = document.getElementById('turf-select');
+            // --- **MODIFICATION END:** New DOM References ---
+
+            // --- **MODIFICATION START:** Simulate Owner's Turfs ---
+            // In a real app, this data would come from the logged-in owner's profile
+            const ownerTurfs = [
+                { id: 1, name: "Football Arena" },
+                { id: 2, name: "Downtown Cricket Nets" },
+                { id: 3, name: "Riverside Badminton Court" }
+            ];
+            let currentSelectedTurfId = ownerTurfs[0].id; // Default to the first turf
+
+            function populateTurfSelector() {
+                turfSelect.innerHTML = ''; // Clear existing options
+                ownerTurfs.forEach(turf => {
+                    const option = document.createElement('option');
+                    option.value = turf.id;
+                    option.textContent = turf.name;
+                    if (turf.id === currentSelectedTurfId) {
+                        option.selected = true; // Select the current default
+                    }
+                    turfSelect.appendChild(option);
+                });
+                // Update welcome message initially
+                updateWelcomeMessage(currentSelectedTurfId);
+            }
+
+            function updateWelcomeMessage(turfId) {
+                const selectedTurf = ownerTurfs.find(turf => turf.id == turfId); // Use == for loose comparison with value from select
+                if (selectedTurf) {
+                    welcomeMessage.textContent = `Welcome, ${selectedTurf.name}!`;
+                }
+            }
+
+            turfSelect.addEventListener('change', (event) => {
+                currentSelectedTurfId = parseInt(event.target.value); // Store the newly selected ID
+                updateWelcomeMessage(currentSelectedTurfId);
+                console.log(`Switched dashboard context to Turf ID: ${currentSelectedTurfId}`);
+                // --- IMPORTANT ---
+                // In a real application with a backend, changing the turf here
+                // would trigger functions to re-fetch and re-render the
+                // metric cards, calendar data, and activity feed specifically
+                // for the selected turf (currentSelectedTurfId).
+                // Since this is front-end only and the requirement is not to
+                // change the UI data, we just log the change for now.
+                // --- END IMPORTANT ---
+            });
+            // --- **MODIFICATION END:** Turf selection logic ---
+
+
+            // --- Existing Mini-Calendar and Modal Logic (Unchanged) ---
+            function generateMiniCalendar() {
+                const today = new Date();
+                // Reset date to prevent modification across calls if needed
+                const todayClean = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                const startOfWeek = new Date(todayClean.setDate(todayClean.getDate() - todayClean.getDay())); // Start from Sunday
+                let calendarHTML = '<tr>';
+                for (let i = 0; i < 7; i++) {
+                    const day = new Date(startOfWeek);
+                    day.setDate(startOfWeek.getDate() + i);
+                    const dateString = day.toISOString().split('T')[0];
+                    const dateNum = day.getDate();
+                    // Simulate different booking counts based on day for demo
+                    const bookingCount = Math.floor(Math.random() * (i + 1)); // Example variation
+                    const hasBookingClass = bookingCount > 0 ? 'has-booking' : '';
+                    calendarHTML += `<td class="calendar-date ${hasBookingClass}" data-date="${dateString}" data-bookings="${bookingCount}">${dateNum}</td>`;
+                }
+                calendarHTML += '</tr>';
+                miniCalendarBody.innerHTML = calendarHTML;
+            }
+
+            function showBookingsModal(dateStr, count) {
+                const date = new Date(dateStr + 'T00:00:00'); // Ensure time doesn't affect date display
+                modalDateHeader.textContent = date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+                modalBookingCount.textContent = count;
+                bookingsModal.style.display = 'flex';
+            }
+
+            function hideBookingsModal() {
+                bookingsModal.style.display = 'none';
+            }
+
+            miniCalendarBody.addEventListener('click', (e) => {
+                const dateCell = e.target.closest('.calendar-date');
+                if (dateCell) {
+                    showBookingsModal(dateCell.dataset.date, dateCell.dataset.bookings);
+                }
+            });
+
+            closeBookingsModalBtn.addEventListener('click', hideBookingsModal);
+            bookingsModal.addEventListener('click', (e) => {
+                if (e.target === bookingsModal) {
+                    hideBookingsModal();
+                }
+            });
+
+            // --- Initial Setup Calls ---
+            populateTurfSelector(); // **MODIFICATION:** Call this function
+            generateMiniCalendar(); // Existing call
+
+        }); // End DOMContentLoaded
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revenue Reports - Admin Panel</title>
+    <link rel="stylesheet" href="/styles/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+   <body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Revenue Reports</h1>
+            <div class="date-filter">
+                <div class="date-filter-group">
+                    <label for="start-date">Start Date</label>
+                    <input type="date" id="start-date" class="search-bar" style="width: auto;">
+                </div>
+                <div class="date-filter-group">
+                    <label for="end-date">End Date</label>
+                    <input type="date" id="end-date" class="search-bar" style="width: auto;">
+                </div>
+                <button id="apply-filter-btn" class="btn btn-primary" style="align-self: flex-end;">Apply</button>
+            </div>
+        </header>
+
+        <!-- This container holds all the data that will be hidden for future dates -->
+        <div id="data-container">
+            <!-- Key Metrics -->
+            <section class="metric-cards">
+                <div class="metric-card">
+                    <div class="icon revenue"><i class="fas fa-wallet"></i></div>
+                    <div class="info">
+                        <h3>Total Revenue</h3>
+                        <p>₹85,500</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="icon bookings"><i class="fas fa-calendar-check"></i></div>
+                    <div class="info">
+                        <h3>Total Bookings</h3>
+                        <p>57</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="icon average"><i class="fas fa-chart-pie"></i></div>
+                    <div class="info">
+                        <h3>Average Value</h3>
+                        <p>₹1,500</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Revenue Chart -->
+            <section class="chart-container">
+                <!-- NOTE: A JavaScript charting library like Chart.js is needed to render this chart -->
+                Revenue Chart for Selected Period
+            </section>
+            
+            <!-- Revenue by Turf -->
+            <section class="revenue-by-turf">
+                <h2>Revenue by Turf</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Turf Name</th>
+                            <th>Bookings</th>
+                            <th>Total Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Main Football Arena</td>
+                            <td>25</td>
+                            <td>₹45,000</td>
+                        </tr>
+                        <tr>
+                            <td>Cricket Nets (Pitch 1)</td>
+                            <td>18</td>
+                            <td>₹22,500</td>
+                        </tr>
+                        <tr>
+                            <td>Rooftop Futsal Court</td>
+                            <td>14</td>
+                            <td>₹18,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- This message is hidden by default and shown only for future dates -->
+        <div id="no-revenue-message" style="display: none;">
+             <h2><i class="fas fa-info-circle"></i> No Data Yet</h2>
+             <p>Revenue data is not available for future dates. Please select today or a date in the past.</p>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get references to the elements
+            const startDateInput = document.getElementById('start-date');
+            const endDateInput = document.getElementById('end-date');
+            const applyBtn = document.getElementById('apply-filter-btn');
+            const dataContainer = document.getElementById('data-container');
+            const noRevenueMessage = document.getElementById('no-revenue-message');
+
+            // --- Set Date Picker Limits ---
+            // 1. Get today's date in YYYY-MM-DD format, which is required for the input's max attribute.
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+            const day = String(today.getDate()).padStart(2, '0');
+            const todayString = `${year}-${month}-${day}`;
+
+            // 2. Set the 'max' attribute to prevent users from picking future dates from the calendar UI.
+            startDateInput.max = todayString;
+            endDateInput.max = todayString;
+
+            // 3. Set a default value for the end date to be today.
+            endDateInput.value = todayString;
+
+            // --- Add Event Listener to the Button ---
+            applyBtn.addEventListener('click', function() {
+                // Get the selected dates as Date objects for comparison
+                // Adding 'T00:00:00' ensures the date is interpreted in the local timezone, not UTC.
+                const selectedEndDate = new Date(endDateInput.value + 'T00:00:00');
+                
+                // We only need to check the end date. If it's in the future, the whole range is invalid for revenue.
+                if (selectedEndDate > today) {
+                    // If a future date is selected, hide data and show the message
+                    dataContainer.style.display = 'none';
+                    noRevenueMessage.style.display = 'block';
+                } else {
+                    // If the date is valid (today or past), show data and hide the message
+                    dataContainer.style.display = 'block';
+                    noRevenueMessage.style.display = 'none';
+                    
+                    // In a real application, this is where you would make a call
+                    // to your backend to fetch the data for the selected date range.
+                    console.log(`Fetching data from ${startDateInput.value} to ${endDateInput.value}...`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

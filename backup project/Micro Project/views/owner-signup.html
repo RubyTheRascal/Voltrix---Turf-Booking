@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml">
+    <title>Voltrix - Create Account</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #166534;
+            background-image: linear-gradient(30deg, #328a54, #1b4c2d, #09180f);
+        }
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .eye-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9ca3af; /* gray-400 */
+        }
+    </style>
+</head>
+<body>
+    <div class="flex items-center justify-center h-screen p-4">
+        <div class="flex w-full max-w-4xl bg-white rounded-xl shadow-2xl overflow-hidden my-8">
+            <div class="hidden md:flex w-1/2 flex-col items-center justify-center p-12 text-center bg-gray-50">
+                 <img src="/images/Voltrix logo black.png" alt="Voltrix Logo" class="w-64 h-64 object-contain drop-shadow-lg">
+                <div class="mt-4">
+                    <h2 class="text-xl font-bold text-gray-800">VolTrix Turf Booking</h2>
+                </div>
+            </div>
+
+            <div class="w-full md:w-1/2 p-8 md:py-10 md:px-12">
+                <h2 class="text-2xl font-bold text-gray-800">CREATE OWNER ACCOUNT</h2>
+                <p class="text-gray-600 mt-2">Kindly enter your details to create an Owner account</p>
+                
+                <form id="signup-form" class="mt-8 space-y-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Create Password</label>
+                        <div class="password-wrapper mt-1">
+                            <input type="password" id="password" placeholder="Create a password" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                            <button type="button" class="eye-btn toggle-password"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="confirm-password" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                        <div class="password-wrapper mt-1">
+                            <input type="password" id="confirm-password" placeholder="Confirm your password" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                            <button type="button" class="eye-btn toggle-password"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center pt-2">
+                        <input type="checkbox" id="terms" class="h-4 w-4 text-green-600 border-gray-300 rounded focus:ring-green-500" required>
+                        <label for="terms" class="ml-2 block text-sm text-gray-900">I agree to Terms & Conditions</label>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 px-4 mt-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition duration-300">Create</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const togglePasswordBtns = document.querySelectorAll('.toggle-password');
+
+        togglePasswordBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const passwordField = btn.closest('.password-wrapper').querySelector('input');
+                const icon = btn.querySelector('i');
+                if (passwordField.type === 'password') {
+                    passwordField.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordField.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+
+        // Redirect on form submission
+        const signupForm = document.getElementById('signup-form');
+        signupForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Prevent the default form submission behavior
+            window.location.href = 'new-owner-turfdetail - Copy.html'; // Redirect to the specified page
+        });
+    });
+    </script>
+</body>
+</html>

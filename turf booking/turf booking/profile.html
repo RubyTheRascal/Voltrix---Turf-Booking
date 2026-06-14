@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="user.jpg" alt="User Photo">
+    <h2 id="sidebar-name">abc</h2>
+    <p id="sidebar-phone">9876543210</p>
+    <p id="sidebar-email">abc@gmail.com</p>
+    <a href="Profile.html" class="active"> My Profile</a>
+    <a href="bookings.html">Bookings</a>
+    <a href="payments.html">Payments</a>
+    <a href="settings.html">Settings</a>
+    <a href="#">Logout</a>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <h2>User Information</h2>
+    <div class="profile-card" id="profile-info">
+      <img src="user.jpg" alt="Profile Picture">
+      <p><b>Name:</b> <span id="user-name">abc</span></p>
+      <p><b>Phone:</b> <span id="user-phone">9876543210</span></p>
+      <p><b>Email:</b> <span id="user-email">abc@gmail.com</span></p>
+      <button class="btn" onclick="enableEdit()">Edit Profile</button>
+    </div>
+
+    <!-- Edit Form (hidden by default) -->
+    <div class="profile-card" id="edit-form" style="display:none;">
+      <label>Name: <input type="text" id="edit-name"></label><br><br>
+      <label>Phone: <input type="text" id="edit-phone"></label><br><br>
+      <label>Email: <input type="text" id="edit-email"></label><br><br>
+      <button class="btn" onclick="saveProfile()">Save</button>
+      <button class="btn" style="background:#e74c3c;" onclick="cancelEdit()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function enableEdit() {
+    // Show edit form, hide info
+    document.getElementById("profile-info").style.display = "none";
+    document.getElementById("edit-form").style.display = "block";
+
+    // Pre-fill inputs with current values
+    document.getElementById("edit-name").value = document.getElementById("user-name").innerText;
+    document.getElementById("edit-phone").value = document.getElementById("user-phone").innerText;
+    document.getElementById("edit-email").value = document.getElementById("user-email").innerText;
+  }
+
+  function saveProfile() {
+    // Get values
+    const name = document.getElementById("edit-name").value;
+    const phone = document.getElementById("edit-phone").value;
+    const email = document.getElementById("edit-email").value;
+
+    // Update profile info
+    document.getElementById("user-name").innerText = name;
+    document.getElementById("user-phone").innerText = phone;
+    document.getElementById("user-email").innerText = email;
+
+    // Also update sidebar
+    document.getElementById("sidebar-name").innerText = name;
+    document.getElementById("sidebar-phone").innerText = phone;
+    document.getElementById("sidebar-email").innerText = email;
+
+    // Hide form, show info again
+    document.getElementById("edit-form").style.display = "none";
+    document.getElementById("profile-info").style.display = "block";
+  }
+
+  function cancelEdit() {
+    document.getElementById("edit-form").style.display = "none";
+    document.getElementById("profile-info").style.display = "block";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml">
+  <title>Voltrix - Login</title>
+  <link rel="stylesheet" href="/styles/login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    /* Styles for New Features */
+    .options { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    .options label { display: flex; align-items: center; gap: 5px; }
+    .password-wrapper { position: relative; width: 100%; }
+    .password-wrapper input { padding-right: 40px; }
+    .eye-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #888; }
+  </style>
+
+</head>
+<body>
+  <div class="container">
+    <!-- Left side -->
+    <div class="left">
+      <img class="voltrix" src="/images/Voltrix logo black.png" alt="Voltrix Logo">
+      <div class="left-text">Voltrix Turf Booking</div>
+    </div>
+
+    <!-- Right side form -->
+    <div class="right">
+      <h2>WELCOME</h2>
+      <p>Kindly enter your details to proceed</p>
+      
+      <form>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" placeholder="Enter your password">
+                <button type="button" id="toggle-password" class="eye-btn"><i class="fas fa-eye"></i></button>
+            </div>
+        </div>
+        <div class="options">
+          <label><input type="checkbox" id="remember-me"> Remember me</label>
+          <a href="forgotpass.html">Forgot password?</a>
+        </div>
+        <button type="button" class="btn btn-primary" id="signin-btn">Sign in</button>
+        <button type="button" class="btn btn-google" id="google-signin-btn">
+          <img src="/images/google.svg" alt="Google">
+          Sign in with Google
+        </button>
+      </form>
+      <div class="signup">
+        Don’t have an account? <a href="/views/createaccount.html">Sign up for free</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 
+    ================================================================
+    FIREBASE INTEGRATION CODE (Commented Out)
+    To activate Firebase:
+    1. Comment out the "SIMULATION SCRIPT" below.
+    2. Uncomment this entire "<script type="module">" block.
+    3. Make sure your firebaseConfig details are correct.
+    ================================================================
+  -->
+  <!--
+  <script type="module">
+    // --- 1. Import the necessary Firebase functions ---
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // --- 2. Your web app's Firebase configuration ---
+    const firebaseConfig = {
+      apiKey: "AIzaSyC_HDPo8WPqMgSEopNTTTvOMEpv7onIrNI",
+      authDomain: "voltrixturfbooking.firebaseapp.com",
+      projectId: "voltrixturfbooking",
+      storageBucket: "voltrixturfbooking.appspot.com",
+      messagingSenderId: "299491612506",
+      appId: "1:299491612506:web:07b8ce2452919da06d4563"
+    };
+
+    // --- 3. Initialize Firebase and Authentication ---
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleSignInButton = document.getElementById('google-signin-btn');
+
+    // --- Live Google Sign-In functionality ---
+    googleSignInButton.addEventListener('click', () => {
+        const provider = new GoogleAuthProvider();
+        signInWithPopup(auth, provider)
+            .then((result) => {
+                const user = result.user;
+                alert('Successfully signed in with Google as: ' + user.displayName);
+                
+                // This logic would also need to check for a redirect URL
+                const redirectUrl = localStorage.getItem('loginRedirect');
+                if (redirectUrl) {
+                    localStorage.removeItem('loginRedirect');
+                    window.location.href = redirectUrl;
+                } else {
+                    window.location.href = '/views/booking.html'; // Default for Google users
+                }
+            }).catch((error) => {
+                const errorMessage = error.message;
+                console.error("Google Sign-in Error:", errorMessage);
+                alert('Google Sign-in failed: ' + errorMessage);
+            });
+    });
+  </script>
+  -->
+
+  <!-- ================================================================ -->
+  <!-- SIMULATION SCRIPT (Currently Active)                             -->
+  <!-- ================================================================ -->
+  <script>
+    // --- Get references to all necessary elements ---
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const rememberMeCheckbox = document.getElementById('remember-me');
+    const signInButton = document.getElementById('signin-btn');
+    const togglePasswordBtn = document.getElementById('toggle-password');
+    const googleSignInButton = document.getElementById('google-signin-btn');
+    const savedEmailKey = 'rememberedVoltrixEmail';
+
+    // --- Hardcoded user data for simulation ---
+    const users = {
+      admin: { email: 'admin@voltrix.com', pass: 'admin123', page: '/views/admindashboard.html' },
+      owner: { email: 'owner@voltrix.com', pass: 'owner123', page: '/views/owner-dashboard.html' },
+      // THE CHANGE IS HERE: User now redirects to index.html
+      user: { email: 'user@voltrix.com', pass: 'user123', page: '/views/index.html' } 
+    };
+
+    // --- "Remember Me" functionality ---
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedEmail = localStorage.getItem(savedEmailKey);
+      if (savedEmail) {
+        emailInput.value = savedEmail;
+        rememberMeCheckbox.checked = true;
+      }
+    });
+    
+    // --- Sign-In Logic with Smart Redirect ---
+    signInButton.addEventListener('click', () => {
+      const email = emailInput.value;
+      const password = passwordInput.value;
+      let loggedIn = false;
+
+      for (const role in users) {
+        if (users[role].email === email && users[role].pass === password) {
+          if (rememberMeCheckbox.checked) {
+            localStorage.setItem(savedEmailKey, email);
+          } else {
+            localStorage.removeItem(savedEmailKey);
+          }
+          
+          localStorage.setItem('voltrixUserRole', role);
+          const redirectUrl = localStorage.getItem('loginRedirect');
+          let destinationPage;
+          if (redirectUrl) {
+            destinationPage = redirectUrl;
+            localStorage.removeItem('loginRedirect');
+          } else {
+            destinationPage = users[role].page;
+          }
+          alert(`Login successful! Redirecting...`);
+          window.location.href = destinationPage;
+          
+          loggedIn = true;
+          break;
+        }
+      }
+
+      if (!loggedIn) {
+        alert('Invalid email or password. Please try again.');
+      }
+    });
+
+    // --- Password Visibility Toggle functionality ---
+    togglePasswordBtn.addEventListener('click', () => {
+        const icon = togglePasswordBtn.querySelector('i');
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    });
+  </script>
+</body>
+</html>
+

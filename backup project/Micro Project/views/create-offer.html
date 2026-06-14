@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml" />
+    <title>Create New Offer - Admin Panel</title>
+    <link rel="stylesheet" href="/styles/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <main class="container">
+        <header class="profile-header">
+             <a href="offers.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to All Offers</a>
+            <h1>Create New Offer</h1>
+        </header>
+        
+        <div class="card form-container">
+            <form action="#">
+                <fieldset>
+                    <legend>Discount Details</legend>
+                    <div class="form-group">
+                        <label for="coupon-code">Coupon Code</label>
+                        <div class="input-group">
+                            <input type="text" id="coupon-code" name="coupon-code" placeholder="e.g., WEEKDAY20">
+                            <button type="button" class="btn btn-secondary">Generate</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Discount Type</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="discount-type" value="percentage" checked> Percentage (%)</label>
+                            <label><input type="radio" name="discount-type" value="fixed"> Fixed Amount (₹)</label>
+                        </div>
+                    </div>
+                     <div class="form-group">
+                        <label for="discount-value">Value</label>
+                        <input type="number" id="discount-value" name="discount-value" placeholder="e.g., 15 or 100">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Conditions & Rules</legend>
+                    <div class="form-group">
+                        <label for="min-amount">Minimum Booking Amount (₹)</label>
+                        <input type="number" id="min-amount" name="min-amount" placeholder="e.g., 1000 (optional)">
+                    </div>
+                    <div class="form-group">
+                        <label for="start-date">Validity Period</label>
+                        <div style="display: flex; gap: 15px;">
+                           <input type="date" id="start-date" name="start-date" title="Start Date">
+                           <input type="date" id="end-date" name="end-date" title="End Date">
+                        </div>
+                    </div>
+                     <div class="form-group">
+                        <label for="total-usage">Total Usage Limit</label>
+                        <input type="number" id="total-usage" name="total-usage" placeholder="e.g., 100 (Leave blank for unlimited)">
+                    </div>
+                     <div class="form-group">
+                        <label for="user-usage">Limit Per Customer</label>
+                        <input type="number" id="user-usage" name="user-usage" value="1">
+                    </div>
+                </fieldset>
+                
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Offer</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

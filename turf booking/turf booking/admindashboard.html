@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf Booking - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .stat-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800 bg-gray-100">
+
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="hidden md:flex flex-col w-64 bg-white shadow-lg">
+            <div class="flex items-center justify-center h-20 shadow-md">
+                <h1 class="text-2xl font-bold text-green-600">TurfAdmin</h1>
+            </div>
+            <ul class="flex flex-col py-4">
+                <li>
+                    <a href="admin_dashboard.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800 bg-gray-100 border-l-4 border-green-500">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-tachometer-alt"></i></span>
+                        <span class="text-sm font-medium">Dashboard</span>
+                    </a>
+                </li>
+                 <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-calendar-alt"></i></span>
+                        <span class="text-sm font-medium">Bookings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="revenue_reports.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-chart-pie"></i></span>
+                        <span class="text-sm font-medium">Revenue Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="turf_management.html" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-futbol"></i></span>
+                        <span class="text-sm font-medium">Turfs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-users"></i></span>
+                        <span class="text-sm font-medium">Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-cogs"></i></span>
+                        <span class="text-sm font-medium">Settings</span>
+                    </a>
+                </li>
+                 <li>
+                    <a href="#" class="flex flex-row items-center h-12 transform hover:translate-x-2 transition-transform ease-in duration-200 text-gray-500 hover:text-gray-800">
+                        <span class="inline-flex items-center justify-center h-12 w-12 text-lg text-gray-400"><i class="fas fa-sign-out-alt"></i></span>
+                        <span class="text-sm font-medium">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main content -->
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <div class="flex items-center justify-between h-20 bg-white shadow-md px-6 sticky top-0 z-10">
+                <div>
+                    <h1 class="text-2xl font-bold">Dashboard</h1>
+                    <p id="currentDate" class="text-sm text-gray-500"></p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 rounded-full hover:bg-gray-100">
+                        <i class="fas fa-bell text-gray-600"></i>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=A" alt="Admin" class="w-10 h-10 rounded-full">
+                        <div>
+                            <p class="font-semibold">Admin User</p>
+                            <p class="text-xs text-gray-500">Super Admin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <!-- Key Statistics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card bg-white p-6 rounded-xl shadow-md flex items-center space-x-4">
+                        <div class="bg-blue-100 p-3 rounded-full">
+                            <i class="fas fa-calendar-check fa-2x text-blue-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">Today's Bookings</p>
+                            <p class="text-2xl font-bold">18</p>
+                        </div>
+                    </div>
+                    <div class="stat-card bg-white p-6 rounded-xl shadow-md flex items-center space-x-4">
+                        <div class="bg-green-100 p-3 rounded-full">
+                           <i class="fas fa-rupee-sign fa-2x text-green-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">Weekly Revenue</p>
+                            <p class="text-2xl font-bold">₹45,231</p>
+                        </div>
+                    </div>
+                     <div class="stat-card bg-white p-6 rounded-xl shadow-md flex items-center space-x-4">
+                        <div class="bg-yellow-100 p-3 rounded-full">
+                            <i class="fas fa-chart-line fa-2x text-yellow-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">Monthly Revenue</p>
+                            <p class="text-2xl font-bold">₹1,89,750</p>
+                        </div>
+                    </div>
+                    <div class="stat-card bg-white p-6 rounded-xl shadow-md flex items-center space-x-4">
+                        <div class="bg-purple-100 p-3 rounded-full">
+                            <i class="fas fa-user-plus fa-2x text-purple-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">New Users (Week)</p>
+                            <p class="text-2xl font-bold">32</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Today's Booking Schedule Table -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-md">
+                        <h2 class="text-xl font-bold mb-4">Today's Booking Schedule</h2>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-500">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Time</th>
+                                        <th scope="col" class="px-6 py-3">Turf</th>
+                                        <th scope="col" class="px-6 py-3">Customer</th>
+                                        <th scope="col" class="px-6 py-3">Status</th>
+                                        <th scope="col" class="px-6 py-3">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-white border-b" data-id="#101" data-time="07:00 AM - 08:00 AM" data-turf="Beta Turf 7s" data-customer="S. Singh" data-status="Confirmed" data-contact="9988776655" data-amount="₹1200 / ₹1200">
+                                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">07:00 AM - 08:00 AM</th>
+                                        <td class="px-6 py-4">Beta Turf 7s</td>
+                                        <td class="px-6 py-4">S. Singh</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full">Confirmed</span>
+                                        </td>
+                                        <td class="px-6 py-4"><a href="#" class="view-details-btn font-medium text-blue-600 hover:underline">View Details</a></td>
+                                    </tr>
+                                    <tr class="bg-white border-b" data-id="#102" data-time="08:00 AM - 10:00 AM" data-turf="Alpha Turf 5s" data-customer="R. Kumar" data-status="Confirmed" data-contact="9876543210" data-amount="₹2000 / ₹2000">
+                                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">08:00 AM - 10:00 AM</th>
+                                        <td class="px-6 py-4">Alpha Turf 5s</td>
+                                        <td class="px-6 py-4">R. Kumar</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full">Confirmed</span>
+                                        </td>
+                                        <td class="px-6 py-4"><a href="#" class="view-details-btn font-medium text-blue-600 hover:underline">View Details</a></td>
+                                    </tr>
+                                    <tr class="bg-white border-b" data-id="#104" data-time="10:00 AM - 12:00 PM" data-turf="Beta Turf 7s" data-customer="Anjali P." data-status="Pending" data-contact="8877665544" data-amount="₹1200 / ₹2400">
+                                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">10:00 AM - 12:00 PM</th>
+                                        <td class="px-6 py-4">Beta Turf 7s</td>
+                                        <td class="px-6 py-4">Anjali P.</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2 py-1 font-semibold leading-tight text-yellow-700 bg-yellow-100 rounded-full">Pending</span>
+                                        </td>
+                                        <td class="px-6 py-4"><a href="#" class="view-details-btn font-medium text-blue-600 hover:underline">View Details</a></td>
+                                    </tr>
+                                    <tr class="bg-white border-b" data-id="#102" data-time="02:00 PM - 03:00 PM" data-turf="Alpha Turf 5s" data-customer="Corporate Corp" data-status="Confirmed" data-contact="jane.d@corp.com" data-amount="₹1500 / ₹1500">
+                                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">02:00 PM - 03:00 PM</th>
+                                        <td class="px-6 py-4">Alpha Turf 5s</td>
+                                        <td class="px-6 py-4">Corporate Corp</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full">Confirmed</span>
+                                        </td>
+                                        <td class="px-6 py-4"><a href="#" class="view-details-btn font-medium text-blue-600 hover:underline">View Details</a></td>
+                                    </tr>
+                                    <tr class="bg-white" data-id="N/A" data-time="08:00 PM - 11:00 PM" data-turf="Alpha Turf 5s" data-customer="--" data-status="Blocked" data-contact="Internal" data-amount="--">
+                                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">08:00 PM - 11:00 PM</th>
+                                        <td class="px-6 py-4">Alpha Turf 5s</td>
+                                        <td class="px-6 py-4">--</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2 py-1 font-semibold leading-tight text-gray-700 bg-gray-100 rounded-full">Blocked</span>
+                                        </td>
+                                        <td class="px-6 py-4"><a href="#" class="view-details-btn font-medium text-blue-600 hover:underline">View Details</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Side Column -->
+                    <div class="space-y-8">
+                        <!-- Quick Actions -->
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                           <h2 class="text-xl font-bold mb-4">Quick Actions</h2>
+                            <div class="space-y-3">
+                                <button id="sendBroadcastBtn" class="w-full flex items-center justify-center bg-teal-500 text-white font-semibold py-3 px-4 rounded-lg hover:bg-teal-600 transition duration-200">
+                                    <i class="fas fa-bullhorn mr-2"></i> Send Broadcast Message
+                                </button>
+                                <button id="setOfferBtn" class="w-full flex items-center justify-center bg-indigo-500 text-white font-semibold py-3 px-4 rounded-lg hover:bg-indigo-600 transition duration-200">
+                                    <i class="fas fa-tags mr-2"></i> Manage Offers
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                           <h2 class="text-xl font-bold mb-4">Recent Activity</h2>
+                            <ul class="space-y-4 max-h-80 overflow-y-auto">
+                                 <li class="flex items-start space-x-3">
+                                    <div class="w-10 h-10 bg-green-100 text-green-500 flex items-center justify-center rounded-full flex-shrink-0">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm">New booking <span class="font-semibold text-green-600">#105</span> for Beta Turf 7s.</p>
+                                        <p class="text-xs text-gray-500">2 minutes ago</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <div class="w-10 h-10 bg-purple-100 text-purple-500 flex items-center justify-center rounded-full flex-shrink-0">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm">A new user <span class="font-semibold">Rohan Sharma</span> just registered.</p>
+                                        <p class="text-xs text-gray-500">15 minutes ago</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <div class="w-10 h-10 bg-red-100 text-red-500 flex items-center justify-center rounded-full flex-shrink-0">
+                                        <i class="fas fa-times"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm">Booking <span class="font-semibold">#98</span> was cancelled by user.</p>
+                                        <p class="text-xs text-gray-500">1 hour ago</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Booking Details Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Booking Details</h2>
+                <button class="close-modal-btn text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <div class="space-y-4 text-gray-700">
+                <div class="flex justify-between items-center border-b pb-2"><span class="font-semibold">Booking ID:</span><span id="modal-id" class="font-mono bg-gray-100 px-2 py-1 rounded"></span></div>
+                <div class="flex justify-between items-center border-b pb-2"><span class="font-semibold">Customer:</span><span id="modal-customer" class="font-medium text-right"></span></div>
+                <div class="flex justify-between items-center border-b pb-2"><span class="font-semibold">Contact:</span><span id="modal-contact" class="text-right"></span></div>
+                <div class="flex justify-between items-center border-b pb-2"><span class="font-semibold">Turf:</span><span id="modal-turf" class="text-right"></span></div>
+                <div class="flex justify-between items-center border-b pb-2"><span class="font-semibold">Time:</span><span id="modal-time" class="text-right"></span></div>
+                <div class="flex justify-between items-center border-b pb-2"><span class="font-semibold">Amount Paid:</span><span id="modal-amount" class="text-right"></span></div>
+                <div class="flex justify-between items-center"><span class="font-semibold">Status:</span><span id="modal-status-container"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send Broadcast Modal -->
+    <div id="broadcastModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-lg mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Send Broadcast Message</h2>
+                <button class="close-modal-btn text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form class="space-y-4">
+                <div>
+                    <label for="broadcastAudience" class="block text-sm font-medium text-gray-700">Audience</label>
+                    <select id="broadcastAudience" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-teal-500 focus:border-teal-500">
+                        <option>All Registered Users</option>
+                        <option>Users with Upcoming Bookings</option>
+                        <option>Users who booked in last 30 days</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="broadcastTurf" class="block text-sm font-medium text-gray-700">Target Turf (Optional)</label>
+                    <select id="broadcastTurf" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-teal-500 focus:border-teal-500">
+                        <option>All Turfs</option>
+                        <option>Alpha Turf 5s</option>
+                        <option>Beta Turf 7s</option>
+                        <option>Gamma Box Cricket</option>
+                        <option>Delta Turf 11s</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="broadcastMessage" class="block text-sm font-medium text-gray-700">Message</label>
+                    <textarea id="broadcastMessage" rows="5" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-teal-500 focus:border-teal-500" placeholder="E.g., 50% off on all morning slots this Friday! Book now."></textarea>
+                    <p id="charCounter" class="text-xs text-gray-500 mt-1 text-right">0 / 160 characters</p>
+                </div>
+                <div class="mt-8 flex justify-end space-x-3">
+                    <button type="button" class="close-modal-btn px-4 py-2 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200 transition duration-200">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-teal-500 text-white font-semibold rounded-lg hover:bg-teal-600 transition duration-200">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Offer Management Modal -->
+    <div id="offerModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-0 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center p-6 border-b">
+                <h2 class="text-2xl font-bold text-gray-800">Manage Offers</h2>
+                <button class="close-modal-btn text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <div class="border-b border-gray-200">
+                <nav class="-mb-px flex space-x-6 px-6" aria-label="Tabs">
+                    <button id="activeOffersTab" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-indigo-600 border-indigo-500">Active Offers</button>
+                    <button id="createOfferTab" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300 border-transparent">Create New Offer</button>
+                </nav>
+            </div>
+            <div class="p-8">
+                <div id="activeOffersView">
+                    <ul class="space-y-4 max-h-96 overflow-y-auto pr-2">
+                        <li class="p-4 bg-gray-50 rounded-lg border flex items-center justify-between" data-name="Weekend Bonanza" data-type="Percentage (%)" data-value="15" data-turf="All Turfs" data-start="2025-09-22" data-end="2025-10-31">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Weekend Bonanza</h3>
+                                <p class="text-sm text-gray-600"><span class="font-medium text-green-600">15% Off</span> on All Turfs</p>
+                                <p class="text-xs text-gray-500 mt-1">Valid until: Oct 31, 2025</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="edit-offer-btn p-2 text-sm text-blue-600 hover:bg-blue-100 rounded-md"><i class="fas fa-edit mr-1"></i> Edit</button>
+                                <button class="delete-offer-btn p-2 text-sm text-red-600 hover:bg-red-100 rounded-md"><i class="fas fa-trash-alt mr-1"></i> Delete</button>
+                            </div>
+                        </li>
+                        <li class="p-4 bg-gray-50 rounded-lg border flex items-center justify-between" data-name="Morning Bird Special" data-type="Fixed Amount (₹)" data-value="200" data-turf="Beta Turf 7s" data-start="2025-09-20" data-end="2025-09-30">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Morning Bird Special</h3>
+                                <p class="text-sm text-gray-600"><span class="font-medium text-green-600">₹200 Off</span> on Beta Turf 7s</p>
+                                <p class="text-xs text-gray-500 mt-1">Valid until: Sep 30, 2025</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="edit-offer-btn p-2 text-sm text-blue-600 hover:bg-blue-100 rounded-md"><i class="fas fa-edit mr-1"></i> Edit</button>
+                                <button class="delete-offer-btn p-2 text-sm text-red-600 hover:bg-red-100 rounded-md"><i class="fas fa-trash-alt mr-1"></i> Delete</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div id="createOfferView" class="hidden">
+                    <form class="space-y-4" id="offerForm">
+                        <div>
+                            <label for="offerName" class="block text-sm font-medium text-gray-700">Offer Name</label>
+                            <input type="text" id="offerName" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., Monsoon Madness 50% Off" required>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="discountType" class="block text-sm font-medium text-gray-700">Discount Type</label>
+                                <select id="discountType" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option>Percentage (%)</option>
+                                    <option>Fixed Amount (₹)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="discountValue" class="block text-sm font-medium text-gray-700">Value</label>
+                                <input type="number" id="discountValue" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., 50 or 500" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="offerTurf" class="block text-sm font-medium text-gray-700">Applicable Turfs</label>
+                            <select id="offerTurf" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                                <option>All Turfs</option>
+                                <option>Alpha Turf 5s</option>
+                                <option>Beta Turf 7s</option>
+                                <option>Gamma Box Cricket</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                 <label for="startDate" class="block text-sm font-medium text-gray-700">Start Date</label>
+                                 <input type="date" id="startDate" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                            </div>
+                            <div>
+                                 <label for="endDate" class="block text-sm font-medium text-gray-700">End Date</label>
+                                 <input type="date" id="endDate" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex justify-end space-x-3">
+                            <button type="submit" id="saveOfferBtn" class="w-full px-4 py-3 bg-indigo-500 text-white font-semibold rounded-lg hover:bg-indigo-600 transition duration-200">Save Offer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ===================================================
+            // 1. SETUP: Date and Charts
+            // ===================================================
+            const dateElement = document.getElementById('currentDate');
+            const today = new Date();
+            dateElement.textContent = today.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            // Chart.js implementation has been removed from this file as per the new layout.
+            
+            // ===================================================
+            // 2. MODAL HANDLING
+            // ===================================================
+            const modals = {
+                booking: document.getElementById('bookingModal'),
+                broadcast: document.getElementById('broadcastModal'),
+                offer: document.getElementById('offerModal')
+            };
+
+            const openModal = (modalName) => modals[modalName]?.classList.remove('hidden');
+            const closeModal = (modalName) => modals[modalName]?.classList.add('hidden');
+
+            document.getElementById('sendBroadcastBtn').addEventListener('click', () => openModal('broadcast'));
+            document.getElementById('setOfferBtn').addEventListener('click', () => openModal('offer'));
+
+            document.querySelectorAll('.close-modal-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const modal = btn.closest('.fixed');
+                    modal.classList.add('hidden');
+                });
+            });
+
+            Object.values(modals).forEach(modal => {
+                modal.addEventListener('click', e => {
+                    if (e.target === modal) {
+                        modal.classList.add('hidden');
+                    }
+                });
+            });
+
+            // ===================================================
+            // 3. BOOKING DETAILS LOGIC
+            // ===================================================
+            document.querySelectorAll('.view-details-btn').forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const row = link.closest('tr');
+                    const data = row.dataset;
+                    
+                    document.getElementById('modal-id').textContent = data.id;
+                    document.getElementById('modal-customer').textContent = data.customer;
+                    document.getElementById('modal-contact').textContent = data.contact;
+                    document.getElementById('modal-turf').textContent = data.turf;
+                    document.getElementById('modal-time').textContent = data.time;
+                    document.getElementById('modal-amount').textContent = data.amount;
+
+                    const statusContainer = document.getElementById('modal-status-container');
+                    const statusSpan = document.createElement('span');
+                    statusSpan.textContent = data.status;
+                    statusSpan.className = 'px-2 py-1 font-semibold leading-tight rounded-full text-xs';
+                    const statusClasses = {
+                        'Confirmed': ['text-green-700', 'bg-green-100'],
+                        'Pending': ['text-yellow-700', 'bg-yellow-100'],
+                        'Blocked': ['text-gray-700', 'bg-gray-100']
+                    };
+                    statusSpan.classList.add(...(statusClasses[data.status] || statusClasses['Blocked']));
+                    statusContainer.innerHTML = '';
+                    statusContainer.appendChild(statusSpan);
+
+                    openModal('booking');
+                });
+            });
+
+            // ===================================================
+            // 4. OFFER MODAL LOGIC
+            // ===================================================
+            const activeOffersTab = document.getElementById('activeOffersTab');
+            const createOfferTab = document.getElementById('createOfferTab');
+            const activeOffersView = document.getElementById('activeOffersView');
+            const createOfferView = document.getElementById('createOfferView');
+            const offerForm = document.getElementById('offerForm');
+            const saveOfferBtn = document.getElementById('saveOfferBtn');
+            
+            const formInputs = {
+                name: document.getElementById('offerName'),
+                type: document.getElementById('discountType'),
+                value: document.getElementById('discountValue'),
+                turf: document.getElementById('offerTurf'),
+                start: document.getElementById('startDate'),
+                end: document.getElementById('endDate')
+            };
+
+            const switchOfferTab = (isCreate) => {
+                activeOffersView.classList.toggle('hidden', isCreate);
+                createOfferView.classList.toggle('hidden', !isCreate);
+                activeOffersTab.classList.toggle('border-indigo-500', !isCreate);
+                createOfferTab.classList.toggle('border-indigo-500', isCreate);
+            };
+
+            activeOffersTab.addEventListener('click', () => switchOfferTab(false));
+            createOfferTab.addEventListener('click', () => {
+                offerForm.reset();
+                saveOfferBtn.textContent = 'Save Offer';
+                setStartDateConstraints();
+                switchOfferTab(true);
+            });
+
+            function setStartDateConstraints() {
+                const todayStr = new Date().toISOString().split('T')[0];
+                formInputs.start.min = todayStr;
+                formInputs.end.min = todayStr;
+            }
+
+            formInputs.start.addEventListener('change', () => {
+                formInputs.end.min = formInputs.start.value;
+            });
+
+            activeOffersView.addEventListener('click', (e) => {
+                const offerItem = e.target.closest('li');
+                if (!offerItem) return;
+
+                if (e.target.closest('.delete-offer-btn')) {
+                    offerItem.remove();
+                } else if (e.target.closest('.edit-offer-btn')) {
+                    const data = offerItem.dataset;
+                    Object.keys(formInputs).forEach(key => formInputs[key].value = data[key]);
+                    formInputs.end.min = data.start;
+                    saveOfferBtn.textContent = 'Update Offer';
+                    switchOfferTab(true);
+                }
+            });
+
+            setStartDateConstraints();
+
+            // ===================================================
+            // 5. BONUS: Character Counter
+            // ===================================================
+            const broadcastMessage = document.getElementById('broadcastMessage');
+            const charCounter = document.getElementById('charCounter');
+            broadcastMessage.addEventListener('input', () => {
+                const count = broadcastMessage.value.length;
+                charCounter.textContent = `${count} / 160 characters`;
+                charCounter.classList.toggle('text-red-500', count > 160);
+            });
+        });
+    </script>
+
+</body>
+</html>
+

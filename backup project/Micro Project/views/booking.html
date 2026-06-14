@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles/booking.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/Voltrix logo-Photoroom.png" type="image/svg+xml">
+    <title>Voltrix-Book your Venue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
+    <style>
+        .hidden {
+            display: none;
+        }
+        .turf-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 1rem;
+        }
+        .turf-set {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand-container">
+            <img src="/images/Voltrix logo-Photoroom.png" alt="Company Logo" width="60" height="50">
+            <div class="logo">VolTrix</div>
+        </div>
+        <nav><div class="navbar">
+            <a href="about.html">About</a>
+            <a href="login.html">Logout</a>
+            <a href="profile.html">My Account</a>
+        </div></nav>
+    </header>
+    <p class="main-head">Discover and Book nearby venues</p>
+    <div class="search-boxes">
+        <input id="game-search" class="game" type="text" placeholder="Search by games (e.g., football)">
+        <input id="venue-search" class="venue" type="text" placeholder="Search by venue or location">
+    </div>
+
+    <div id="turf-listings" class="turf-container">
+    </div>
+    
+    <hr>
+    <br><br><br>
+    <p class="copyright">©2025 VolTrix Pvt. Ltd</p>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const listingsContainer = document.getElementById('turf-listings');
+            const turfs = JSON.parse(localStorage.getItem('turfs')) || [];
+
+            function mapTurfTypeToGames(type) {
+                const typeLower = type.toLowerCase();
+                if (typeLower.includes('football')) return 'football';
+                if (typeLower.includes('cricket')) return 'cricket';
+                if (typeLower.includes('badminton')) return 'badminton';
+                if (typeLower.includes('tennis')) return 'tennis';
+                if (typeLower.includes('basketball')) return 'basketball';
+                return 'general';
+            }
+
+            function createGameIcons(type) {
+                const typeLower = type.toLowerCase();
+                let iconsHtml = '';
+                if (typeLower.includes('football')) iconsHtml += `<img src="/images/famicons_football.png" class="f1">`;
+                if (typeLower.includes('cricket')) iconsHtml += `<img src="/images/mdi_cricket.png" class="f3">`;
+                if (typeLower.includes('badminton')) iconsHtml += `<img src="/images/mdi_badminton.png" class="f4">`;
+                if (typeLower.includes('tennis')) iconsHtml += `<img src="/images/mdi_tennis.png" class="f2">`;
+                if (typeLower.includes('basketball')) iconsHtml += `<img src="/images/iconoir_basketball.png" class="f2">`;
+                return iconsHtml;
+            }
+
+            if (turfs.length === 0) {
+                listingsContainer.innerHTML = '<p class="text-center">No turfs are available at the moment. Please check back later.</p>';
+            } else {
+                let currentSet = document.createElement('div');
+                currentSet.className = 'turf-set';
+                let itemsInSet = 0;
+                const activeTurfs = turfs.filter(turf => turf.status === 'Active');
+
+                activeTurfs.forEach(turf => {
+                    const gamesData = mapTurfTypeToGames(turf.type);
+                    const gameIcons = createGameIcons(turf.type);
+                    const imageUrl = (turf.photos && turf.photos.length > 0) ? turf.photos[0] : '/images/Turf life 🎾.jpeg';
+                    const turfCardHtml = `
+                        <div class="first-div turf-card" data-games="${gamesData}" data-name="${turf.name.toLowerCase()}" data-location="${turf.location.toLowerCase()}">
+                            <img class="first-turf" src="${imageUrl}">
+                            <div class="first-details">
+                                <p class="firstturf-name turf-name">${turf.name}</p>
+                                <p class="firstturf-location turf-location">${turf.location}</p>
+                                <div class="games">${gameIcons}</div>
+                                <button class="booknow"><a href="turf-booking-details.html?turfId=${turf.id}">Book Now</a></button>
+                            </div>
+                        </div>`;
+                    
+                    currentSet.insertAdjacentHTML('beforeend', turfCardHtml);
+                    itemsInSet++;
+                    
+                    if (itemsInSet === 2) {
+                        listingsContainer.appendChild(currentSet);
+                        listingsContainer.appendChild(document.createElement('hr'));
+                        currentSet = document.createElement('div');
+                        currentSet.className = 'turf-set';
+                        itemsInSet = 0;
+                    }
+                });
+                
+                if (itemsInSet > 0) {
+                   listingsContainer.appendChild(currentSet);
+                }
+            }
+
+            const gameSearchInput = document.getElementById('game-search');
+            const venueSearchInput = document.getElementById('venue-search');
+            
+            function filterVenues() {
+                const gameQuery = gameSearchInput.value.toLowerCase().trim();
+                const venueQuery = venueSearchInput.value.toLowerCase().trim();
+                const turfCards = document.querySelectorAll('.turf-card');
+
+                turfCards.forEach(card => {
+                    const turfName = card.dataset.name;
+                    const turfLocation = card.dataset.location;
+                    const availableGames = card.dataset.games;
+                    
+                    const gameMatch = availableGames.includes(gameQuery);
+                    const venueMatch = turfName.includes(venueQuery) || turfLocation.includes(venueQuery);
+
+                    if (gameMatch && venueMatch) {
+                        card.style.display = ''; // Use empty string to revert to default CSS display
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // --- NEW: Loop through each turf set to hide empty rows ---
+                const turfSets = document.querySelectorAll('.turf-set');
+                turfSets.forEach(set => {
+                    // Check for any visible cards within this set
+                    const visibleCards = set.querySelector('.turf-card:not([style*="display: none"])');
+                    const nextHr = set.nextElementSibling;
+
+                    if (visibleCards) {
+                        // If there's at least one visible card, show the set and its HR
+                        set.style.display = 'flex';
+                        if (nextHr && nextHr.tagName === 'HR') {
+                            nextHr.style.display = 'block';
+                        }
+                    } else {
+                        // If there are no visible cards, hide the set and its HR
+                        set.style.display = 'none';
+                        if (nextHr && nextHr.tagName === 'HR') {
+                            nextHr.style.display = 'none';
+                        }
+                    }
+                });
+            }
+
+            gameSearchInput.addEventListener('input', filterVenues);
+            venueSearchInput.addEventListener('input', filterVenues);
+        });
+    </script>
+    <script src="../scripts/reset-browser.js"></script>
+</body>
+</html>

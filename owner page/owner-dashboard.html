@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Turf Owner Portal</title>
+    <link rel="stylesheet" href="/styles/owner-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>My Turf Portal</h2>
+        </div>
+        <ul class="sidebar-nav">
+            <li class="nav-item"><a href="owner-dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="owner-calendar.html"><i class="fas fa-calendar-alt"></i> Booking Calendar</a></li>
+            <li class="nav-item"><a href="owner-turf-management.html"><i class="fas fa-futbol"></i> Turf Management</a></li>
+            <li class="nav-item"><a href="owner-revenue.html"><i class="fas fa-wallet"></i> Revenue & Payouts</a></li>
+            <li class="nav-item"><a href="owner-reviews.html"><i class="fas fa-star"></i> Customer Reviews</a></li>
+            <li class="nav-item"><a href="owner-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h1>Welcome, Football Arena!</h1>
+            </header>
+
+            <!-- Metric Cards -->
+            <section class="dashboard-grid" style="margin-bottom: 25px;">
+                <div class="metric-card"><h3>Today's Bookings</h3> <p style="font-size: 2rem; font-weight: bold;">5</p></div>
+                <div class="metric-card"><h3>Upcoming (48h)</h3><p style="font-size: 2rem; font-weight: bold;">8</p></div>
+                <div class="metric-card"><h3>Today's Revenue</h3><p style="font-size: 2rem; font-weight: bold;">₹7,500</p></div>
+            </section>
+            
+            <!-- Quick Actions (UPDATED SECTION) -->
+             <section class="page-header">
+                <h2>Quick Actions</h2>
+                <div>
+                    <!-- "Block a Slot" button has been removed from here -->
+                    <a href="owner-calendar.html" class="btn btn-success" style="padding: 15px 25px; background-color: var(--success-color);"><i class="fas fa-plus-circle"></i> Create New Booking</a>
+                    <a href="owner-calendar.html" class="btn btn-primary" style="padding: 15px 25px;"><i class="fas fa-calendar-alt"></i> View Full Calendar</a>
+                </div>
+            </section>
+
+            <!-- Calendar and Activity -->
+            <div class="dashboard-grid">
+                <div class="card mini-calendar">
+                    <h2>This Week at a Glance</h2>
+                    <table class="data-table">
+                        <thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead>
+                        <tbody><tr><td>21</td><td class="has-booking">22</td><td>23</td><td class="has-booking">24</td><td class="has-booking">25</td><td>26</td><td class="has-booking">27</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="card activity-feed">
+                    <h2>Recent Activity</h2>
+                    <ul>
+                        <li><i class="fas fa-plus-circle" style="color: var(--success-color);"></i> New booking from Rahul S. for 7 PM today.</li>
+                        <li><i class="fas fa-times-circle" style="color: var(--danger-color);"></i> Priya K. cancelled her 5 PM booking for tomorrow.</li>
+                        <li><i class="fas fa-star" style="color: var(--warning-color);"></i> New 5-star review received.</li>
+                        <li><i class="fas fa-plus-circle" style="color: var(--success-color);"></i> New booking from Aman V. for 8 PM on Friday.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+
